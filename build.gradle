@@ -141,6 +141,30 @@ neoForge {
             systemProperty 'tfie.gametest.report', project.file('build/test-results/gametest/TEST-tfie-disabled-materials.xml').absolutePath
         }
 
+        serverMissingTfc {
+            server()
+            gameDirectory = project.file('run/missing-tfc')
+            programArgument '--nogui'
+        }
+
+        serverMissingImmersiveEngineering {
+            server()
+            gameDirectory = project.file('run/missing-immersiveengineering')
+            programArgument '--nogui'
+        }
+
+        serverMissingTfcm {
+            server()
+            gameDirectory = project.file('run/missing-tfcm')
+            programArgument '--nogui'
+        }
+
+        serverMissingPatchouli {
+            server()
+            gameDirectory = project.file('run/missing-patchouli')
+            programArgument '--nogui'
+        }
+
         gameTestServerRestartPrepare {
             type = "gameTestServer"
             gameDirectory = project.file('run/restart')
@@ -257,6 +281,77 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+def requiredDependencyLaunches = [
+        runServerMissingTfc                   : [modId: 'tfc', filePattern: '^terrafirmacraft-.*\\.jar$'],
+        runServerMissingImmersiveEngineering: [modId: 'immersiveengineering',
+                                                filePattern: '^ImmersiveEngineering-.*\\.jar$'],
+        runServerMissingTfcm                  : [modId: 'tfcm',
+                                                filePattern: '^tfc-metallum-overhaul-.*\\.jar$'],
+        runServerMissingPatchouli             : [modId: 'patchouli', filePattern: '^Patchouli-.*\\.jar$'],
+]
+
+requiredDependencyLaunches.each { taskName, launch ->
+    def missingModId = launch.modId
+    def removedFilePattern = launch.filePattern
+    def refusalLog = layout.buildDirectory.file("test-results/launch/missing-${missingModId}.log").get().asFile
+    def refusalOutput
+    tasks.named(taskName).configure {
+        ignoreExitValue = true
+        def unfilteredClasspath = project.objects.fileCollection()
+        unfilteredClasspath.from(new ArrayList(classpathProvider.from))
+        classpathProvider.setFrom(unfilteredClasspath.filter {
+            !it.name.matches(removedFilePattern)
+        })
+        doFirst {
+            refusalLog.parentFile.mkdirs()
+            refusalOutput = new FileOutputStream(refusalLog)
+            standardOutput = refusalOutput
+            errorOutput = refusalOutput
+        }
+        doLast {
+            refusalOutput.close()
+            def refusal = refusalLog.getText('UTF-8')
+            if(!refusal.contains('Failed to start the minecraft server')
+                    || !refusal.contains("Mod tfie requires ${missingModId}")
+                    || !refusal.contains("Currently, ${missingModId} is not installed")
+                    || refusal.contains('Done ('))
+                throw new GradleException("Missing-${missingModId} launch did not identify the refused dependency")
+        }
+    }
+}
+
+tasks.named('runServerMissingImmersiveEngineering').configure {
+    mustRunAfter tasks.named('runServerMissingTfc')
+}
+tasks.named('runServerMissingTfcm').configure {
+    mustRunAfter tasks.named('runServerMissingImmersiveEngineering')
+}
+tasks.named('runServerMissingPatchouli').configure {
+    mustRunAfter tasks.named('runServerMissingTfcm')
+}
+
+def requiredModIds = ['tfc', 'immersiveengineering', 'tfcm', 'patchouli']
+def requiredDependencyReport = layout.buildDirectory.file(
+        'test-results/launch/TEST-required-dependencies.xml').get().asFile
+def requiredDependencyLaunchChecks = tasks.register('requiredDependencyLaunchChecks') {
+    dependsOn requiredDependencyLaunches.keySet()
+    doLast {
+        requiredDependencyReport.parentFile.mkdirs()
+        def testcases = requiredModIds.collect { modId ->
+            ("  <testcase classname=\"tfie.launch.RequiredDependencyLaunch\" "
+                    + "name=\"missing_${modId}_refuses_launch\">"
+                    + "<system-out>build/test-results/launch/missing-${modId}.log</system-out></testcase>")
+        }.join('\n')
+        requiredDependencyReport.setText("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+                + "<testsuite name=\"required-dependency-launches\" tests=\"4\" failures=\"0\" "
+                + "errors=\"0\" skipped=\"0\">\n${testcases}\n</testsuite>\n", 'UTF-8')
+    }
+}
+
+tasks.named('runGameTestServer').configure {
+    dependsOn requiredDependencyLaunchChecks
 }
 
 ['Firmalife': firmalifeRuntimeConfiguration, 'AdvancedTfcTech': advancedTfcTechRuntimeConfiguration,

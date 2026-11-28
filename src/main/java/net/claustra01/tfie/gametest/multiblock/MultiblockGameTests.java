@@ -117,9 +117,11 @@ public final class MultiblockGameTests
         helper.succeed();
     }
 
-    @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID, timeoutTicks = 200)
+    @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID, timeoutTicks = 200,
+            batch = "tfie_multiblock_rotations")
     public static void rotations_mirroring_and_air(GameTestHelper helper)
     {
+        clear(helper, origin(helper));
         for(Machine machine : machines())
         {
             for(Direction side : Direction.Plane.HORIZONTAL)

@@ -991,6 +991,34 @@ public final class FurnaceGameTests
     }
 
     @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID)
+    public static void arc_shared_additive_is_reserved_once(GameTestHelper helper)
+    {
+        ArcFurnaceLogic logic = new ArcFurnaceLogic();
+        ArcFurnaceLogic.State state = logic.createInitialState(new TestInitialContext<>(helper.getLevel()));
+        TestMultiblockContext<ArcFurnaceLogic.State> context = context(state, helper.getLevel(),
+                Blocks.AIR.defaultBlockState());
+        state.getEnergy().receiveEnergy(ArcFurnaceLogic.ENERGY_CAPACITY, false);
+        state.getInventory().setStackInSlot(0, itemWithCount("tfc:metal/ingot/gold", 3));
+        state.getInventory().setStackInSlot(2, itemWithCount("tfc:metal/ingot/silver", 3));
+        ItemStack blueprint = ModItems.ARC_FURNACE_BLUEPRINT.toStack();
+        blueprint.set(ModDataComponents.ARC_FURNACE_MODE, 1);
+        state.getInventory().setStackInSlot(1, blueprint);
+        state.getInventory().setStackInSlot(12, itemWithCount("tfc:metal/ingot/copper", 2));
+        for(int slot = 23; slot <= 25; slot++)
+            state.getInventory().setStackInSlot(slot, item("immersiveengineering:graphite_electrode"));
+
+        logic.tickServer(context);
+        logic.tickServer(context);
+        helper.assertTrue(state.getProcessQueue().size() == 1,
+                "Two Arc inputs must not reserve the same shared Copper additive units");
+        ArcFurnaceProcess process = (ArcFurnaceProcess)state.getProcessQueue().getFirst();
+        helper.assertTrue(process.getInputAmounts()[1] <= 2
+                        && state.getInventory().getStackInSlot(12).getCount() == 2,
+                "The one started Arc process must reserve no more Copper than physically exists");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID)
     public static void arc_blueprint_swap_keeps_started_recipe(GameTestHelper helper)
     {
         ArcFurnaceLogic logic = new ArcFurnaceLogic();
@@ -1782,9 +1810,9 @@ public final class FurnaceGameTests
                 new AlloyExpected("invar", "tfc:metal/ingot/wrought_iron", 2,
                         "tfc:metal/ingot/nickel", 1, "tfcm:metal/ingot/invar", 3),
                 new AlloyExpected("andesite_alloy_from_zinc", "tfc:rock/loose/andesite", 1,
-                        "tfc:metal/nugget/zinc", 1, "tfcm:metal/ingot/andesite_alloy", 1),
+                        "tfcm:metal/nugget/zinc", 1, "tfcm:metal/ingot/andesite_alloy", 1),
                 new AlloyExpected("andesite_alloy_from_tin", "tfc:rock/loose/andesite", 1,
-                        "tfc:metal/nugget/tin", 1, "tfcm:metal/ingot/andesite_alloy", 1),
+                        "tfcm:metal/nugget/tin", 1, "tfcm:metal/ingot/andesite_alloy", 1),
                 new AlloyExpected("insulating_glass", "minecraft:glass", 2,
                         "tfcm:metal/dust/wrought_iron", 1, "immersiveengineering:insulating_glass", 2)};
         for(AlloyExpected row : rows)
@@ -1897,7 +1925,7 @@ public final class FurnaceGameTests
     private static ItemStack arcMetalInput(String metal)
     {
         if(metal.endsWith("_nugget"))
-            return item("tfc:metal/nugget/" + metal.substring(0, metal.length() - "_nugget".length()));
+            return item("tfcm:metal/nugget/" + metal.substring(0, metal.length() - "_nugget".length()));
         if(metal.equals("chromium"))
             return item("firmalife:metal/ingot/chromium");
         if(List.of("copper", "gold", "cast_iron", "silver", "tin", "bismuth", "nickel", "zinc",

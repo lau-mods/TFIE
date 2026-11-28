@@ -1,0 +1,49 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "afc"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "afc:wood/log/fig"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "afc:wood/stripped_log/fig"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "afc:wood/lumber/fig"
+        }
+      ],
+      "reason": "afc wood item is unavailable",
+      "recipe": "tfie:sawmill/fig/log"
+    }
+  ],
+  "type": "immersiveengineering:sawmill",
+  "energy": 1600,
+  "input": {
+    "item": "afc:wood/log/fig"
+  },
+  "result": {
+    "count": 12,
+    "id": "afc:wood/lumber/fig"
+  },
+  "secondaryOutputs": [
+    {
+      "tag": "c:dusts/wood"
+    }
+  ],
+  "stripped": {
+    "id": "afc:wood/stripped_log/fig"
+  },
+  "strippingSecondaries": [
+    {
+      "tag": "c:dusts/wood"
+    }
+  ]
+}

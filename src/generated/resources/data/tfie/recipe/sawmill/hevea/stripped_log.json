@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "afc"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "afc:wood/stripped_log/hevea"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "afc:wood/stripped_wood/hevea"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "afc:wood/lumber/hevea"
+        }
+      ],
+      "reason": "afc wood item is unavailable",
+      "recipe": "tfie:sawmill/hevea/stripped_log"
+    }
+  ],
+  "type": "immersiveengineering:sawmill",
+  "energy": 1600,
+  "input": [
+    {
+      "item": "afc:wood/stripped_log/hevea"
+    },
+    {
+      "item": "afc:wood/stripped_wood/hevea"
+    }
+  ],
+  "result": {
+    "count": 12,
+    "id": "afc:wood/lumber/hevea"
+  },
+  "secondaryOutputs": [
+    {
+      "tag": "c:dusts/wood"
+    }
+  ],
+  "strippingSecondaries": []
+}

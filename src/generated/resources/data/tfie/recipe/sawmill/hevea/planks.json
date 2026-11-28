@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "afc"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "afc:wood/planks/hevea"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "afc:wood/lumber/hevea"
+        }
+      ],
+      "reason": "afc wood item is unavailable",
+      "recipe": "tfie:sawmill/hevea/planks"
+    }
+  ],
+  "type": "immersiveengineering:sawmill",
+  "energy": 1600,
+  "input": {
+    "item": "afc:wood/planks/hevea"
+  },
+  "result": {
+    "count": 4,
+    "id": "afc:wood/lumber/hevea"
+  },
+  "secondaryOutputs": [],
+  "strippingSecondaries": []
+}

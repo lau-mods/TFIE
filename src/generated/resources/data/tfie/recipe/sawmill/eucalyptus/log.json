@@ -1,0 +1,49 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "afc"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "afc:wood/log/eucalyptus"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "afc:wood/stripped_log/eucalyptus"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "afc:wood/lumber/eucalyptus"
+        }
+      ],
+      "reason": "afc wood item is unavailable",
+      "recipe": "tfie:sawmill/eucalyptus/log"
+    }
+  ],
+  "type": "immersiveengineering:sawmill",
+  "energy": 1600,
+  "input": {
+    "item": "afc:wood/log/eucalyptus"
+  },
+  "result": {
+    "count": 12,
+    "id": "afc:wood/lumber/eucalyptus"
+  },
+  "secondaryOutputs": [
+    {
+      "tag": "c:dusts/wood"
+    }
+  ],
+  "stripped": {
+    "id": "afc:wood/stripped_log/eucalyptus"
+  },
+  "strippingSecondaries": [
+    {
+      "tag": "c:dusts/wood"
+    }
+  ]
+}

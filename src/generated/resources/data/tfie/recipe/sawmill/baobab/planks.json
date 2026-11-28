@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "afc"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "afc:wood/planks/baobab"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "afc:wood/lumber/baobab"
+        }
+      ],
+      "reason": "afc wood item is unavailable",
+      "recipe": "tfie:sawmill/baobab/planks"
+    }
+  ],
+  "type": "immersiveengineering:sawmill",
+  "energy": 1600,
+  "input": {
+    "item": "afc:wood/planks/baobab"
+  },
+  "result": {
+    "count": 4,
+    "id": "afc:wood/lumber/baobab"
+  },
+  "secondaryOutputs": [],
+  "strippingSecondaries": []
+}

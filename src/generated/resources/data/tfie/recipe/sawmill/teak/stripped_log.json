@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "afc"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "afc:wood/stripped_log/teak"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "afc:wood/stripped_wood/teak"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "afc:wood/lumber/teak"
+        }
+      ],
+      "reason": "afc wood item is unavailable",
+      "recipe": "tfie:sawmill/teak/stripped_log"
+    }
+  ],
+  "type": "immersiveengineering:sawmill",
+  "energy": 1600,
+  "input": [
+    {
+      "item": "afc:wood/stripped_log/teak"
+    },
+    {
+      "item": "afc:wood/stripped_wood/teak"
+    }
+  ],
+  "result": {
+    "count": 12,
+    "id": "afc:wood/lumber/teak"
+  },
+  "secondaryOutputs": [
+    {
+      "tag": "c:dusts/wood"
+    }
+  ],
+  "strippingSecondaries": []
+}

@@ -1,0 +1,64 @@
+{
+  "parallel": 3,
+  "gradle": {
+    "compile": "classes",
+    "build": "build",
+    "gameTest": "runGameTestServer"
+  },
+  "agents": {
+    "plan": {
+      "command": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "type": "claude"
+    },
+    "implementation": {
+      "command": "codex",
+      "fast": false,
+      "type": "codex",
+      "model": "gpt-5.6-sol",
+      "effort": "high"
+    },
+    "codeReview": {
+      "command": "opencode",
+      "initial": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "effort": null
+      },
+      "retry": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "effort": null
+      },
+      "type": "opencode"
+    },
+    "e2eReview": {
+      "command": "opencode",
+      "initial": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "effort": null
+      },
+      "retry": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "effort": null
+      },
+      "type": "opencode"
+    }
+  },
+  "runtime": {
+    "command": ".harness-state/runtime/pilot/node_modules/.bin/mct",
+    "server": {
+      "directory": ".harness-state/runtime/server",
+      "command": [
+        "./run.sh",
+        "--nogui"
+      ],
+      "address": "127.0.0.1:25595",
+      "world": "harness-world"
+    },
+    "clients": [
+      "tfie-a"
+    ],
+    "deploy": [],
+    "logs": []
+  }
+}

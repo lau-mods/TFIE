@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "afc"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "afc:wood/planks/cypress"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "afc:wood/lumber/cypress"
+        }
+      ],
+      "reason": "afc wood item is unavailable",
+      "recipe": "tfie:sawmill/cypress/planks"
+    }
+  ],
+  "type": "immersiveengineering:sawmill",
+  "energy": 1600,
+  "input": {
+    "item": "afc:wood/planks/cypress"
+  },
+  "result": {
+    "count": 4,
+    "id": "afc:wood/lumber/cypress"
+  },
+  "secondaryOutputs": [],
+  "strippingSecondaries": []
+}

@@ -1,0 +1,36 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.claustra01.tfie.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ArcFurnaceInputHandlerMixin",
+    "ArcFurnaceAdditiveSlotMixin",
+    "ArcFurnaceInputSlotMixin",
+    "ArcFurnaceLogicMixin",
+    "ArcFurnaceProcessMixin",
+    "ArcFurnaceProcessPersistenceMixin",
+    "ArcFurnaceStateMixin",
+    "CokeOvenLogicMixin",
+    "accessor.TickableInventoryBlockEntityAccessor",
+    "accessor.CrucibleBlockEntityAccessor",
+    "AllowInCrateMixin",
+    "ClocheBlockEntityMixin",
+    "AnvilBlockEntityMixin",
+    "DynamoBlockEntityMixin",
+    "FurnaceHandlerMixin",
+    "FurnaceOutputSlotMixin",
+    "GeneratedListRecipeMixin",
+    "IngredientFluidStackMixin",
+    "MultiblockProcessMixin",
+    "MultiblockProcessInMachineMixin",
+    "TemplateMultiblockMixin"
+  ],
+  "client": [
+    "client.ArcFurnaceScreenMixin",
+    "client.ContainedFluidModelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

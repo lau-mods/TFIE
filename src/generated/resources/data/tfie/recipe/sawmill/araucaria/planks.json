@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "afc"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "afc:wood/planks/araucaria"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "afc:wood/lumber/araucaria"
+        }
+      ],
+      "reason": "afc wood item is unavailable",
+      "recipe": "tfie:sawmill/araucaria/planks"
+    }
+  ],
+  "type": "immersiveengineering:sawmill",
+  "energy": 1600,
+  "input": {
+    "item": "afc:wood/planks/araucaria"
+  },
+  "result": {
+    "count": 4,
+    "id": "afc:wood/lumber/araucaria"
+  },
+  "secondaryOutputs": [],
+  "strippingSecondaries": []
+}

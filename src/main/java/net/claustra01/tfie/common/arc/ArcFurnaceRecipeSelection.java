@@ -27,9 +27,15 @@ public final class ArcFurnaceRecipeSelection
             return null;
 
         RecipeHolder<ArcFurnaceRecipe> candidate = null;
+        RecipeHolder<ArcFurnaceRecipe> standard = null;
         for(RecipeHolder<ArcFurnaceRecipe> holder : ArcFurnaceRecipeLookup.recipes(level))
         {
-            ModeAwareArcFurnaceRecipe recipe = (ModeAwareArcFurnaceRecipe)holder.value();
+            if(!(holder.value() instanceof ModeAwareArcFurnaceRecipe recipe))
+            {
+                if(standard == null && holder.value().matches(input, additives))
+                    standard = holder;
+                continue;
+            }
             if(!recipe.input.test(input))
                 continue;
             int requiredMode = recipe.mode();
@@ -39,7 +45,15 @@ public final class ArcFurnaceRecipeSelection
                 return null;
             candidate = holder;
         }
-        return candidate != null && candidate.value().matches(input, additives) ? candidate : null;
+        // A selected blueprint recipe must wait for its own additives.
+        if(candidate != null)
+        {
+            if(candidate.value().matches(input, additives))
+                return candidate;
+            if(((ModeAwareArcFurnaceRecipe)candidate.value()).mode() != 0)
+                return null;
+        }
+        return standard;
     }
 
     public static StopReason stopReason(Level level, IntFunction<ItemStack> inventory)
@@ -55,7 +69,8 @@ public final class ArcFurnaceRecipeSelection
             int candidates = 0;
             for(RecipeHolder<ArcFurnaceRecipe> holder : ArcFurnaceRecipeLookup.recipes(level))
             {
-                ModeAwareArcFurnaceRecipe recipe = (ModeAwareArcFurnaceRecipe)holder.value();
+                if(!(holder.value() instanceof ModeAwareArcFurnaceRecipe recipe))
+                    continue;
                 int requiredMode = recipe.mode();
                 if(recipe.input.test(input)
                         && (requiredMode == 0 || blueprint.count() == 1 && requiredMode == blueprint.mode())

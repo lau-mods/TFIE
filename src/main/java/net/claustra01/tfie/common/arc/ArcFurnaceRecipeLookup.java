@@ -1,7 +1,7 @@
 package net.claustra01.tfie.common.arc;
 
 import blusunrize.immersiveengineering.api.crafting.ArcFurnaceRecipe;
-import net.claustra01.tfie.common.recipes.ModeAwareArcFurnaceRecipe;
+import blusunrize.immersiveengineering.api.crafting.ArcRecyclingRecipe;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -20,7 +20,7 @@ public final class ArcFurnaceRecipeLookup
     {
         List<RecipeHolder<ArcFurnaceRecipe>> recipes = new ArrayList<>();
         for(RecipeHolder<?> holder : level.getRecipeManager().getRecipes())
-            if(holder.value() instanceof ModeAwareArcFurnaceRecipe)
+            if(holder.value() instanceof ArcFurnaceRecipe recipe && isSupported(recipe))
                 recipes.add(cast(holder));
         return recipes;
     }
@@ -28,8 +28,14 @@ public final class ArcFurnaceRecipeLookup
     public static ArcFurnaceRecipe getById(Level level, ResourceLocation id)
     {
         return level.getRecipeManager().byKey(id).map(RecipeHolder::value)
-                .filter(ModeAwareArcFurnaceRecipe.class::isInstance)
-                .map(ModeAwareArcFurnaceRecipe.class::cast).orElse(null);
+                .filter(ArcFurnaceRecipe.class::isInstance)
+                .map(ArcFurnaceRecipe.class::cast).filter(ArcFurnaceRecipeLookup::isSupported).orElse(null);
+    }
+
+    private static boolean isSupported(ArcFurnaceRecipe recipe)
+    {
+        return !(recipe instanceof ArcRecyclingRecipe)
+                && !recipe.isSpecialType(ArcRecyclingRecipe.SPECIAL_TYPE);
     }
 
     public static boolean isValidInput(Level level, ItemStack stack)

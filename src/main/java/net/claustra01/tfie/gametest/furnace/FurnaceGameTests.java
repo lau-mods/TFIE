@@ -1230,13 +1230,49 @@ public final class FurnaceGameTests
                         "A user tfie:arc_furnace recipe must be selected through the machine lookup");
                 ArcFurnaceLogic.State userProcess = completeArcProcess(helper, userRecipe, 0,
                         stone, List.of());
+                ItemStack dirt = item("minecraft:dirt");
+                ItemStack stick = item("minecraft:stick");
+                NonNullList<ItemStack> standardAdditives = NonNullList.withSize(4, ItemStack.EMPTY);
+                standardAdditives.set(0, stick);
+                userInventory.setStackInSlot(0, dirt);
+                RecipeHolder<ArcFurnaceRecipe> standardRecipe = null;
+                for(int mode = 0; mode <= 8; mode++)
+                {
+                    ItemStack standardBlueprint = mode == 0 ? ItemStack.EMPTY : ModItems.ARC_FURNACE_BLUEPRINT.toStack();
+                    if(mode > 0)
+                        standardBlueprint.set(ModDataComponents.ARC_FURNACE_MODE, mode);
+                    userInventory.setStackInSlot(1, standardBlueprint);
+                    standardRecipe = ArcFurnaceRecipeSelection.find(helper.getLevel(), dirt,
+                            standardAdditives, userInventory);
+                    helper.assertTrue(standardRecipe != null
+                                    && standardRecipe.id().equals(id("example:arcfurnace/standard_dirt"))
+                                    && !(standardRecipe.value() instanceof ModeAwareArcFurnaceRecipe),
+                            "An IE-format recipe must work with or without a Blueprint");
+                    helper.assertTrue(ArcFurnaceRecipeSelection.find(helper.getLevel(), dirt,
+                                    NonNullList.withSize(4, ItemStack.EMPTY), userInventory) == null,
+                            "Standard recipes must require their additives");
+                }
+                helper.assertTrue(ArcFurnaceRecipeLookup.isValidInput(helper.getLevel(), dirt)
+                                && ArcFurnaceRecipeLookup.isValidAdditive(helper.getLevel(), stick)
+                                && ArcFurnaceRecipeLookup.getById(helper.getLevel(), standardRecipe.id())
+                                == standardRecipe.value(),
+                        "Standard recipes must support input validation and saved recipe lookup");
+                ArcFurnaceLogic.State standardProcess = completeArcProcess(helper, standardRecipe, 0,
+                        dirt.copy(), List.of(stick.copy()));
+                ItemStack standardOutput = standardProcess.getInventory().getStackInSlot(16);
+                helper.assertTrue(standardOutput.is(item("tfc:metal/ingot/copper").getItem())
+                                && HeatCapability.getTemperature(standardOutput) > 0
+                                && standardProcess.getInventory().getStackInSlot(0).isEmpty()
+                                && standardProcess.getInventory().getStackInSlot(12).isEmpty(),
+                        "A saved IE-format process must complete with heated output and consume its inputs");
                 Set<ResourceLocation> reloadedArcRecipes = ArcFurnaceRecipeLookup.recipes(helper.getLevel())
                         .stream().map(RecipeHolder::id).collect(Collectors.toSet());
                 Set<ResourceLocation> addedRecipes = new HashSet<>(reloadedArcRecipes);
                 addedRecipes.removeAll(standardArcRecipes);
                 helper.assertTrue(userProcess.getInventory().getStackInSlot(16).is(Items.COBBLESTONE)
                                 && reloadedArcRecipes.containsAll(standardArcRecipes)
-                                && addedRecipes.equals(Set.of(id("example:arcfurnace/user_stone"))),
+                                && addedRecipes.equals(Set.of(id("example:arcfurnace/user_stone"),
+                                id("example:arcfurnace/standard_dirt"))),
                         "The user recipe must run while the pre-pack standard recipe set remains unchanged");
                 int runningReloadProgress = reloadedRunning.processTick;
                 int waitingReloadProgress = reloadedWaiting.processTick;
@@ -2187,6 +2223,12 @@ public final class FurnaceGameTests
                     "{\"type\":\"tfie:arc_furnace\",\"additives\":[],\"energy\":100,\"mode\":0,"
                             + "\"input\":{\"item\":\"minecraft:stone\"},\"results\":[{\"id\":"
                             + "\"minecraft:cobblestone\"}],\"time\":10}", StandardCharsets.UTF_8);
+            Files.writeString(pack.resolve("data/example/recipe/arcfurnace/standard_dirt.json"),
+                    """
+                    {"type":"immersiveengineering:arc_furnace","additives":[{"item":"minecraft:stick"}],
+                     "energy":100,"input":{"item":"minecraft:dirt"},
+                     "results":[{"id":"tfc:metal/ingot/copper"}],"time":10}
+                    """, StandardCharsets.UTF_8);
             Path duplicateRecipe = pack.resolve("data/tfie/recipe/arcfurnace/alloy/duplicate_brass.json");
             if(duplicate)
                 Files.writeString(duplicateRecipe,

@@ -2027,7 +2027,7 @@ Action:
 全171組の候補照合、レシピ登録順・添加材搬入順の変更、Blueprint交換、並列加工、出力欄の開放、チャンク再読込を実施する。
 
 Expected Result:
-同一mode・主入力の候補重複は0件となる。mode3のCopper＋ZincはBismuthを待ち、mode1ではBismuthが同居してもBrassだけを作る。Blueprint未装着とmode6〜8ではBriquet・Glassだけを処理する。予約を二重使用せず、Blueprint変更で開始済み配合を変えない。金属出力は登録融点の90%となり、異温度非合流、全量が収まるまでの待機、追加FE・二重消費・消失なしを満たす。検証方式: GameTestおよびE2E。
+同一mode・主入力の候補重複は0件となる。mode3のCopper＋ZincはBismuthを待ち、mode1ではBismuthが同居してもBrassだけを作る。TFIE標準配合ではBlueprint未装着とmode6〜8でBriquet・Glassだけを処理する。予約を二重使用せず、Blueprint変更で開始済み配合を変えない。金属出力は登録融点の90%となり、異温度非合流、全量が収まるまでの待機、追加FE・二重消費・消失なしを満たす。検証方式: GameTestおよびE2E。
 
 ##### AC-F029-005: 旧版との差分と非追加方針
 
@@ -2534,7 +2534,7 @@ Arc Furnaceの主入力0〜11の任意の1枠へBlueprintを置く。専用ス�
 | Antimony | Solder | 対象なし | 対象なし | 対象なし | 対象なし |
 | Loose Andesite | Zinc経路のAndesite Alloy | Tin経路のAndesite Alloy | 対象なし | 対象なし | 対象なし |
 
-mode 6〜8には合金・Steelレシピを割り当てない。いずれも正規のmodeとして循環に含め、Briquet製錬とInsulating Glassを処理する。BriquetとInsulating Glassはmode 1〜5でも同様に処理する。Blueprintがない場合はこの2系統だけを自動処理し、合金・Steel製造を開始しない。
+mode 6〜8には合金・Steelレシピを割り当てない。いずれも正規のmodeとして循環に含め、Briquet製錬とInsulating Glassを処理する。BriquetとInsulating Glassはmode 1〜5でも同様に処理する。Blueprintがない場合、TFIEの配合ではこの2系統だけを自動処理し、合金・Steel製造を開始しない。
 
 modeは機械全体へ適用するが、配合の照合は主入力枠ごとに行う。例えばmode 1でCopperとGoldを別の主入力枠へ置けば、BrassとRose Goldを必要な材料予約・出力容量の範囲で並列処理する。
 
@@ -2560,6 +2560,8 @@ Copperを主入力とする5配合は、任意の2配合の添加材を4枠以�
 Blueprintの挿入・交換・取り外しは随時認める。変更を新規開始分へ適用し、開始済み処理は選択済みRecipe IDと配合を保持する。取り出してmodeを変更した後に再投入する操作でも同じ規則を用いる。Mod不在や素材無効化でレシピが減っても、mode番号を詰め直さない。
 
 IE標準のArc JSONには非消費Blueprint入力の概念がないため、通常の材料としてBlueprintを登録して消費させる方式を採用しない。添加材の個数0を指定して存在条件の代用にもしない。TFIEでBlueprintの状態確認とmodeによる限定照合を実装する。[ArcFurnaceRecipe](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/api/java/blusunrize/immersiveengineering/api/crafting/ArcFurnaceRecipe.java)
+
+削除・置換台帳で明示したRecipe IDとArc Recycling以外は、IE標準形式 `immersiveengineering:arc_furnace` を使用する他Mod・データパックのレシピを無効化しない。標準形式のレシピはBlueprint不要で、主入力・添加材が一致すれば処理し、金属出力には第5章の温度処理を適用する。TFIEのmode付き候補を選択した場合はその添加材を待ち、標準配合へ切り替えない。TFIEのmode 0配合が成立する場合もそちらを優先し、それ以外は一致するIE標準配合を使用する。標準形式の候補同士にはTFIEのmode重複判定を適用しない。
 
 ### 11. Blast FurnaceとImproved Blast Furnace
 

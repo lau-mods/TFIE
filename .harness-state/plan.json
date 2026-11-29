@@ -402,6 +402,126 @@
         "tests/acceptance.json",
         "tests/e2e/"
       ]
+    },
+    {
+      "id": "M16",
+      "features": [
+        "F-032"
+      ],
+      "dependsOn": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M15"
+      ],
+      "approach": "**IG integration foundation.** Pin the tested Immersive Geology release (0.9.1-b5526) and record the exact distribution and source ref. Extract the released jar rather than assuming its source commit matches: dump its item, block, fluid, multiblock-template and recipe registrations into a guarded `compat/ig` catalog. This catalog is data-only for later milestones and must not make the base game load an IG class. Add IG as an optional NeoForge dependency and a compile/data/local-test runtime only; add dedicated FirmaLife+IG and materials-disabled GameTest runs. Keep the existing required-mod boundary. Do not add IG ore, vein, ore-type or worldgen changes.\n\n**Ledger and conditional loading.** Extend the F-027 ledger with IG records: original complete recipe ID, action, reason, enabling conditions and generation rule. Generate exact-ID empty overrides or same-ID replacements from the catalog; never enumerate every metal by hand and never delete an IG namespace or machine wholesale. Wrap every IG-dependent recipe with ModLoaded, item/fluid-exists, TFCM-metal/ore and FirmaLife conditions as applicable, logging the ID and reason when skipped. Audit IG generated-list recipes and add only a narrow exclusions path if re-discovery can reintroduce a deleted recipe.\n\n**Ore processing and Arc.** Build the exact disable set for IG recipes that turn raw ore, crushed ore or ore-processing products directly into ingots, including Crushed Ore to Ingot. Leave IG crushing, beneficiation, washing, chemical processing and intermediate processing intact. Keep the terminal Arc recipes that consume chemical intermediates as basic processing available with no Blueprint and in all modes; do not restore IE recycling or the standard forbidden ore paths. Remove IG Arc/Alloy Kiln duplicates of recipes that TFIE already owns and make the TFIE recipe unique. Add `tfie:arcfurnace/alloy/stainless_steel` exactly as specified, enabled only with FirmaLife. Change the existing `tfie:arcfurnace/alloy/high_speed_steel` to Steel 12, four additives one each, 16 output, mode 2, 409,600 FE and 800 ticks, and remove the IG competing HS-Steel path. Foundry liquid-alloy implementation belongs to F-031; this milestone only records the adopted ratios in the shared IG alloy table.\n\n**Metal Press and crafting.** Enumerate IG Metal Press recipes and disable every recipe whose metal, input use, mold and output shape overlaps the TFIE 63-metal four-shape set, including recipes with different output counts. Leave IG Gear and other non-overlap processing alone. Override `immersiveengineering:crafting/sheetmetal_iron` with the existing diamond pattern, four `#c:plates/wrought_iron` and four Iron Sheetmetal; do not modify iron common tags. HS-Steel and Iron Sheetmetal changes apply with IG absent as well.\n\n**IG multiblocks.** Keep a strict table of IG structure, old storage-block ID and replacement TFC/TFCM/FirmaLife plated-block ID. Transform the selected IG template NBTs at DataGen, preserving dimensions, coordinates, properties, trigger, master, rotation, mirroring and all non-replaced parts. Normal structural iron maps to Wrought Iron plated blocks, never to Cast Iron by a molten-metal rule. Replaced blocks use exact block-ID matching, not common storage tags. Extend `TemplateMultiblockMixin` only for the adopted replacement IDs. Formation, material display and dismantling must use the same transformed template.\n\n**Verification.** Build independent expected tables from the extracted IG jar for the disable/replace sets, Metal Press conflicts, Arc additions and multiblock materials. Run AC-F032-001 through 008 as GameTests in FirmaLife base (IG absent), FirmaLife+IG and materials-disabled configurations; run AC-F032-009 as E2E in en_us. Re-run the changed F-003, F-006, F-010, F-011, F-012, F-027, F-028 and F-029 expectations, including the 252 Metal Press, 33 Briquet and 20 Arc counts. Verify reload, datapack override, no resurrection and no IG class loading on the base path.",
+      "scope": [
+        "build.gradle (optional IG compile/data/local-test runtime and IG GameTest/DataGen runs)",
+        "gradle.properties (tested IG version)",
+        "src/main/templates/META-INF/neoforge.mods.toml (optional immersivegeology dependency and AFTER ordering)",
+        "src/main/java/net/claustra01/tfie/TFIE.java (guarded IG integration bootstrap)",
+        "src/main/java/net/claustra01/tfie/compat/ig/ (catalog, recipe ledger, alloy table, multiblock table)",
+        "src/main/java/net/claustra01/tfie/common/condition/ (IG-aware existence and skip logging)",
+        "src/main/java/net/claustra01/tfie/mixin/TemplateMultiblockMixin.java",
+        "src/main/java/net/claustra01/tfie/mixin/compat/ig/ (narrow IG-only mixins)",
+        "src/main/resources/tfie.mixins.json",
+        "src/main/resources/tfie.ig.mixins.json",
+        "src/data/java/net/claustra01/tfie/data/DataEntryPoint.java",
+        "src/data/java/net/claustra01/tfie/data/ig/",
+        "src/data/java/net/claustra01/tfie/data/recipes/ArcFurnaceRecipes.java",
+        "src/data/java/net/claustra01/tfie/data/recipes/AlloySmelterRecipes.java",
+        "src/data/java/net/claustra01/tfie/data/recipes/IECraftingRecipes.java",
+        "src/data/java/net/claustra01/tfie/data/recipes/RecipeOverrides.java",
+        "src/generated/resources/data/tfie/recipe/arcfurnace/alloy/",
+        "src/generated/resources/data/tfie/recipe/arcfurnace/ig/",
+        "src/generated/resources/data/immersiveengineering/recipe/crafting/sheetmetal_iron.json",
+        "src/generated/resources/data/immersivegeology/recipe/",
+        "src/generated/resources/data/immersivegeology/structure/multiblocks/",
+        "src/main/resources/assets/tfie/manual/",
+        "src/main/resources/assets/immersiveengineering/manual/autoload.json",
+        "src/main/resources/assets/tfc/patchouli_books/field_guide/",
+        "src/main/resources/assets/tfie/lang/en_us.json",
+        "src/main/java/net/claustra01/tfie/compat/jei/ (IG display adjustments only)",
+        "src/main/java/net/claustra01/tfie/gametest/ig/",
+        "src/main/java/net/claustra01/tfie/gametest/press/MetalPressGameTests.java",
+        "src/main/java/net/claustra01/tfie/gametest/furnace/",
+        "src/main/java/net/claustra01/tfie/gametest/crafting/CraftingGameTests.java",
+        "src/main/java/net/claustra01/tfie/gametest/ledger/RecipeLedgerGameTests.java",
+        "src/main/java/net/claustra01/tfie/gametest/integration/IntegrationAcceptanceGameTests.java",
+        "tests/acceptance.json",
+        "tests/e2e/ig-integration.mjs",
+        "tests/e2e/ (updates to metal-press, general-crafting, furnace-screens, recipe-ledger and guide-jei)"
+      ]
+    },
+    {
+      "id": "M17",
+      "features": [
+        "F-030"
+      ],
+      "dependsOn": [
+        "M02",
+        "M05",
+        "M13",
+        "M16"
+      ],
+      "approach": "**Classification table and registry coverage.** Build a curated classification table from the actual IE and IG item registries exposed by the M16 catalog. Include every item in both namespaces, including BlockItems, creative-only items, uncraftable items and stack-size-1 items. Each row records the exact Item ID, classification kind (explicit TFIE definition, inherited upstream definition, or reasoned IItemSize exception), adopted size and weight, and inheritance source. DataGen enumerates the registries and fails if any target is missing from the table; this is the future-version guard. Do not auto-classify by substring or by mod namespace.\n\n**Values and exceptions.** Classify first by the same shape and use in TFC/TFCM, then by the corresponding Powered TFC and IaFTFC shapes. Distinguish Plate, Sheet, Sheetmetal, Storage Block and Plated Block. Do not add a TFIE definition for an item already covered by TFCM or another upstream provider. Do not classify all machine blocks as one giant/heavy group. Preserve `tfie:molds` at normal/medium and the Sheet mold stack limit. Do not alter durability, charge, tank, contents, equipment conditions or custom components. For items or blocks that implement IItemSize, emit no static override; record the item ID, condition, reason, existing handler and representative expected states in the exception table, and test empty/filled or assembled/disassembled states.\n\n**Data generation.** Add classification item tags and TFC Item Size data from the table. Keep IE definitions unconditional. IG entries are referenced through generated tags, so an absent IG simply leaves those tags empty and does not produce an unresolved direct Item ingredient. Generate only one effective classification per item; inherited entries produce no duplicate item_size file. Static definitions remain normal datapack data, so a higher-priority item-specific override is visible after reload. Keep the existing `tfie:molds` file and its generated tag intact.\n\n**Behavior and display.** Use TFC ItemSizeManager as the only effective-value source. Confirm that TFC's existing precedence still applies to IItemSize exceptions and that no TFIE code writes the standard value back after reload. Verify crate insertion and extraction against the F-021/F-025 settings without loosening IE rejections. Add Tooltip and storage E2E checks in en_us, including state-dependent exceptions and IG-absent startup. All feature tests run in FirmaLife 3.0.16 configurations, with IG absent and present for conditional loading.\n\n**Verification.** GameTests compare the full registry against the classification table and compare ItemSizeManager results against the adopted values. Add a test datapack that changes a representative static value; after reload, the new value must drive tooltips and crate behavior. Test special IItemSize states separately. Do not use an implementation-derived default fallback as evidence of classification.",
+      "scope": [
+        "src/main/java/net/claustra01/tfie/common/size/ (classification table, inheritance and exception records)",
+        "src/main/java/net/claustra01/tfie/TFIE.java (only if runtime table registration is needed)",
+        "src/data/java/net/claustra01/tfie/data/DataEntryPoint.java",
+        "src/data/java/net/claustra01/tfie/data/providers/BuiltinItemSizes.java",
+        "src/data/java/net/claustra01/tfie/data/providers/ItemSizeTags.java",
+        "src/data/java/net/claustra01/tfie/data/providers/ItemSizeDefinitions.java",
+        "src/data/java/net/claustra01/tfie/data/ig/IGItemSizeDefinitions.java",
+        "src/generated/resources/data/tfie/tfc/item_size/",
+        "src/generated/resources/data/tfie/tags/item/ (classification tags)",
+        "src/generated/resources/data/tfie/tfc/item_size/molds.json (preserved)",
+        "src/main/java/net/claustra01/tfie/gametest/itemsize/",
+        "src/main/java/net/claustra01/tfie/gametest/itemsize/testpack/",
+        "src/main/java/net/claustra01/tfie/gametest/crate/CrateGameTests.java",
+        "tests/acceptance.json",
+        "tests/e2e/item-sizes.mjs"
+      ]
+    },
+    {
+      "id": "M18",
+      "features": [
+        "F-031"
+      ],
+      "dependsOn": [
+        "M02",
+        "M11",
+        "M12",
+        "M13",
+        "M16"
+      ],
+      "approach": "**Metal and fluid mapping.** Use the M16 catalog to enumerate the selected IG metal, fluid, shape, smelting, alloy and casting registrations. Define an explicit mapping table: TFC metals to `tfc:metal/<metal>`, TFCM-added metals to `tfcm:metal/<metal>`, Chromium and Stainless Steel to `firmalife:metal/<metal>`, ordinary molten iron to `tfc:metal/cast_iron`, Pig Iron to `tfc:metal/pig_iron`, and Wrought Iron alloy input to `tfc:metal/wrought_iron`, kept distinct from ordinary molten iron. IG-specific metals without a TFC/TFCM/FirmaLife target keep their IG fluid and change the ingot-equivalent basis from 144 mB to 100 mB. Never infer a namespace or iron kind from a name.\n\n**Liquid smelting.** Generate same-ID overrides from the IG registrations, not per-metal recipe ID lists. Change the 100 mB ingot basis on both the generating and consuming side. Preserve existing yields, temperatures, fuel, flux, time, energy and machine capacity. Change the Pig Iron to Steel liquid process to `tfc:metal/pig_iron` in and `tfc:metal:steel` out on the 100 mB basis, retaining its IG conditions and not porting the TFIE solid steel recipe. Do not add a TFIE liquid route for metals that have none.\n\n**Casting.** Generate same-ID overrides for the existing IG molds. Use 100 mB for Ingot, Plate, Rod and Wire with outputs 1, 1, 2 and 4, and 400 mB for Gear with output 1. Preserve IG molds, times and power. Normal iron casts only the shapes that exist for Cast Iron. Pig Iron supports only the Ingot cast from 100 mB to one TFC Pig Iron Ingot; disable its Plate, Rod, Wire and Gear casts. Disable all IG Nugget and Storage Block casts, including those for mapped metals, without deleting item registration or unrelated storage conversion. Do not add Plated Block casting, and do not change TFCM's 10 mB Nugget or 9:1 conversion.\n\n**Foundry alloys.** Use the shared F-032 alloy table and generate the Foundry unit recipes: Bronze copper 9 + tin 1 to bronze 10, Hastelloy nickel 7 + chromium 3 + molybdenum 2 + wrought iron 1 + tungsten 1 to hastelloy 14, and Stainless Steel steel 5 + chromium 2 + nickel 1 to stainless steel 8. Keep IG's integer-multiple processing; do not turn the 100 mB ingot basis into a minimum batch multiplier. Preserve the existing IG Foundry conditions and add no Arc Blueprint requirement. Leave IG-specific alloys with no corresponding TFIE definition on their existing IG process.\n\n**Conditions and reload.** Emit exact-ID generated JSON only, with ModLoaded, item/fluid existence, TFCM enablement and FirmaLife conditions. Record every skipped ID and reason. On IG absence, disabled material or missing target item/fluid, omit only that link and never fall back to the old IG fluid, another metal or an empty input. Confirm that reload and higher-priority datapacks affect new processes. Check generated-list behavior so deleted casts cannot reappear.\n\n**Verification and display.** Use independent expected tables derived from the released IG jar for the metal mapping, smelting quantities, casting matrix, Pig Iron exceptions and Foundry ratios. GameTests cover AC-F031-001 through 006, including insufficient-fluid cases, integer multiples, reload and disabled materials. E2E covers AC-F031-007 with JEI in en_us, comparing displayed fluid, amount, mold, output count and the actual machine process. Run only in the FirmaLife 3.0.16 plus IG configuration required by F-032.",
+      "scope": [
+        "src/main/java/net/claustra01/tfie/compat/ig/metal/ (fluid and shape mapping, ingot basis, Foundry ratios)",
+        "src/main/java/net/claustra01/tfie/compat/ig/ (extensions only for IG metallurgy, if required)",
+        "src/main/java/net/claustra01/tfie/mixin/compat/ig/ (only if Foundry or casting behavior cannot be expressed by JSON)",
+        "src/main/resources/tfie.ig.mixins.json",
+        "src/data/java/net/claustra01/tfie/data/DataEntryPoint.java",
+        "src/data/java/net/claustra01/tfie/data/ig/IGMetallurgyRecipes.java",
+        "src/data/java/net/claustra01/tfie/data/ig/IGFluidRecipeCatalog.java",
+        "src/data/java/net/claustra01/tfie/data/ig/IGFoundryRecipes.java",
+        "src/generated/resources/data/immersivegeology/recipe/ (liquid smelting, casting, alloy overrides and disables)",
+        "src/main/java/net/claustra01/tfie/compat/jei/ (IG metallurgy display fixes only)",
+        "src/main/java/net/claustra01/tfie/gametest/ig/metallurgy/",
+        "tests/acceptance.json",
+        "tests/e2e/ig-metallurgy.mjs"
+      ]
     }
   ]
 }

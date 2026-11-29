@@ -7,10 +7,10 @@
   },
   "agents": {
     "plan": {
-      "command": "claude",
-      "model": "claude-opus-5-5",
-      "effort": "high",
-      "type": "claude"
+      "command": "opencode",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "effort": "max",
+      "type": "opencode"
     },
     "implementation": {
       "command": "codex",

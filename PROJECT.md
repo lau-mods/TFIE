@@ -2040,6 +2040,375 @@ Coke Oven、種子Squeezer、High Carbon Steel鍛造、IE Crafting Table製作�
 Expected Result:
 Coke Ovenは6,000ticksで最大4原料を処理してCoke4個とCreosote2,000mBを追加する。種子はSqueezerでPlant Oilを製造する。対象High Carbon Steel鍛造成功時だけSlag1個を生成し、満杯Inventoryでは金床位置へ排出する。IE Crafting TableはTreated Lumberを用いる。Components Blueprintの標準金属、Fluorescent Tube、固定Minecraft Bucketを維持し、Minecraft金床入手経路・TFC金床修理・AFC Rubber製造利用・鉱石不足の救済・Wool→Stringを追加しない。第35章の全差分と第36章の全受入行は、それぞれ対応するゲーム検証を通過する。検証方式: GameTestおよびE2E。
 
+### F-030: IE・IGアイテムのTFC重量・サイズ
+
+#### Description
+
+Immersive EngineeringおよびImmersive Geologyのアイテムへ、TFCのsizeとweightを適用する。対象版のItem Registryに存在する`immersiveengineering`および`immersivegeology`名前空間の全アイテムを、BlockItemを含めて対象とする。素材、鉱石、中間生成物、工具、武器、防具、部品、金型、容器、建材、機械ブロックを含み、Creative専用品、製作レシピのない品、スタック上限1の品という理由だけでは除外しない。IGの対応版と導入条件はF-032に従う。
+
+各対象は、TFIEによる明示分類、採用値と一致する既存定義の継承、理由を記録した特殊例外のいずれか一つへ割り当てる。既存定義を継承する場合も、対象ID、適用元、採用するsize・weightを分類表へ記録する。TFCの既定値が返ることだけを分類済みの根拠としない。未分類、矛盾する重複分類、理由のない例外を残さない。
+
+分類は、同じ形状・用途のTFC/TFCMアイテムを第一の基準とする。その他のアイテムは、claustra01によるPowered TFCとIaFTFCの分類を参照し、対応する形状・用途に基づいて値を定める。名前の部分一致だけで分類せず、Plate、Sheet、Sheetmetal、Storage Block、Plated Blockを区別する。既にTFCMなど別Modで対応済みの場合はTFIEで重複対応を行わない。全機械ブロックを一律に巨大・重量級へ分類する処理は設けない。
+
+既存の`tfie:molds`の分類とSheet金型のスタック上限1を維持する。その他の工具・防具・容器等についても、TFC標準の収納判定と各アイテム固有の使用条件を両立させる。重量・サイズの登録を理由に、耐久、充電量、液量、内容物、装備条件、専用Componentを変更しない。
+
+特殊例外は、アイテムまたは対象ブロックが`IItemSize`で独自の判定を行う場合など、静的データへ置換すると既存の意味を失うものに限定する。例外にはItem ID、適用条件、理由、使用する既存処理、代表状態の期待値を記録する。状態依存の判定は空・内容物あり等の状態ごとに維持し、例外を無検証の対象外として扱わない。
+
+分類タグとTFC Item SizeデータはDataGenで生成する。上流に同じ採用値の有効な定義がある場合は、その定義を継承して重複定義を避ける。IG未導入時に存在しないItem IDの参照で読込を妨げない。静的Item Sizeデータで管理する対象は、上位データパックによる値の変更を認め、再読込後の実効値へ反映する。特殊例外として維持する`IItemSize`の判定には、TFCの既存の取得優先順位を適用する。
+
+対象件数は採用したIE・IG版の実登録集合から確定する。今後のMinecraft 1.21.1対応版で追加されたアイテムも対象に含め、分類漏れを検出する。参照Modの件数をTFIEの期待件数へ転用しない。
+
+分類方式は[Powered TFCの分類タグ](https://github.com/lau-mods/powered-TFC/tree/eab995f4030d0f83ef57060c8ba4098010c27edc/src/main/resources/data/poweredtfc/tags/item/item_size)と[全数検証](https://github.com/lau-mods/powered-TFC/blob/eab995f4030d0f83ef57060c8ba4098010c27edc/src/main/java/net/claustra01/poweredtfc/gametest/ItemSizeGameTests.java)、金属形状の値は[TFCM v2.2.1のMetalForm](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/common/metal/MetalForm.java)、個別分類は[IaFTFCのTfcCompatData](https://github.com/lau-mods/IaFTFC/blob/c6bee8e29734515379e788620e6ec91401f71204/src/main/java/net/claustra01/iaftfc/datagen/TfcCompatData.java)を参照する。実効値の取得順は[TFC v4.2.16のItemSizeManager](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/component/size/ItemSizeManager.java)に従う。
+
+#### Acceptance Criteria
+
+##### AC-F030-001: 全登録アイテムの分類
+
+Preconditions:
+F-032の完了後に作業を始める。基準IEを含む必須構成と、基準IGを追加した構成を用意する。対象版のItem Registryと、採用値・継承元・特殊例外を記録した分類表を用意する。
+
+Action:
+対象名前空間の全ItemをBlockItemも含めて列挙し、分類表と実効定義を照合する。
+
+Expected Result:
+全対象が明示分類、既存定義の継承、理由付きの特殊例外のいずれか一つに属する。未分類と矛盾する重複分類は0件となる。Creative専用品や製作レシピのない品も照合集合に含まれ、TFC既定値への暗黙のフォールバックを分類完了として数えない。検証方式はGameTestとする。
+
+##### AC-F030-002: 形状別の採用値
+
+Preconditions:
+本Featureの金属形状表と、工具・防具・部品・容器・建材・機械の分類表に属する全アイテムを用意する。
+
+Action:
+各ItemStackについて`ItemSizeManager`からsizeとweightを取得し、分類表の期待値と照合する。
+
+Expected Result:
+全対象の実効値が採用値と一致する。PlateとSheet、金属Dustと鉱石Powder、Storage BlockとPlated Blockを混同しない。既存金型のnormal・mediumとSheet金型のスタック上限1を維持する。検証方式はGameTestとする。
+
+##### AC-F030-003: 収納判定への適用
+
+Preconditions:
+各sizeの代表品、TFCの収納容器、IE Wooden CrateとReinforced Crateを用意する。Crateの許容値はF-021・F-025の採用設定を使用する。
+
+Action:
+収納を許可する品と拒否する品を、各容器へ実際に出し入れする。
+
+Expected Result:
+容器固有の条件とTFCの実効sizeに従って収納可否が決まり、表示上の分類と判定が一致する。F-021の収納制限を緩和せず、拒否された操作でアイテムを消失・複製しない。検証方式はGameTestとする。
+
+##### AC-F030-004: 条件付き読込とデータ変更
+
+Preconditions:
+IGなし・ありの構成、および静的Item Sizeデータで管理する代表アイテムの分類値を変更する上位データパックを用意する。
+
+Action:
+DataGenを実行し、生成資源を用いて起動する。データパックを変更して再読込し、実効値を取得する。
+
+Expected Result:
+IGなしでもIEの全対象に分類を適用し、未登録IGアイテムの参照エラーを生じない。IGありでは両Modの全対象に適用する。静的データで管理する対象は再読込後に有効なデータパックの値となり、コードで標準値へ戻さない。特殊例外の`IItemSize`には既存の取得優先順位を適用する。検証方式はGameTestとし、DataGen出力の照合を補助証拠とする。
+
+##### AC-F030-005: 重量・サイズの表示
+
+Preconditions:
+en_usのクライアントで、各分類の代表品と状態依存の例外を用意する。
+
+Action:
+InventoryのTooltipと収納操作を表示し、分類と収納結果が分かる画面を撮影する。
+
+Expected Result:
+TFCの重量・サイズ表示が実効値と一致し、未解決翻訳キー、重複表示、内容物の表示欠落を生じない。IG未導入時にIGの登録物を表示参照しない。検証方式はE2Eとする。
+
+### F-031: IG液体金属精錬と鋳造
+
+#### Description
+
+IGの既存液体金属精錬とFoundry鋳造を、TFC・TFCM・FirmaLifeの既存金属流体および形状別金属量へ接続する。Ingot1個相当を100mBとする。適用するIG版、鉱石処理の採否、合金配合はF-032に従う。
+
+対象は、IGに既存の精錬・鋳造経路があり、対応先の金属・流体・出力形状が存在するものとする。TFC既存形状、FirmaLife固有金属の既存形状、TFCM追加金属・追加形状の標準出力は詳細仕様第6章の提供元を維持する。TFC/TFCM体系に対応しないIG固有金属は、IGの液体金属を用いて144mBから100mBにレシピを上書きする。
+
+金属・流体の対応は次の規則とする。名称だけから名前空間や鉄の種類を推定せず、対応表として定義する。
+
+| IG側の対象・用途 | 採用する対応 |
+|---|---|
+| TFC既存金属の液体 | 対応する既存の`tfc:metal/<metal>`を使用する。 |
+| TFCM追加金属の液体 | 対応する既存の`tfcm:metal/<metal>`を使用する。 |
+| Chromium・Stainless Steel | 対応する既存の`firmalife:metal/<metal>`を使用する。 |
+| 通常のMolten Iron | `tfc:metal/cast_iron`へ対応させる。 |
+| Molten Pig Iron | `tfc:metal/pig_iron`へ対応させる。 |
+| 合金材料として指定するWrought Iron | `tfc:metal/wrought_iron`を使用し、通常のMolten Ironとは区別する。 |
+
+対応金属の液体精錬では、Ingot1個相当を表す基準液量を100mBへ変更する。Pig Ironも同じ基準を用いる。実際の出力量は、この基準量とIG既存の処理数量・歩留まりによって定まる。歩留まり、温度条件、燃料・Flux条件、処理時間、電力、機械容量は、F-032で変更する合金配合を除きIGの定義を維持する。液体の生成側と消費側へ同じ対応を適用する。
+
+IGのPig IronからSteelへの液体精錬を維持し、入力を`tfc:metal/pig_iron`、出力を`tfc:metal/steel`へ変更する。入出力の基準液量を100mB体系へ合わせ、IG固有の精錬条件を維持する。この処理へTFIEのWrought IronとCoke Dustによる固体製鋼レシピを移植しない。
+
+鋳造は次の形状と数量を採用する。対象金属に存在しない形状を新設せず、別金属の形状へ代替しない。IGの既存金型、加工時間、電力を維持し、流体、液量、出力アイテム、出力数を本表へ合わせる。
+
+| 出力形状 | 入力液量 | 出力数 |
+|---|---:|---:|
+| Ingot | 100mB | 1 |
+| Plate | 100mB | 1 |
+| Rod | 100mB | 2 |
+| Wire | 100mB | 4 |
+| Gear | 400mB | 1 |
+
+通常のIron鋳造はCast Ironの実在する形状を出力する。Pig IronはIngot専用とし、`tfc:metal/pig_iron`100mBから`tfc:metal/ingot/pig_iron`1個を生成する。IGが通常Ironを結果材として生成するPig Iron用Plate・Rod・Wire・Gearの鋳造レシピは無効化する。
+
+IGのNuggetおよびStorage Blockの鋳造は、対応金属の有無にかかわらず無効化する。この禁止は鋳造レシピに限定し、Nugget・Storage Blockの登録や、対象外の保管用変換まで削除しない。TFCMのNugget10mBと既存9対1変換は変更しない。Plated Blockの100mBをIG Storage Blockの鋳造量へ流用せず、Plated Block鋳造も追加しない。
+
+Foundryの液体合金は、F-032の比率と総金属量を満たす整数mBの単位配合で定義する。例えばCopper9mBとTin1mBからBronze10mBを生成する単位配合とし、IG既存の整数倍処理を維持する。Ingot換算数量の各項を100倍した量を、最小処理単位として強制しない。
+
+上書きJSONはDataGenで生成する。IGの金属登録、形状・流体の登録情報、液体精錬と合金の登録情報を列挙元とし、対応表と形状量から対象ID、入力、出力を展開する。金属ごとの全Recipe IDを個別列挙した実装や、手書きJSONだけを生成経路とする実装は採用しない。Pig Iron等の登録体系が異なる対象は、意味と処理規則を明記した例外として生成対象に含める。
+
+既存IGレシピの変更と無効化は元の完全Recipe IDへ出力し、同じ経路を別IDで重複追加しない。生成済み資源も出荷対象とする。ここでいう動的生成はDataGen実行時の生成を指し、IG更新時には対象版の登録情報へ合わせてDataGenを再実行する。
+
+IG未導入、対象素材の無効化、参照Item・Fluid不在の場合は該当連携を読み込まず、Recipe IDと理由を記録する。対応済み金属のTFC側配合が無効になっても、置換前のIG流体・別金属・空入力へ切り替えない。上位データパックと再読込の共通条件はF-028およびF-032に従う。
+
+生成方式は[IGRecipes](https://github.com/Immersive-Geology-Team/Immersive-Geology/blob/288da1464f3abb030c5afdb66c0d8a785a303fcd/src/datagen/java/com/igteam/immersivegeology/common/data/generators/IGRecipes.java)、液体精錬は[BulkBlastFurnaceCharge](https://github.com/Immersive-Geology-Team/Immersive-Geology/blob/288da1464f3abb030c5afdb66c0d8a785a303fcd/src/main/java/com/igteam/immersivegeology/common/block/multiblocks/recipe/BulkBlastFurnaceCharge.java)と[BulkBlastFurnaceOxideCharge](https://github.com/Immersive-Geology-Team/Immersive-Geology/blob/288da1464f3abb030c5afdb66c0d8a785a303fcd/src/main/java/com/igteam/immersivegeology/common/block/multiblocks/recipe/BulkBlastFurnaceOxideCharge.java)、液体合金の単位量は[FoundryAlloyRecipe](https://github.com/Immersive-Geology-Team/Immersive-Geology/blob/288da1464f3abb030c5afdb66c0d8a785a303fcd/src/main/java/com/igteam/immersivegeology/common/block/multiblocks/recipe/FoundryAlloyRecipe.java)を参照する。これらのソースcommitと基準配布JARを同一と仮定せず、採用版の実登録・配布資源と照合する。
+
+#### Acceptance Criteria
+
+##### AC-F031-001: 登録情報からの上書き生成
+
+Preconditions:
+基準IGを導入したDataGen環境と、対象版の登録情報から独立に照合した金属・形状・精錬・鋳造の期待集合を用意する。
+
+Action:
+DataGenを実行し、生成Recipe ID、入出力、条件、無効化集合を期待集合と照合する。同じ入力版で再実行する。
+
+Expected Result:
+対象集合を過不足なく生成し、Pig Ironの特例も含む。金属ごとのRecipe ID列挙へ依存せず、対象外金属や存在しない形状を追加しない。再実行で意図しない差分を生じず、ゲームへ読み込まれる集合も生成結果と一致する。検証方式はGameTestとし、DataGen出力の照合を補助証拠とする。
+
+##### AC-F031-002: 液体精錬の接続と数量
+
+Preconditions:
+対応表の全金属について、IG既存の有効な精錬入力と必要な燃料・Flux・温度条件を用意する。数量照合では歩留まりを特定した条件を用いる。
+
+Action:
+IGの液体精錬を実行し、流体ID、基準量、歩留まりを反映した出力量、費用と処理条件を測定する。
+
+Expected Result:
+対象流体を100mBのIngot基準で生成し、既存歩留まりを100%へ置換しない。精錬で得た流体を対応する鋳造へ投入し、旧IG流体だけを要求する不一致を残さない。検証方式はGameTestとする。
+
+##### AC-F031-003: 鋳造の形状別金属量
+
+Preconditions:
+各対応金属の実在するIngot・Plate・Rod・Wire・Gearの鋳造と、対応する金型を用意する。
+
+Action:
+本Featureの液量を投入して各鋳造を実行し、必要量に不足する場合も照合する。
+
+Expected Result:
+100mBからIngot1個、Plate1個、Rod2個、Wire4個、400mBからGear1個となる。標準出力アイテムが一致し、液量不足では開始しない。存在しない形状や別金属への代替出力を生じない。検証方式はGameTestとする。
+
+##### AC-F031-004: 鉄系流体とPig Ironの処理
+
+Preconditions:
+Cast Iron、Pig Iron、Wrought Iron、Steelの流体と、通常Iron・Pig Iron用のIG鋳造およびPig IronからSteelへの液体精錬を用意する。
+
+Action:
+各流体の受理先、Pig IronのIngot鋳造、Pig IronからSteelへの精錬、合金のWrought Iron入力を照合する。
+
+Expected Result:
+通常IronはCast Ironへ、Pig IronはPig Ironへ対応する。Pig Iron100mBからTFC Pig Iron Ingot1個を生成し、Pig Ironから通常Iron部材を鋳造しない。Pig IronからSteelへの精錬は維持される。Wrought Iron指定の合金入力へCast Ironを混入させない。検証方式はGameTestとする。
+
+##### AC-F031-005: 禁止する鋳造と条件不成立
+
+Preconditions:
+IGの全Nugget・Storage Block鋳造IDと、Pig Ironの非採用形状のIDを照合集合とする。対象素材を無効にした構成も用意する。
+
+Action:
+起動直後と再読込後にレシピ検索・鋳造を試し、対象外のアイテム登録と保管用変換も照合する。
+
+Expected Result:
+禁止した鋳造が成立せず、IG更新で追加された同じ対象形状も無効化集合へ含まれる。アイテム登録と対象外の保管用変換を巻き込まない。素材無効化時に元IGレシピを代替として復活させず、対象IDと理由を記録する。検証方式はGameTestとする。
+
+##### AC-F031-006: 液体合金と整数倍処理
+
+Preconditions:
+F-032のFoundry合金を有効にし、1単位分、複数単位分、特定成分が不足する入力を用意する。
+
+Action:
+合金処理を実行し、消費流体と出力流体の種類・比率・総量を測定する。
+
+Expected Result:
+F-032の採用配合と一致し、整数mBの単位配合を整数倍して処理する。100mB換算を理由に不要な最小バッチ拡大を生じず、成分不足では不足した配合を開始しない。IG専用設備へArc用Blueprintを要求しない。検証方式はGameTestとする。
+
+##### AC-F031-007: 鋳造・精錬の表示
+
+Preconditions:
+JEIを導入したen_usクライアントで、液体精錬、全採用鋳造、鉄系処理、液体合金を表示する。
+
+Action:
+入力流体、液量、金型、出力数、生成物と実際の機械処理を撮影・照合する。
+
+Expected Result:
+表示と実処理が一致し、削除した鋳造を表示しない。未登録の流体・形状を表示参照せず、旧144mB基準の説明を採用済みレシピへ残さない。検証方式はE2Eとする。
+
+### F-032: IG連携と既存機能の調整
+
+#### Description
+
+IG連携機能の各FeatureのDescriptionに担当する詳細仕様を収録する。本Featureに明記した追加対象、変更値および例外は、F-001からF-029、Global Requirementsおよび既存ACの対応する期待値に優先する。明記していない対象集合、数量、Recipe ID、mode、温度、保存、同期、形成条件、非追加指定は維持する。既存Feature IDとAC IDは変更せず、影響する既存ACを変更後の期待値で検証する。既存ACを検証対象から除外しない。
+
+本Featureは、対応環境・登録、素材対応、加工経路の採否、合金、Metal Press、一般クラフト、マルチブロック、削除・置換台帳、表示、データ互換および統合受入の追加・変更を担当する。重量・サイズはF-030、液体金属の対応・数量・鋳造とそのDataGenはF-031を正本とし、重複した仕様を設けない。
+
+IGとの接続は本書で指定した範囲に限定する。基準版はMinecraft 1.21.1・NeoForge向けの[Immersive Geology v0.9.1-b5526 Release](https://www.curseforge.com/minecraft/mc-mods/immersive-geology/files/9664029)とし、今後公開されるMinecraft 1.21.1対応IGも保守対象とする。実装・検証では使用した配布版とソースrefを記録し、未公開・未検証の将来版を検証済みとして扱わない。
+
+IGは任意連携とする。IGなしでも既存の必須構成で起動し、IG用クラス・Item・Fluid・構造の参照で読込を妨げない。HS-SteelとIron Sheetmetalの修正はIG未導入時にも適用する。既存の他Modの必須・任意依存条件は維持する。TFIEからIGの鉱石・鉱脈登録、生成設定、鉱種を変更しない。
+
+鉱石加工と精錬の採否は次のとおりとする。
+
+| 対象経路 | 採用する処置 |
+|---|---|
+| IGの粉砕、選鉱、洗浄、化学処理、中間生成物の加工 | IGの既存処理を維持する。 |
+| IGが追加する、原鉱石・鉱石加工物からIngotを直接得る精錬 | 対象Recipe IDを特定して無効化する。対象には、IG Crushed OreからIngotへの直通精錬を含める。その他、TFIE本体機能で無効化しているレシピと同等のものは無効化する。 |
+| IGの化学処理後の中間生成物を用いる終端精錬 | 既存処理を維持する。 |
+| IGの既存液体金属精錬とPig IronからSteelへの処理 | 処理経路を維持し、流体・金属量をF-031へ合わせる。 |
+| TFIEのBriquet製錬、既存高炉、TFCMの鉱石加工とTFC Heating | 本書の既存仕様を維持する。 |
+
+上記の例外はIGの採用した後段レシピに限定する。IGの鉱石処理全体を名前空間または機械種別で一括削除しない。
+
+IG化学処理後のArc精錬は、Briquet・Insulating Glassと同様に、Blueprint未装着時および全modeで許可する基本加工へ追加する。IG由来の合金はこの例外に含めない。既存TFIEに対応するIE Arc合金にはF-006の固定modeを適用し、同じ配合のmode不要経路を残さない。対応する既存配合がないIG固有合金は、後述の採用規則に従う。F-004のArc出力温度・出力容量・確定処理を維持する。
+
+IG合金のうち既存TFIEに対応配合があるものは、詳細仕様第9・12章の材料、比率、出力数、標準出力に合わせて再定義する。IE Arcは第9章、Alloy Kilnは第12章を基準とし、IG専用の液体合金は第9章の対応配合を基準とする。同じIE機械で既存TFIEの正規レシピと競合するIGレシピは、TFIE正規レシピへの置換として一意化し、二重登録とmodeを要求しない別経路を残さない。IG専用設備へArc用Blueprintを要求しない。
+
+基準IGのFoundry合金は次の比率へ再定義する。数値は整数mBによる単位配合であり、F-031の整数倍処理を適用する。
+
+| 出力合金 | 入力流体と単位量 | 出力流体と単位量 |
+|---|---|---|
+| Bronze | `tfc:metal/copper`9、`tfc:metal/tin`1 | `tfc:metal/bronze`10 |
+| Hastelloy | `tfc:metal/nickel`7、`firmalife:metal/chromium`3、`tfcm:metal/molybdenum`2、`tfc:metal/wrought_iron`1、`tfcm:metal/tungsten`1 | `tfcm:metal/hastelloy`14 |
+| Stainless Steel | `tfc:metal/steel`5、`firmalife:metal/chromium`2、`tfc:metal/nickel`1 | `firmalife:metal/stainless_steel`8 |
+
+Stainless SteelはTFIEの既存固定配合表にないため、[FirmaLife v3.0.16の合金範囲](https://github.com/eerussianguy/firmalife/blob/v3.0.16/src/generated/resources/data/firmalife/recipe/alloy/stainless_steel.json)に従い、本Featureの固定配合としてSteel62.5%・Chromium25%・Nickel12.5%を採用する。これはFirmaLifeの許容範囲から採用する値であり、上流の固定配合を引用するものではない。この定義と同じ比率でTFIEのArc合金へStainless Steelレシピを追加する。
+
+上記以外のIG合金でも、既存TFIEの対応配合を優先する。対応配合がないものは、TFCMまたは既存の素材提供元に採用済みの合金定義がある場合、その条件へ整合させる。対応する既存定義がないIG固有合金は既存IGの処理を維持し、TFIEに新しい合金・流体・製法を追加しない。
+
+HS-Steelは、TFIEおよびIGの該当配合を次の値へ修正する。TFIE正規Recipe IDは`tfie:arcfurnace/alloy/high_speed_steel`を維持する。
+
+| 項目 | 採用値 |
+|---|---|
+| 主入力 | Steel Ingot12個とする。 |
+| 添加材 | Tungsten、Vanadium、Molybdenum、ManganeseのIngotを各1個とする。 |
+| 出力 | `tfcm:metal/ingot/high_speed_steel`16個とする。 |
+| Blueprint mode | 2とする。 |
+| FE・時間 | 409,600FE・800ticksとし、出力Ingot1個当たり25,600FE・50ticksを維持する。 |
+| 副産物・温度 | Slag等の副産物を追加せず、既存の90%出力温度規則を適用する。 |
+
+Metal Pressは、TFIEが担当する金属・形状と重複するIGレシピを無効化する。重複は金属、入力用途、金型、出力形状で判定し、出力数が異なるものも競合に含める。TFIEのIngot1個からPlate1個、Ingot2個からSheet1個、Ingot1個からRod2個、Ingot1個からWire4個という数量と、2,400FE・60ticksを維持する。TFIEが担当しない金属・形状や、Gear等の非重複加工を一括削除しない。
+
+Iron Sheetmetalは`immersiveengineering:crafting/sheetmetal_iron`を上書きし、入力を`#c:plates/wrought_iron`4個、出力を`immersiveengineering:sheetmetal_iron`4個とする。配置は既存の菱形とする。100mBのPlateを用い、200mBのTFC Sheetへ変更しない。Wrought Ironを`c:plates/iron`や`c:ingots/iron`へ追加せず、このレシピの材料指定だけを変更する。
+
+IGのマルチブロックに含まれる構造用金属Storage Blockは、対応するTFC/TFCMのPlated Blockへ差し替える。対応する既存金属がFirmaLifeに属する場合は、その既存Plated Blockを使用する。構造用の通常IronはWrought Ironへ対応させ、溶融IronのCast Iron対応を構造へ一律適用しない。IG独自金属で対応するPlated Blockがないものと、Engineering Block・Sheetmetal・Scaffolding等の固有部材は維持する。
+
+対象構造、置換前Block ID、置換後Block IDを対応表として管理する。寸法、座標、形成起点、マスター位置、回転・鏡映、方向を持つBlockStateを維持し、形成判定、材料表示、解体復元で同じ構成材を使用する。置換箇所は指定Block IDの一致を要求し、共通storage blockタグによる別ブロックへの代用を認めない。形成済み状態の保存・再開は既存の機械処理に従う。
+
+削除・置換はF-027の方式へ統合し、元の完全Recipe ID、処置、理由、有効条件、生成規則を台帳へ記録する。静的レシピはDataGenで同一IDの上書きまたは無効化JSONを生成する。実行時生成がある対象はその生成結果も照合し、初回起動と再読込後に削除済み経路を復活させない。対象外の名前空間、機械、保管用変換を巻き込まない。
+
+素材無効化やOptional Mod不在では、該当する変更済み連携だけを省略し、IDと理由を記録する。禁止した元レシピを救済経路として有効化しない。上位データパックの有効値を新規処理へ反映し、同じ経路を上書きと追加の両方で登録しない。専用サーバー、保存、同期、再読込にはF-028の共通条件を適用する。
+
+JEI、IE Manual、TFC Field GuideおよびIG構造の材料表示を、実際に有効なレシピと構造へ合わせる。IGなし、IGあり、FirmaLifeは常にありで対象素材無効化を区別して受入検証する。既存の252 Metal Press、33 Briquet、19 Arc配合等はTFIE既存集合の件数として照合し、IGの後段精錬や専用設備レシピを含む総数へ流用しない。F-030・F-031の追加集合も別に全数照合する。
+
+#### Acceptance Criteria
+
+##### AC-F032-001: 対応環境と登録境界
+
+Preconditions:
+既存の必須構成、基準IG追加、IGとFirmaLife追加の各構成を用意する。各構成の配布版とソースrefを記録する。
+
+Action:
+クライアントと専用サーバーを起動し、連携の有効状態、鉱石・鉱脈登録、生成設定を上流の同一版・同一設定と照合する。
+
+Expected Result:
+IGなしでも既存構成が起動し、IGありでは採用連携だけが有効となる。TFIEによるIG鉱石・鉱脈の登録・生成変更を生じない。将来のMinecraft1.21.1対応IGへ更新する場合も同じ境界で版差分を照合し、使用していない版を検証済みとして記録しない。検証方式はGameTestおよびE2Eとする。
+
+##### AC-F032-002: 直接精錬の禁止とIG加工の維持
+
+Preconditions:
+IGの直接鉱石精錬の削除集合、維持する鉱石処理集合、化学処理後のArc例外集合を、対象版のRecipe IDと入力から作成する。
+
+Action:
+各削除対象へ材料を投入し、対照としてIGの粉砕・選鉱・化学処理・液体精錬を実行する。Arc例外はBlueprint未装着と全8modeで照合する。
+
+Expected Result:
+直接鉱石精錬は開始せず、IGの維持対象は成立する。化学処理後のArc例外は未装着と全modeで処理し、IE標準の禁止経路やArc Recyclingを復活させない。TFIEのBriquet製錬、高炉、TFCM加工とHeatingを維持する。検証方式はGameTestとする。
+
+##### AC-F032-003: 合金配合と候補の一意性
+
+Preconditions:
+IGが追加する全合金と、対応するTFIE配合、基準Foundry3合金を用意する。
+
+Action:
+入力成分、数量、出力、標準アイテム・流体、候補数を照合して実加工する。既存TFIEに対応するIE Arc合金では固定mode、IG専用設備では独自の加工条件を確認する。
+
+Expected Result:
+対応する合金は本Featureと既存TFIEの配合に一致する。FoundryのBronzeは9対1から10、Hastelloyは7・3・2・1・1から14、Stainless Steelは5・2・1から8となる。既存TFIEに対応する合金のmode不要経路を残さない。IG専用設備へBlueprintを要求しない。検証方式はGameTestとする。
+
+##### AC-F032-004: Metal Pressの競合除去
+
+Preconditions:
+TFIEとIGが重複する全金属・形状、および非重複加工を用意する。
+
+Action:
+同じ入力と金型で候補を検索し、各加工を実行する。対象金属を無効化した構成でも照合する。
+
+Expected Result:
+重複範囲はTFIEの正規出力・数量・費用・時間へ一意化され、IG側の旧数量を残さない。非重複加工を維持し、金属無効化時に禁止したIG加工を代替として復活させない。検証方式はGameTestとする。
+
+##### AC-F032-005: HS-Steelの数量修正
+
+Preconditions:
+IGなし・ありの両構成で、Steel Ingot12個、指定添加材各1個、mode2のBlueprintとArcを用意する。
+
+Action:
+HS-Steelを1処理製造し、材料不足と別modeでも開始条件を照合する。
+
+Expected Result:
+指定材料を消費してTFCM HS-Steel Ingot16個を409,600FE・800ticksで生成する。副産物を追加せず、90%出力温度とF-004の確定処理を維持する。Steel10個からの旧配合、14個出力、IG側の競合配合を残さない。検証方式はGameTestとする。
+
+##### AC-F032-006: Wrought IronによるIron Sheetmetal
+
+Preconditions:
+IGなし・ありの両構成でWrought Iron Plate4個を用意し、通常Ironの共通タグを照合集合として保持する。
+
+Action:
+菱形配置でIron Sheetmetalを製作し、Recipe ID、消費材料、出力数、関連共通タグを確認する。
+
+Expected Result:
+`immersiveengineering:crafting/sheetmetal_iron`でWrought Iron Plate4個を消費してIron Sheetmetal4個を生成する。TFC Sheetを材料にせず、通常Ironの共通タグへWrought Ironを追加しない。無関係な一般クラフトの材料を変更しない。検証方式はGameTestとする。
+
+##### AC-F032-007: IGマルチブロックの構成材
+
+Preconditions:
+置換対象となる全IG構造を、対応表どおりのPlated Blockで配置する。旧Storage Blockと同じタグに属する別ブロックも用意する。
+
+Action:
+各方向と上流が許可する鏡映で形成し、誤った構成材を使う場合も照合する。形成後の保存・再起動・解体を実行する。
+
+Expected Result:
+指定したPlated Blockで形成し、旧ブロックや同一タグの別ブロックでは該当位置を代用しない。寸法、座標、起点、マスター位置、固有部材を維持し、保存後も機械として動作する。解体時には採用した構成材を復元する。検証方式はGameTestとする。
+
+##### AC-F032-008: 台帳・再読込・素材無効化
+
+Preconditions:
+F-031・F-032の全削除・置換集合、同名pathを別名前空間へ置く対照レシピ、対象素材を無効化した構成、上位データパックを用意する。
+
+Action:
+起動時と再読込後にRecipe Manager、機械検索、実処理を全対象で照合し、上位データパック変更後の新規処理を実行する。
+
+Expected Result:
+削除・置換集合が台帳と一致し、動的生成による復活、対象外レシピの削除、未登録参照、空入力、二重登録を生じない。条件不成立はIDと理由を記録し、データパック変更後は有効値を使用する。検証方式はGameTestとする。
+
+##### AC-F032-009: 表示と統合受入
+
+Preconditions:
+IGなし・ありの各構成で、JEIと各ガイドを備えたen_usクライアントを用意する。
+
+Action:
+HS-Steel、Iron Sheetmetal、IG合金、維持する鉱石処理、Arc例外、Metal Press、マルチブロック材料を表示し、F-030・F-031を含む代表的な実加工と照合する。
+
+Expected Result:
+採用した数量、条件、構成材と表示が一致する。削除済み製法、HS-Steelの旧数量、旧構成材、未導入Modの登録物を表示参照しない。既存TFIE集合とIG追加・置換集合を区別して照合し、影響する既存ACも変更後の期待値で通過する。検証方式はGameTestおよびE2Eとする。
+
 ## Global Requirements
 
 以下にTFIE 0.1.0の詳細仕様全37章を収録する。各Featureの担当範囲には、対応章のすべての表と本文を適用する。本節の見出し階層はharnessの構文に合わせて配置しているが、章番号、入出力、対象集合、数量、費用、時間、温度、操作、例外、削除・維持・非追加指定、参照先は変更しない。

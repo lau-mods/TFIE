@@ -79,6 +79,8 @@ public final class IECraftingRecipes extends RecipeProvider
                 key('c', item("immersiveengineering:component_iron")),
                 key('p', item("immersiveengineering:fluid_pipe")), key('r', tag("c:dusts/redstone")),
                 key('s', WROUGHT_IRON_RODS));
+        add(output, "sheetmetal_iron", 4, new String[]{" p ", "p p", " p "}, WROUGHT_IRON_PLATES,
+                key('p', WROUGHT_IRON_PLATES));
         add(output, "hatch", 1, new String[]{"rr", "pp"}, WROUGHT_IRON_PLATES,
                 key('p', WROUGHT_IRON_PLATES), key('r', WROUGHT_IRON_RODS));
         add(output, "treated_post", 1, new String[]{"f", "f", "s"}, STONE_BRICKS,

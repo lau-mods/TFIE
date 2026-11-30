@@ -769,10 +769,10 @@ Preconditions:
 第15章でWrought Ironを指定する一般クラフトについて、Wrought Iron、通常Iron、Cast IronのIngot・Rod・Plateを用意する。第15章でIE標準を維持するComponents BlueprintとJerrycanも用意する。
 
 Action:
-一般クラフトの対応する材料枠へ各金属を順に投入する。特にHatchのPlate2個とRod2個を個別に交換し、タグの登録内容も確認する。
+一般クラフトの対応する材料枠へ各金属を順に投入する。特にHatchのPlate2個とRod2個を個別に交換し、Iron SheetmetalではWrought Iron Plate4個とTFC Sheet・通常Iron Plate・Cast Iron Plateを比較し、タグの登録内容も確認する。
 
 Expected Result:
-Wrought Iron指定のIngot・Rod・Plateはそれぞれ `#c:ingots/wrought_iron`、`#c:rods/wrought_iron`、`#c:plates/wrought_iron` を使用し、通常Iron・Cast Ironとの選択入力を設けない。HatchではPlateとRodの両方がWrought Ironである場合だけ成立する。この対応のためにWrought Ironを通常Ironの共通タグへ追加しない。Components BlueprintとJerrycanに定めた通常Ironの条件は維持する。検証方式はGameTestとする。
+Wrought Iron指定のIngot・Rod・Plateはそれぞれ `#c:ingots/wrought_iron`、`#c:rods/wrought_iron`、`#c:plates/wrought_iron` を使用し、通常Iron・Cast Ironとの選択入力を設けない。HatchではPlateとRodの両方がWrought Ironである場合だけ成立する。Iron SheetmetalはWrought Iron Plate4個から4個を生成し、TFC Sheet・通常Iron Plate・Cast Iron Plateでは成立しない。この対応のためにWrought Ironを通常Ironの共通タグへ追加しない。Components BlueprintとJerrycanに定めた通常Ironの条件は維持する。検証方式はGameTestとする。
 
 ##### AC-F011-003: 作業台に用いる処理木材
 
@@ -846,7 +846,7 @@ Preconditions:
 JEIを使用する検証環境で、第15章の一般クラフトを読み込む。FirmaLifeあり・なしの両構成を用意する。
 
 Action:
-IE Crafting Table、Engineer's Workbench、Components Blueprint、Fluorescent Tube、Chemthrower、Jerrycan、各Post、Ersatz Leatherのレシピを表示する。
+IE Crafting Table、Iron Sheetmetal、Engineer's Workbench、Components Blueprint、Fluorescent Tube、Chemthrower、Jerrycan、各Post、Ersatz Leatherのレシピを表示する。
 
 Expected Result:
 材料アイコン、数量、配置、出力が第15章と一致し、Crafting TableのTreated LumberとWorkbenchのTreated Slabを区別して表示する。Components BlueprintはComponents用として表示し、固定BucketをTFC容器の選択入力として表示しない。無効化・非追加対象はTFIEの製造経路として表示せず、FirmaLife未導入時にその専用レシピを表示しない。missing texture、レシピ枠の崩れ、数量文字の欠落を生じない。検証方式はE2Eとする。
@@ -2249,7 +2249,7 @@ Expected Result:
 
 IG連携機能の各FeatureのDescriptionに担当する詳細仕様を収録する。本Featureに明記した追加対象、変更値および例外は、F-001からF-029、Global Requirementsおよび既存ACの対応する期待値に優先する。明記していない対象集合、数量、Recipe ID、mode、温度、保存、同期、形成条件、非追加指定は維持する。既存Feature IDとAC IDは変更せず、影響する既存ACを変更後の期待値で検証する。既存ACを検証対象から除外しない。
 
-本Featureは、対応環境・登録、素材対応、加工経路の採否、合金の採用規則と液体を用いない合金の実装、Metal Press、一般クラフト、マルチブロック、削除・置換台帳、表示、データ互換および統合受入の追加・変更を担当する。重量・サイズはF-030、液体金属の対応・数量・鋳造・液体合金の実装とそのDataGenはF-031を正本とし、重複した仕様を設けない。
+本Featureは、対応環境・登録、素材対応、加工経路の採否、合金の採用規則と液体を用いない合金の実装、Metal Press、マルチブロック、削除・置換台帳、表示、データ互換および統合受入の追加・変更を担当する。重量・サイズはF-030、液体金属の対応・数量・鋳造・液体合金の実装とそのDataGenはF-031を正本とし、重複した仕様を設けない。
 
 F-032を連携基盤として先に完成させ、F-030とF-031はその完了後に実装する。F-032では担当範囲のみを受入検証し、F-030の重量・サイズおよびF-031の液体精錬・鋳造・Foundry合金の実処理と表示は各FeatureのACで検証する。F-032の完了条件に両Featureの完成を含めない。
 
@@ -2257,7 +2257,7 @@ F-030〜F-032の全GameTest・E2EおよびDataGen検証はFirmaLife 3.0.16導入
 
 IGとの接続は本書で指定した範囲に限定する。基準版はMinecraft 1.21.1・NeoForge向けの[Immersive Geology v0.9.1-b5526 Release](https://www.curseforge.com/minecraft/mc-mods/immersive-geology/files/9664029)とし、今後公開されるMinecraft 1.21.1対応IGも保守対象とする。実装・検証では使用した配布版とソースrefを記録し、未公開・未検証の将来版を検証済みとして扱わない。
 
-IGは任意連携とする。IGなしでも既存の必須構成で起動し、IG用クラス・Item・Fluid・構造の参照で読込を妨げない。HS-SteelとIron Sheetmetalの修正はIG未導入時にも適用する。既存の他Modの必須・任意依存条件は維持する。TFIEからIGの鉱石・鉱脈登録、生成設定、鉱種を変更しない。
+IGは任意連携とする。IGなしでも既存の必須構成で起動し、IG用クラス・Item・Fluid・構造の参照で読込を妨げない。既存の他Modの必須・任意依存条件は維持する。TFIEからIGの鉱石・鉱脈登録、生成設定、鉱種を変更しない。
 
 鉱石加工と精錬の採否は次のとおりとする。
 
@@ -2287,20 +2287,7 @@ Stainless SteelはTFIEの既存固定配合表にないため、[FirmaLife v3.0.
 
 上記以外のIG合金でも、既存TFIEの対応配合を優先する。対応配合がないものは、TFCMまたは既存の素材提供元に採用済みの合金定義がある場合、その条件へ整合させる。対応する既存定義がないIG固有合金は既存IGの処理を維持し、TFIEに新しい合金・流体・製法を追加しない。
 
-HS-Steelは、TFIEおよびIGの該当配合を次の値へ修正する。TFIE正規Recipe IDは`tfie:arcfurnace/alloy/high_speed_steel`を維持する。
-
-| 項目 | 採用値 |
-|---|---|
-| 主入力 | Steel Ingot12個とする。 |
-| 添加材 | Tungsten、Vanadium、Molybdenum、ManganeseのIngotを各1個とする。 |
-| 出力 | `tfcm:metal/ingot/high_speed_steel`16個とする。 |
-| Blueprint mode | 2とする。 |
-| FE・時間 | 409,600FE・800ticksとし、出力Ingot1個当たり25,600FE・50ticksを維持する。 |
-| 副産物・温度 | Slag等の副産物を追加せず、既存の90%出力温度規則を適用する。 |
-
 Metal Pressは、TFIEが担当する金属・形状と重複するIGレシピを無効化する。重複は金属、入力用途、金型、出力形状で判定し、出力数が異なるものも競合に含める。TFIEのIngot1個からPlate1個、Ingot2個からSheet1個、Ingot1個からRod2個、Ingot1個からWire4個という数量と、2,400FE・60ticksを維持する。TFIEが担当しない金属・形状や、Gear等の非重複加工を一括削除しない。
-
-Iron Sheetmetalは`immersiveengineering:crafting/sheetmetal_iron`を上書きし、入力を`#c:plates/wrought_iron`4個、出力を`immersiveengineering:sheetmetal_iron`4個とする。配置は既存の菱形とする。100mBのPlateを用い、200mBのTFC Sheetへ変更しない。Wrought Ironを`c:plates/iron`や`c:ingots/iron`へ追加せず、このレシピの材料指定だけを変更する。
 
 IGのマルチブロックに含まれる構造用金属Storage Blockは、対応するTFC/TFCMのPlated Blockへ差し替える。対応する既存金属がFirmaLifeに属する場合は、その既存Plated Blockを使用する。構造用の通常IronはWrought Ironへ対応させ、溶融IronのCast Iron対応を構造へ一律適用しない。IG独自金属で対応するPlated Blockがないものと、Engineering Block・Sheetmetal・Scaffolding等の固有部材は維持する。
 
@@ -2358,28 +2345,6 @@ Action:
 Expected Result:
 重複範囲はTFIEの正規出力・数量・費用・時間へ一意化され、IG側の旧数量を残さない。非重複加工を維持し、金属無効化時に禁止したIG加工を代替として復活させない。検証方式はGameTestとする。
 
-##### AC-F032-005: HS-Steelの数量修正
-
-Preconditions:
-IGなし・ありの両構成で、Steel Ingot12個、指定添加材各1個、mode2のBlueprintとArcを用意する。
-
-Action:
-HS-Steelを1処理製造し、材料不足と別modeでも開始条件を照合する。
-
-Expected Result:
-指定材料を消費してTFCM HS-Steel Ingot16個を409,600FE・800ticksで生成する。副産物を追加せず、90%出力温度とF-004の確定処理を維持する。Steel10個からの旧配合、14個出力、IG側の競合配合を残さない。検証方式はGameTestとする。
-
-##### AC-F032-006: Wrought IronによるIron Sheetmetal
-
-Preconditions:
-IGなし・ありの両構成でWrought Iron Plate4個を用意し、通常Ironの共通タグを照合集合として保持する。
-
-Action:
-菱形配置でIron Sheetmetalを製作し、Recipe ID、消費材料、出力数、関連共通タグを確認する。
-
-Expected Result:
-`immersiveengineering:crafting/sheetmetal_iron`でWrought Iron Plate4個を消費してIron Sheetmetal4個を生成する。TFC Sheetを材料にせず、通常Ironの共通タグへWrought Ironを追加しない。無関係な一般クラフトの材料を変更しない。検証方式はGameTestとする。
-
 ##### AC-F032-007: IGマルチブロックの構成材
 
 Preconditions:
@@ -2408,10 +2373,10 @@ Preconditions:
 IGなし・ありの各構成で、JEIと各ガイドを備えたen_usクライアントを用意する。
 
 Action:
-HS-Steel、Stainless Steel、Iron Sheetmetal、液体以外のIG合金、維持する鉱石処理、Arc例外、Metal Press、マルチブロック材料を表示し、F-032担当の代表的な実加工と照合する。
+Stainless Steel、液体以外のIG合金、維持する鉱石処理、Arc例外、Metal Press、マルチブロック材料を表示し、F-032担当の代表的な実加工と照合する。
 
 Expected Result:
-採用した数量、条件、構成材と表示が一致する。削除済み製法、HS-Steelの旧数量、旧構成材、未導入Modの登録物を表示参照しない。TFIE正規集合とIG追加・置換集合を区別して照合し、F-032が変更する既存ACも変更後の期待値で再検証して通過する。F-030・F-031による変更の再検証はそれぞれのFeatureで行う。検証方式はGameTestおよびE2Eとする。
+採用した数量、条件、構成材と表示が一致する。削除済み製法、旧構成材、未導入Modの登録物を表示参照しない。TFIE正規集合とIG追加・置換集合を区別して照合し、F-032が変更する既存ACも変更後の期待値で再検証して通過する。F-030・F-031による変更の再検証はそれぞれのFeatureで行う。検証方式はGameTestおよびE2Eとする。
 
 ## Global Requirements
 
@@ -3172,6 +3137,7 @@ TFC既存レシピ`tfc:anvil/metal/ingot/high_carbon_steel`が、プレイヤー
 | [immersiveengineering:crafting/conveyor_basic](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/immersiveengineering/recipe/crafting/conveyor_basic.json) | `["lll","iri"]` | `i`=`#c:ingots/wrought_iron` ×2、`l`=`#c:leathers` ×3、`r`=`#c:dusts/redstone` ×1 | `immersiveengineering:conveyor_basic` ×8 |
 | [immersiveengineering:crafting/conveyor_splitter](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/immersiveengineering/recipe/crafting/conveyor_splitter.json) | `["cic"," c "]` | `c`=`immersiveengineering:conveyor_basic` ×3、`i`=`#c:ingots/wrought_iron` ×1 | `immersiveengineering:conveyor_splitter` ×3 |
 | [immersiveengineering:crafting/pipe_valve](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/immersiveengineering/recipe/crafting/pipe_valve.json) | `["pc","sr"]` | `c`=`immersiveengineering:component_iron` ×1、`p`=`immersiveengineering:fluid_pipe` ×1、`r`=`#c:dusts/redstone` ×1、`s`=`#c:rods/wrought_iron` ×1 | `immersiveengineering:pipe_valve` ×1 |
+| `immersiveengineering:crafting/sheetmetal_iron` | `[" p ","p p"," p "]` | `p`=`#c:plates/wrought_iron` ×4 | `immersiveengineering:sheetmetal_iron` ×4 |
 | [immersiveengineering:crafting/hatch](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/immersiveengineering/recipe/crafting/hatch.json) | `["rr","pp"]` | `p`=`#c:plates/wrought_iron` ×2、`r`=`#c:rods/wrought_iron` ×2 | `immersiveengineering:hatch` ×1 |
 | [immersiveengineering:crafting/treated_post](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/immersiveengineering/recipe/crafting/treated_post.json) | `["f","f","s"]` | `f`=`immersiveengineering:treated_fence` ×2、`s`=`#tfie:stone_bricks_no_variants` ×1 | `immersiveengineering:treated_post` ×1 |
 | [immersiveengineering:crafting/steel_post](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/immersiveengineering/recipe/crafting/steel_post.json) | `["f","f","s"]` | `f`=`immersiveengineering:steel_fence` ×2、`s`=`#tfie:stone_bricks_no_variants` ×1 | `immersiveengineering:steel_post` ×1 |

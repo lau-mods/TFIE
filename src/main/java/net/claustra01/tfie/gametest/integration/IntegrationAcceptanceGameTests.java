@@ -77,7 +77,7 @@ public final class IntegrationAcceptanceGameTests
                     ingredient("tfcm:metal/ingot/molybdenum", 2),
                     ingredient("tfc:metal/ingot/wrought_iron", 1),
                     ingredient("tfcm:metal/ingot/tungsten", 1)),
-            arc("high_speed_steel", 2, "tfc:metal/ingot/steel", 10,
+            arc("high_speed_steel", 2, "tfc:metal/ingot/steel", 12,
                     ingredient("tfcm:metal/ingot/tungsten", 1), ingredient("tfcm:metal/ingot/vanadium", 1),
                     ingredient("tfcm:metal/ingot/molybdenum", 1), ingredient("tfcm:metal/ingot/manganese", 1)),
             arc("andesite_alloy_from_zinc", 1, "tfc:rock/loose/andesite", 1,

@@ -71,6 +71,7 @@ public final class CraftingGameTests
             recipe("pipe_valve", 1, rows("pc", "sr"), keys(
                     'c', "immersiveengineering:component_iron", 'p', "immersiveengineering:fluid_pipe",
                     'r', "minecraft:redstone", 's', WROUGHT_ROD)),
+            recipe("sheetmetal_iron", 4, rows(" p ", "p p", " p "), keys('p', WROUGHT_PLATE)),
             recipe("hatch", 1, rows("rr", "pp"), keys('p', WROUGHT_PLATE, 'r', WROUGHT_ROD)),
             recipe("treated_post", 1, rows("f", "f", "s"),
                     keys('f', "immersiveengineering:treated_fence", 's', "minecraft:stone_bricks")),
@@ -128,7 +129,7 @@ public final class CraftingGameTests
     @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID)
     public static void general_crafting_rows_patterns_and_counts(GameTestHelper helper)
     {
-        helper.assertTrue(GENERAL_RECIPES.size() == 34, "The chapter 15 expectation table must contain 34 rows");
+        helper.assertTrue(GENERAL_RECIPES.size() == 35, "The chapter 15 expectation table must contain 35 rows");
         for(ExpectedRecipe expected : GENERAL_RECIPES)
         {
             ShapedRecipe recipe = shaped(helper, "immersiveengineering:crafting/" + expected.path());
@@ -200,6 +201,12 @@ public final class CraftingGameTests
                         && !hatch.matches(CraftingInput.of(2, 2, List.of(
                         wroughtRod, wroughtRod, ironPlate, ironPlate)), helper.getLevel()),
                 "Hatch must reject replacement of either wrought iron shape");
+        ExpectedRecipe sheetmetal = expected("sheetmetal_iron");
+        ShapedRecipe sheetmetalRecipe = shaped(helper, "immersiveengineering:crafting/sheetmetal_iron");
+        helper.assertTrue(!sheetmetalRecipe.matches(input(sheetmetal.pattern(), keys('p', "tfc:metal/sheet/wrought_iron")), helper.getLevel()),
+                "Iron Sheetmetal must reject TFC sheets");
+        helper.assertTrue(!wroughtPlate.is(tag("c:plates/iron")),
+                "Wrought iron must not be added to the normal iron plate tag");
         helper.assertTrue(!wroughtIngot.is(tag("c:ingots/iron")),
                 "Wrought iron must not be added to the normal iron ingot tag");
         helper.succeed();
@@ -562,6 +569,7 @@ public final class CraftingGameTests
             case "conveyor_basic" -> tags('i', "c:ingots/wrought_iron", 'l', "c:leathers",
                     'r', "c:dusts/redstone");
             case "pipe_valve" -> tags('r', "c:dusts/redstone", 's', "c:rods/wrought_iron");
+            case "sheetmetal_iron" -> tags('p', "c:plates/wrought_iron");
             case "hatch" -> tags('p', "c:plates/wrought_iron", 'r', "c:rods/wrought_iron");
             case "treated_post", "steel_post", "alu_post" ->
                     tags('s', "tfie:stone_bricks_no_variants");

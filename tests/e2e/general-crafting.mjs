@@ -15,24 +15,26 @@ await scenario(async ({ clients }) => {
   }
 
   command(client, 'gamemode creative');
-  let inventoryOpen = false;
-  let inventoryError;
-  for (let attempt = 0; attempt < 3 && !inventoryOpen; attempt++) {
-    try {
+  const inventoryLayout = async () => {
+    const layout = await waitFor(async () => {
+      try {
+        const current = await mct(client, 'gui', 'layout');
+        if (Array.isArray(current.slots) && current.slots.length >= 9) return current;
+      } catch (error) {
+        if (!String(error).includes('GUI_NOT_OPEN')) throw error;
+      }
       await mct(client, 'input', 'key', 'press', 'e');
-      await mct(client, 'gui', 'wait-open', '--timeout', '5');
-      inventoryOpen = true;
-    } catch (error) {
-      inventoryError = error;
-      const status = await mct(client, 'status', 'all');
-      inventoryOpen = status.screenCategory === 'screen' || status.screen?.category === 'screen';
-      if (!inventoryOpen) await new Promise(resolve => setTimeout(resolve, 1_000));
-    }
-  }
-  if (!inventoryOpen) throw inventoryError;
+      return null;
+    }, current => current !== null, 10_000);
+    if (!layout) throw new Error('The creative inventory did not open');
+    return layout;
+  };
+  await new Promise(resolve => setTimeout(resolve, 1_000));
+  await inventoryLayout();
 
   const recipes = [
     ['immersiveengineering:craftingtable', 'crafting-table-treated-lumber'],
+    ['immersiveengineering:sheetmetal_iron', 'iron-sheetmetal-wrought-iron-plates'],
     ['immersiveengineering:workbench', 'workbench-treated-slabs'],
     ['immersiveengineering:blueprint[immersiveengineering:blueprint="components"]', 'components-blueprint'],
     ['immersiveengineering:fluorescent_tube', 'fluorescent-tube'],
@@ -46,7 +48,7 @@ await scenario(async ({ clients }) => {
   for (const [item, label] of recipes) {
     command(client, `item replace entity @s hotbar.0 with ${item}`);
     await new Promise(resolve => setTimeout(resolve, 300));
-    const layout = await mct(client, 'gui', 'layout');
+    const layout = await inventoryLayout();
     const hotbar = Array.isArray(layout.slots) ? layout.slots.slice(-9) : [];
     if (!hotbar[0]) throw new Error(`The hotbar slot is unavailable for ${label}`);
     await mct(client, 'input', 'mouse-move', String(hotbar[0].centerX), String(hotbar[0].centerY));
@@ -72,7 +74,7 @@ await scenario(async ({ clients }) => {
   }
   command(client, 'item replace entity @s hotbar.0 with immersiveengineering:ersatz_leather');
   await new Promise(resolve => setTimeout(resolve, 300));
-  const layout = await mct(client, 'gui', 'layout');
+  const layout = await inventoryLayout();
   const hotbar = Array.isArray(layout.slots) ? layout.slots.slice(-9) : [];
   if (!hotbar[0]) throw new Error('The hotbar slot is unavailable for Ersatz Leather');
   await mct(client, 'input', 'mouse-move', String(hotbar[0].centerX), String(hotbar[0].centerY));

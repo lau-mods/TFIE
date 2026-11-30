@@ -175,7 +175,7 @@ public final class FurnaceGameTests
             arc("osmiridium", 1, "osmium", 2, 3, 76800, 150),
             arc("solder", 1, "antimony", 2, 4, 102400, 200),
             arc("hastelloy", 2, "nickel", 7, 14, 358400, 700),
-            arc("high_speed_steel", 2, "steel", 10, 14, 358400, 700),
+            arc("high_speed_steel", 2, "steel", 12, 16, 409600, 800),
             arc("andesite_alloy_from_zinc", 1, "andesite", 1, 1, 25600, 50),
             arc("andesite_alloy_from_tin", 2, "andesite", 1, 1, 25600, 50));
 

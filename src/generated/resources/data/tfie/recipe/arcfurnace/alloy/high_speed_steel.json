@@ -47,19 +47,19 @@
       "tag": "c:ingots/manganese"
     }
   ],
-  "energy": 358400,
+  "energy": 409600,
   "input": {
     "basePredicate": {
       "tag": "c:ingots/steel"
     },
-    "count": 10
+    "count": 12
   },
   "mode": 2,
   "results": [
     {
-      "count": 14,
+      "count": 16,
       "id": "tfcm:metal/ingot/high_speed_steel"
     }
   ],
-  "time": 700
+  "time": 800
 }

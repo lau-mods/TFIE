@@ -13,6 +13,7 @@ import blusunrize.immersiveengineering.api.crafting.SawmillRecipe;
 import blusunrize.immersiveengineering.common.crafting.GeneratedListRecipe;
 import net.claustra01.tfcm.common.metal.MetalForm;
 import net.claustra01.tfie.TFIE;
+import net.claustra01.tfie.gametest.GameTestConfig;
 import net.dries007.tfc.common.recipes.HeatingRecipe;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -159,7 +160,7 @@ public final class RecipeLedgerGameTests
         for(String ore : List.of("hematite", "magnetite", "limonite"))
         {
             if(ore.equals("hematite")
-                    && "disabled-materials".equals(System.getProperty("tfie.gametest.expectedMod")))
+                    && GameTestConfig.disabledMaterials())
             {
                 helper.assertTrue(helper.getLevel().getRecipeManager()
                                 .byKey(id("tfie:blastfurnace/briquet/hematite")).isEmpty(),
@@ -253,7 +254,7 @@ public final class RecipeLedgerGameTests
         assertUntouchedControls(helper);
         assertAllLedgerEntriesAbsent(helper, false);
         assertNoArcRecycling(helper);
-        if("disabled-materials".equals(System.getProperty("tfie.gametest.expectedMod")))
+        if(GameTestConfig.disabledMaterials())
         {
             assertDisabledMaterialRecipes(helper);
         }
@@ -266,7 +267,7 @@ public final class RecipeLedgerGameTests
         assertNoArcRecycling(helper);
         assertUntouchedControls(helper);
         assertReloadedAdoptedControls(helper);
-        if("disabled-materials".equals(System.getProperty("tfie.gametest.expectedMod")))
+        if(GameTestConfig.disabledMaterials())
             assertDisabledMaterialRecipes(helper);
     }
 
@@ -583,6 +584,8 @@ public final class RecipeLedgerGameTests
                                                      String message)
     {
         boolean found = helper.getLevel().getRecipeManager().getRecipes().stream()
+                .filter(holder -> !ModList.get().isLoaded("immersivegeology")
+                        || !holder.id().getNamespace().equals("immersivegeology"))
                 .filter(holder -> holder.value() instanceof CraftingRecipe)
                 .map(holder -> (CraftingRecipe)holder.value())
                 .filter(recipe -> recipe.matches(input, helper.getLevel()))

@@ -1,12 +1,15 @@
 package net.claustra01.tfie.data.recipes;
 
+import net.claustra01.tfie.common.condition.LoggedRecipeCondition;
 import net.claustra01.tfie.util.EmptyRecipe;
+import net.claustra01.tfie.compat.ig.IGCatalog;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.conditions.FalseCondition;
+import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -94,6 +97,15 @@ public final class RecipeOverrides extends RecipeProvider
             disable(output, "crafting/plate_" + metal + "_hammering");
         for(String metal : List.of("iron", "steel"))
             disable(output, "crafting/stick_" + metal);
+
+        for(ResourceLocation recipe : IGCatalog.disabledRecipeIds())
+            output.accept(recipe, EmptyRecipe.INSTANCE, null,
+                    IGCatalog.requiresFirmalifeForDisable(recipe)
+                            ? new LoggedRecipeCondition(recipe,
+                            "The FirmaLife-owned TFIE replacement is unavailable",
+                            List.of(new ModLoadedCondition("immersivegeology"),
+                                    new ModLoadedCondition("firmalife")))
+                            : FalseCondition.INSTANCE);
     }
 
     private static void disable(RecipeOutput output, String path)

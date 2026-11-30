@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "firmalife"
+        }
+      ],
+      "reason": "The FirmaLife-owned TFIE replacement is unavailable",
+      "recipe": "immersivegeology:arc_smelting/arc_ingot_hastelloy_to_hastelloyingot"
+    }
+  ],
+  "type": "tfie:empty"
+}

@@ -11,6 +11,7 @@ import net.claustra01.tfie.common.arc.ArcFurnaceRecipeSelection;
 import net.claustra01.tfie.common.heat.FurnaceOutputCapacity;
 import net.claustra01.tfie.common.heat.FurnaceOutputHeat;
 import net.claustra01.tfie.common.recipes.ModeAwareArcFurnaceRecipe;
+import net.claustra01.tfie.gametest.GameTestConfig;
 import net.claustra01.tfie.gametest.metal.ExpectedMetals;
 import net.dries007.tfc.common.component.heat.HeatCapability;
 import net.minecraft.SharedConstants;
@@ -80,6 +81,9 @@ public final class IntegrationAcceptanceGameTests
             arc("high_speed_steel", 2, "tfc:metal/ingot/steel", 12,
                     ingredient("tfcm:metal/ingot/tungsten", 1), ingredient("tfcm:metal/ingot/vanadium", 1),
                     ingredient("tfcm:metal/ingot/molybdenum", 1), ingredient("tfcm:metal/ingot/manganese", 1)),
+            arc("stainless_steel", 3, "tfc:metal/ingot/steel", 5,
+                    ingredient("firmalife:metal/ingot/chromium", 2),
+                    ingredient("tfc:metal/ingot/nickel", 1)),
             arc("andesite_alloy_from_zinc", 1, "tfc:rock/loose/andesite", 1,
                     ingredient("tfcm:metal/nugget/zinc", 1)),
             arc("andesite_alloy_from_tin", 2, "tfc:rock/loose/andesite", 1,
@@ -152,17 +156,19 @@ public final class IntegrationAcceptanceGameTests
     @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID)
     public static void optional_configuration_matrix(GameTestHelper helper)
     {
-        String configuration = System.getProperty("tfie.gametest.expectedMod", "minimal");
+        String configuration = GameTestConfig.expectedMod();
         Set<String> expected = switch(configuration)
         {
             case "firmalife" -> Set.of("firmalife");
+            case "firmalife-ig", "disabled-materials-ig" -> Set.of("firmalife", "immersivegeology");
             case "advancedtfctech" -> Set.of("advancedtfctech");
             case "afc" -> Set.of("afc");
             case "tfcoverdims" -> Set.of("tfcoverdims");
             case "all" -> Set.of("firmalife", "advancedtfctech", "afc", "tfcoverdims");
             default -> Set.of();
         };
-        Set<String> loaded = Set.of("firmalife", "advancedtfctech", "afc", "tfcoverdims").stream()
+        Set<String> loaded = Set.of("firmalife", "advancedtfctech", "afc", "tfcoverdims",
+                        "immersivegeology").stream()
                 .filter(mod -> ModList.get().isLoaded(mod)).collect(Collectors.toSet());
         helper.assertTrue(loaded.equals(expected),
                 "Optional configuration " + configuration + " loaded " + loaded + " instead of " + expected);
@@ -171,8 +177,9 @@ public final class IntegrationAcceptanceGameTests
                 .getModInfo().getDependencies().stream()
                 .filter(dependency -> dependency.getType() == IModInfo.DependencyType.OPTIONAL)
                 .map(IModInfo.ModVersion::getModId).collect(Collectors.toSet());
-        helper.assertTrue(optionalMetadata.equals(Set.of("firmalife", "advancedtfctech")),
-                "Only FirmaLife and Advanced TFC Tech may be optional metadata dependencies");
+        helper.assertTrue(optionalMetadata.equals(Set.of("firmalife", "advancedtfctech",
+                        "immersivegeology")),
+                "Only FirmaLife, Advanced TFC Tech and Immersive Geology may be optional metadata dependencies");
         helper.assertTrue(optionalMetadata.stream().noneMatch(Set.of("afc", "tfcoverdims")::contains),
                 "AFC and Overdims must remain runtime-only recipe conditions");
 
@@ -218,7 +225,8 @@ public final class IntegrationAcceptanceGameTests
 
         Set<String> alloyExpected = ARC_ROUTES.stream()
                 .filter(route -> !route.path().equals("steel"))
-                .filter(route -> !route.path().equals("hastelloy") || ModList.get().isLoaded("firmalife"))
+                .filter(route -> ModList.get().isLoaded("firmalife")
+                        || !Set.of("hastelloy", "stainless_steel").contains(route.path()))
                 .map(route -> "arcfurnace/alloy/" + route.path())
                 .collect(Collectors.toCollection(LinkedHashSet::new));
         assertRecipeSet(helper, "arcfurnace/alloy/", alloyExpected);
@@ -258,8 +266,8 @@ public final class IntegrationAcceptanceGameTests
         assertRecipeSet(helper, "sawmill/", woodExpected);
         if("all".equals(System.getProperty("tfie.gametest.expectedMod")))
             helper.assertTrue(pressExpected.size() == 252 && briquetExpected.size() == 33
-                            && alloyExpected.size() == 18 && woodExpected.size() == 144,
-                    "The all-mod configuration must reach the 252/33/18/144 maxima");
+                            && alloyExpected.size() == 19 && woodExpected.size() == 144,
+                    "The all-mod configuration must reach the 252/33/19/144 maxima");
         if(disabledMaterials())
         {
             helper.assertTrue(pressExpected.stream().noneMatch(path -> path.endsWith("/titanium"))
@@ -274,7 +282,8 @@ public final class IntegrationAcceptanceGameTests
     public static void arc_conflict_heat_and_waiting_integration(GameTestHelper helper)
     {
         List<ArcRoute> enabled = ARC_ROUTES.stream()
-                .filter(route -> !route.path().equals("hastelloy") || ModList.get().isLoaded("firmalife"))
+                .filter(route -> ModList.get().isLoaded("firmalife")
+                        || !Set.of("hastelloy", "stainless_steel").contains(route.path()))
                 .toList();
         Set<String> keys = new HashSet<>();
         for(ArcRoute route : enabled)
@@ -499,7 +508,7 @@ public final class IntegrationAcceptanceGameTests
 
     private static boolean disabledMaterials()
     {
-        return "disabled-materials".equals(System.getProperty("tfie.gametest.expectedMod"));
+        return GameTestConfig.disabledMaterials();
     }
 
     private static ArcRoute arc(String path, int mode, String main, int mainCount,

@@ -64,6 +64,13 @@ ordering="AFTER"
 side="BOTH"
 
 [[dependencies.${mod_id}]]
+modId="immersivegeology"
+type="optional"
+versionRange="[0.9.1-b5526,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
 modId="advancedtfctech"
 type="optional"
 versionRange="[3.3,)"

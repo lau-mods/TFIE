@@ -48,6 +48,8 @@ import net.claustra01.tfie.common.arc.ArcFurnaceRecipeLookup;
 import net.claustra01.tfie.common.heat.FurnaceOutputCapacity;
 import net.claustra01.tfie.common.heat.FurnaceOutputHeat;
 import net.claustra01.tfie.common.recipes.ModeAwareArcFurnaceRecipe;
+import net.claustra01.tfie.compat.ig.IGCatalog;
+import net.claustra01.tfie.gametest.GameTestConfig;
 import net.claustra01.tfie.gametest.ledger.RecipeLedgerGameTests;
 import net.dries007.tfc.common.component.heat.HeatCapability;
 import net.dries007.tfc.common.component.heat.IHeat;
@@ -176,6 +178,7 @@ public final class FurnaceGameTests
             arc("solder", 1, "antimony", 2, 4, 102400, 200),
             arc("hastelloy", 2, "nickel", 7, 14, 358400, 700),
             arc("high_speed_steel", 2, "steel", 12, 16, 409600, 800),
+            arc("stainless_steel", 3, "steel", 5, 8, 204800, 400),
             arc("andesite_alloy_from_zinc", 1, "andesite", 1, 1, 25600, 50),
             arc("andesite_alloy_from_tin", 2, "andesite", 1, 1, 25600, 50));
 
@@ -622,9 +625,10 @@ public final class FurnaceGameTests
         for(ArcExpected expected : ARC_ALLOYS)
         {
             Recipe<?> value = optionalRecipe(helper, "tfie:arcfurnace/alloy/" + expected.path);
-            if(expected.path.equals("hastelloy") && !ModList.get().isLoaded("firmalife"))
+            if((expected.path.equals("hastelloy") || expected.path.equals("stainless_steel"))
+                    && !ModList.get().isLoaded("firmalife"))
             {
-                helper.assertTrue(value == null, "Hastelloy must require FirmaLife");
+                helper.assertTrue(value == null, expected.path + " must require FirmaLife");
                 continue;
             }
             ModeAwareArcFurnaceRecipe recipe = cast(helper, value, ModeAwareArcFurnaceRecipe.class,
@@ -693,7 +697,10 @@ public final class FurnaceGameTests
                             expected.path + " changed its fixed mode");
             }
 
-        List<ArcExpected> allRoutes = new ArrayList<>(ARC_ALLOYS);
+        List<ArcExpected> allRoutes = ARC_ALLOYS.stream()
+                .filter(route -> ModList.get().isLoaded("firmalife")
+                        || !route.path.equals("stainless_steel"))
+                .collect(java.util.stream.Collectors.toCollection(ArrayList::new));
         allRoutes.add(arc("steel", 1, "wrought_iron", 1, 1, 204800, 400));
         int combinations = 0;
         for(int mode = 0; mode <= 8; mode++)
@@ -739,7 +746,50 @@ public final class FurnaceGameTests
                             "Mode " + mode + " did not select " + expectedPath + " for " + route.main);
             }
         }
-        helper.assertTrue(combinations == 171, "The fixed Arc table must cover all 171 mode/main combinations");
+        int expectedCombinations = allRoutes.size() * 9;
+        helper.assertTrue(combinations == expectedCombinations,
+                "The fixed Arc table must cover all " + expectedCombinations + " mode/main combinations");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID, timeoutTicks = 200)
+    public static void ig_terminal_arc_and_stainless(GameTestHelper helper)
+    {
+        if(!ModList.get().isLoaded(IGCatalog.MOD_ID))
+        {
+            helper.succeed();
+            return;
+        }
+        for(IGCatalog.BasicArc row : IGCatalog.BASIC_ARC)
+        {
+            RecipeHolder<ArcFurnaceRecipe> holder = arcRecipeHolder(helper,
+                    "tfie:arcfurnace/ig/" + row.path());
+            for(int mode = 0; mode <= 8; mode++)
+            {
+                ArcFurnaceLogic.State processed = completeArcProcess(helper, holder, mode,
+                        firstInTag(row.inputTag()), List.of(firstInTag(row.additiveTag()),
+                                firstInTag(row.secondaryTag()), firstInTag("c:grits/magnesium")));
+                ItemStack output = processed.getInventory().getStackInSlot(16);
+                helper.assertTrue(output.is(item(row.outputItem()).getItem())
+                                && output.getCount() == 1,
+                        row.path() + " must process without a Blueprint in mode " + mode
+                                + ", output=" + output);
+                if(mode > 0)
+                    helper.assertTrue(processed.getInventory().getStackInSlot(1)
+                                    .is(ModItems.ARC_FURNACE_BLUEPRINT.get()),
+                            "A basic IG Arc process must not consume its Blueprint");
+            }
+        }
+
+        ArcFurnaceLogic.State stainless = completeArcProcess(helper,
+                arcRecipeHolder(helper, "tfie:arcfurnace/alloy/stainless_steel"), 3,
+                itemWithCount("tfc:metal/ingot/steel", 5),
+                List.of(itemWithCount("firmalife:metal/ingot/chromium", 2),
+                        item("tfc:metal/ingot/nickel")));
+        ItemStack output = stainless.getInventory().getStackInSlot(16);
+        helper.assertTrue(output.is(item("firmalife:metal/ingot/stainless_steel").getItem())
+                        && output.getCount() == 8 && HeatCapability.getTemperature(output) > 0,
+                "Stainless Steel must consume Steel 5, Chromium 2 and Nickel 1 for eight heated Ingots");
         helper.succeed();
     }
 
@@ -1544,6 +1594,14 @@ public final class FurnaceGameTests
                 "tfcm:ore_processing/briquet/native_copper"})
             helper.assertTrue(BlastFurnaceRecipe.findRecipe(helper.getLevel(), item(rejected), null) == null,
                     rejected + " must not start a Blast Furnace recipe");
+        helper.assertTrue(helper.getLevel().getRecipeManager().getRecipes().stream()
+                        .filter(holder -> holder.id().getNamespace().equals("immersivegeology"))
+                        .filter(holder -> holder.id().getPath().startsWith("blasting/blast_crushed_ore_")
+                                || holder.id().getPath().startsWith("blasting/blast_pellet_")
+                                || holder.id().getPath().equals(
+                                "blasting/blast_slag_smithsonite_to_zincingot"))
+                        .noneMatch(holder -> holder.value() instanceof BlastFurnaceRecipe),
+                "IG crushed-ore, pellet and slag Blast Furnace routes must not load");
         AnvilRecipe refined = recipe(helper, "tfc:anvil/refined_iron_bloom", AnvilRecipe.class);
         AnvilRecipe wrought = recipe(helper, "tfc:anvil/metal/ingot/wrought_iron", AnvilRecipe.class);
         helper.assertTrue(refined.getInput()
@@ -1565,7 +1623,7 @@ public final class FurnaceGameTests
 
     private static boolean isDisabledMaterialsRun()
     {
-        return "disabled-materials".equals(System.getProperty("tfie.gametest.expectedMod"));
+        return GameTestConfig.disabledMaterials();
     }
 
     private static ItemStack assertArcCommitAndWaiting(GameTestHelper helper)
@@ -1915,6 +1973,8 @@ public final class FurnaceGameTests
     {
         if(path.startsWith("andesite_alloy"))
             return "tfcm:metal/ingot/andesite_alloy";
+        if(path.equals("stainless_steel"))
+            return "firmalife:metal/ingot/stainless_steel";
         if(List.of("bismuth_bronze", "black_bronze", "brass", "bronze", "rose_gold",
                 "sterling_silver", "weak_steel", "weak_blue_steel", "weak_red_steel").contains(path))
             return "tfc:metal/ingot/" + path;
@@ -1944,6 +2004,7 @@ public final class FurnaceGameTests
                     "tungsten", 1);
             case "high_speed_steel" -> additives("tungsten", 1, "vanadium", 1, "molybdenum", 1,
                     "manganese", 1);
+            case "stainless_steel" -> additives("chromium", 2, "nickel", 1);
             case "andesite_alloy_from_zinc" -> additives("zinc_nugget", 1);
             case "andesite_alloy_from_tin" -> additives("tin_nugget", 1);
             default -> List.of();
@@ -1995,7 +2056,10 @@ public final class FurnaceGameTests
     {
         if(main.equals("wrought_iron") && mode == 1)
             return "steel";
-        return ARC_ALLOYS.stream().filter(row -> row.main.equals(main) && row.mode == mode)
+        return ARC_ALLOYS.stream()
+                .filter(row -> ModList.get().isLoaded("firmalife")
+                        || !row.path.equals("stainless_steel"))
+                .filter(row -> row.main.equals(main) && row.mode == mode)
                 .map(ArcExpected::path).findFirst().orElse(null);
     }
 
@@ -2085,6 +2149,14 @@ public final class FurnaceGameTests
     private static ItemStack item(String value)
     {
         return BuiltInRegistries.ITEM.get(id(value)).getDefaultInstance();
+    }
+
+    private static ItemStack firstInTag(String value)
+    {
+        return BuiltInRegistries.ITEM.getTag(net.minecraft.tags.TagKey.create(
+                        net.minecraft.core.registries.Registries.ITEM, id(value)))
+                .flatMap(tag -> tag.stream().findFirst())
+                .map(item -> new ItemStack(item.value())).orElse(ItemStack.EMPTY);
     }
 
     private static ItemStack itemWithCount(String value, int count)

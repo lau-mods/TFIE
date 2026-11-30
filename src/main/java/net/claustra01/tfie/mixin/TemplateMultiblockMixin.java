@@ -1,6 +1,7 @@
 package net.claustra01.tfie.mixin;
 
 import blusunrize.immersiveengineering.api.multiblocks.BlockMatcher;
+import net.claustra01.tfie.common.multiblock.MultiblockStrictness;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -16,11 +17,6 @@ import java.util.Set;
 @Mixin(targets = "blusunrize.immersiveengineering.api.multiblocks.TemplateMultiblock", remap = false)
 public abstract class TemplateMultiblockMixin
 {
-    private static final Set<ResourceLocation> TFIE_STRICT_BLOCKS = Set.of(
-            ResourceLocation.fromNamespaceAndPath("tfc", "metal/block/steel"),
-            ResourceLocation.fromNamespaceAndPath("tfc", "metal/block/black_steel"),
-            ResourceLocation.fromNamespaceAndPath("tfc", "fire_bricks"),
-            ResourceLocation.fromNamespaceAndPath("tfc", "crucible"));
     private static final Set<ResourceLocation> TFIE_STRICT_STATES = Set.of(
             ResourceLocation.fromNamespaceAndPath("immersiveengineering", "slab_sheetmetal_steel"),
             ResourceLocation.fromNamespaceAndPath("immersiveengineering", "steel_fence"),
@@ -37,7 +33,7 @@ public abstract class TemplateMultiblockMixin
                                                          List<BlockMatcher.MatcherPredicate> additional)
     {
         ResourceLocation expectedId = BuiltInRegistries.BLOCK.getKey(expected.getBlock());
-        if(TFIE_STRICT_BLOCKS.contains(expectedId))
+        if(MultiblockStrictness.requiresExactBlock(expectedId))
             return expected.getBlock() == found.getBlock()
                     ? BlockMatcher.Result.allow(100)
                     : BlockMatcher.Result.deny(100);

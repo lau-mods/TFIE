@@ -245,7 +245,27 @@
     {"acId":"AC-F029-005","report":"build/test-results/gametest/TEST-tfie.xml","classname":"tfie:gametest/empty_platform","name":"treated_wood_workstation_materials"},
     {"acId":"AC-F029-005","report":"build/test-results/gametest/TEST-tfie.xml","classname":"tfie:gametest/empty_platform","name":"standard_components_blueprint_and_fluorescent_tube"},
     {"acId":"AC-F029-005","report":"build/test-results/gametest/TEST-tfie.xml","classname":"tfie:gametest/empty_platform","name":"fixed_bucket_recipes_and_non_additions"},
-    {"acId":"AC-F029-005","report":"build/test-results/gametest/TEST-tfie-all.xml","classname":"tfie:gametest/empty_platform","name":"afc_latex_paths_are_untouched"}
+    {"acId":"AC-F029-005","report":"build/test-results/gametest/TEST-tfie-all.xml","classname":"tfie:gametest/empty_platform","name":"afc_latex_paths_are_untouched"},
+    {"acId":"AC-F032-001","report":"build/test-results/gametest/TEST-tfie-firmalife.xml","classname":"tfie:gametest/empty_platform","name":"ig_registration_boundary"},
+    {"acId":"AC-F032-001","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_registration_boundary"},
+    {"acId":"AC-F032-002","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_disabled_and_retained_recipes"},
+    {"acId":"AC-F032-002","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_basic_arc_without_blueprint"},
+    {"acId":"AC-F032-002","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_terminal_arc_and_stainless"},
+    {"acId":"AC-F032-002","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_terminal_arc_recipe_values"},
+    {"acId":"AC-F032-002","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_retained_processing_routes"},
+    {"acId":"AC-F032-002","report":"build/test-results/gametest/TEST-tfie-disabled-materials-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_disabled_and_retained_recipes"},
+    {"acId":"AC-F032-003","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_alloy_table_and_candidate_uniqueness"},
+    {"acId":"AC-F032-003","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"arc_alloy_and_mode_table"},
+    {"acId":"AC-F032-003","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_terminal_arc_recipe_values"},
+    {"acId":"AC-F032-004","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_metal_press_conflicts"},
+    {"acId":"AC-F032-004","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_metal_press_non_overlap_process"},
+    {"acId":"AC-F032-004","report":"build/test-results/gametest/TEST-tfie-disabled-materials-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_metal_press_conflicts"},
+    {"acId":"AC-F032-007","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_multiblock_templates_and_strict_ids"},
+    {"acId":"AC-F032-007","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_multiblock_forms_with_adopted_materials"},
+    {"acId":"AC-F032-008","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_ledger_reload_and_disabled_materials"},
+    {"acId":"AC-F032-008","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_ledger_datapack_override"},
+    {"acId":"AC-F032-008","report":"build/test-results/gametest/TEST-tfie-disabled-materials-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_ledger_reload_and_disabled_materials"},
+    {"acId":"AC-F032-009","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_display_values"}
   ],
   "e2e": [
     {"acId":"AC-F001-004","scenario":"tests/e2e/creative-tab.mjs"},
@@ -276,6 +296,8 @@
     {"acId":"AC-F029-001","scenario":"tests/e2e/integration-acceptance.mjs"},
     {"acId":"AC-F029-002","scenario":"tests/e2e/integration-acceptance.mjs"},
     {"acId":"AC-F029-004","scenario":"tests/e2e/integration-acceptance.mjs"},
-    {"acId":"AC-F029-005","scenario":"tests/e2e/integration-acceptance.mjs"}
+    {"acId":"AC-F029-005","scenario":"tests/e2e/integration-acceptance.mjs"},
+    {"acId":"AC-F032-001","scenario":"tests/e2e/ig-absent.mjs"},
+    {"acId":"AC-F032-009","scenario":"tests/e2e/ig-integration.mjs"}
   ]
 }

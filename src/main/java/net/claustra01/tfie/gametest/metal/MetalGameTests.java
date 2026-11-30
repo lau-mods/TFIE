@@ -5,6 +5,7 @@ import net.claustra01.tfcm.common.condition.OreEnabledCondition;
 import net.claustra01.tfcm.common.metal.Metal;
 import net.claustra01.tfcm.common.metal.MetalForm;
 import net.claustra01.tfie.TFIE;
+import net.claustra01.tfie.gametest.GameTestConfig;
 import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
 import blusunrize.immersiveengineering.api.crafting.MetalPressRecipe;
 import net.dries007.tfc.common.component.heat.HeatCapability;
@@ -21,6 +22,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.conditions.ICondition;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.apache.logging.log4j.LogManager;
@@ -71,7 +73,7 @@ public final class MetalGameTests
                 "FirmaLife must contribute exactly two metals");
         helper.assertTrue(metals.size() == 19 + enabledTfcm + firmalife,
                 "The metal set must be exactly the TFC, enabled TFCM and installed FirmaLife metals");
-        if(!"disabled-materials".equals(System.getProperty("tfie.gametest.expectedMod")))
+        if(!GameTestConfig.disabledMaterials())
             helper.assertTrue(enabledTfcm == 42, "Every TFCM metal must be available by default");
 
         Set<String> expected = new HashSet<>();
@@ -167,7 +169,7 @@ public final class MetalGameTests
     @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID, timeoutTicks = 400)
     public static void disabled_metal_and_ore_conditions(GameTestHelper helper)
     {
-        boolean disabledRun = "disabled-materials".equals(System.getProperty("tfie.gametest.expectedMod"));
+        boolean disabledRun = GameTestConfig.disabledMaterials();
         boolean titanium = new MetalEnabledCondition(Metal.TITANIUM).test(ICondition.IContext.EMPTY);
         boolean hematite = new OreEnabledCondition("hematite").test(ICondition.IContext.EMPTY);
         helper.assertTrue(titanium == !disabledRun, "TFCM titanium must reflect the configured run");
@@ -208,7 +210,7 @@ public final class MetalGameTests
                     .filter(id -> id.getNamespace().equals(TFIE.MOD_ID)
                             && id.getPath().startsWith("metalpress/"))
                     .count();
-            helper.assertTrue(presses == 60L * 4,
+            helper.assertTrue(presses == (ModList.get().isLoaded("firmalife") ? 62L : 60L) * 4,
                     "Disabling one metal must drop only its four recipes, found " + presses);
             helper.succeed();
         });

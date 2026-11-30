@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "immersivegeology:ingot_vanadium"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "immersivegeology:metal_oxide_vanadium"
+        }
+      ],
+      "reason": "Immersive Geology terminal Arc materials are unavailable",
+      "recipe": "tfie:arcfurnace/ig/vanadium_to_ingot"
+    }
+  ],
+  "type": "tfie:arc_furnace",
+  "additives": [
+    {
+      "tag": "c:grits/magnesium"
+    }
+  ],
+  "energy": 10240,
+  "input": {
+    "tag": "c:metal_oxide/vanadium"
+  },
+  "results": [
+    {
+      "id": "immersivegeology:ingot_vanadium"
+    }
+  ],
+  "secondaries": [
+    {
+      "chance": 0.9,
+      "output": {
+        "tag": "c:metal_oxide/magnesium"
+      }
+    }
+  ],
+  "time": 200
+}

@@ -2,6 +2,7 @@ package net.claustra01.tfie.common.condition;
 
 import com.mojang.serialization.MapCodec;
 import net.claustra01.tfie.TFIE;
+import net.claustra01.tfie.compat.ig.IGCatalog;
 import net.claustra01.tfcm.common.condition.MetalEnabledCondition;
 import net.claustra01.tfcm.common.condition.OreEnabledCondition;
 import net.claustra01.tfcm.common.metal.Metal;
@@ -50,6 +51,12 @@ public final class TFIEConditions
         if(ore != null)
             conditions.add(new OreEnabledCondition(ore));
         return new LoggedRecipeCondition(recipe, reason, List.copyOf(conditions));
+    }
+
+    public static LoggedRecipeCondition ig(ResourceLocation recipe, String reason, List<ResourceLocation> items,
+            List<ResourceLocation> fluids, List<Metal> metals, String ore)
+    {
+        return recipeForMetals(recipe, reason, IGCatalog.MOD_ID, items, fluids, metals, ore);
     }
 
     public static void register(IEventBus eventBus)

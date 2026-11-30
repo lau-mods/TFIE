@@ -27,9 +27,23 @@ public final class GameTestStructureProvider implements DataProvider
     @Override
     public CompletableFuture<?> run(CachedOutput output)
     {
+        try
+        {
+            for(String namespace : new String[]{TFIE.MOD_ID, "tfie_restart"})
+                writePlatform(output, namespace, "gametest/empty_platform", 9);
+            return CompletableFuture.completedFuture(null);
+        }
+        catch(IOException exception)
+        {
+            return CompletableFuture.failedFuture(exception);
+        }
+    }
+
+    private void writePlatform(CachedOutput output, String namespace, String path, int size) throws IOException
+    {
         CompoundTag structure = new CompoundTag();
         structure.putInt("DataVersion", 3955);
-        structure.put("size", coordinates(1, 1, 1));
+        structure.put("size", coordinates(size, 1, size));
 
         CompoundTag platform = new CompoundTag();
         platform.putString("Name", "minecraft:polished_andesite");
@@ -37,11 +51,15 @@ public final class GameTestStructureProvider implements DataProvider
         palette.add(platform);
         structure.put("palette", palette);
 
-        CompoundTag block = new CompoundTag();
-        block.put("pos", coordinates(0, 0, 0));
-        block.putInt("state", 0);
         ListTag blocks = new ListTag();
-        blocks.add(block);
+        for(int x = 0; x < size; x++)
+            for(int z = 0; z < size; z++)
+            {
+                CompoundTag block = new CompoundTag();
+                block.put("pos", coordinates(x, 0, z));
+                block.putInt("state", 0);
+                blocks.add(block);
+            }
         structure.put("blocks", blocks);
         structure.put("entities", new ListTag());
 
@@ -49,15 +67,9 @@ public final class GameTestStructureProvider implements DataProvider
         {
             NbtIo.writeCompressed(structure, bytes);
             byte[] contents = bytes.toByteArray();
-            for(String namespace : new String[]{TFIE.MOD_ID, "tfie_restart"})
-                output.writeIfNeeded(structures.file(
-                        ResourceLocation.fromNamespaceAndPath(namespace, "gametest/empty_platform"), "nbt"),
-                        contents, Hashing.sha256().hashBytes(contents));
-            return CompletableFuture.completedFuture(null);
-        }
-        catch(IOException exception)
-        {
-            return CompletableFuture.failedFuture(exception);
+            output.writeIfNeeded(structures.file(
+                    ResourceLocation.fromNamespaceAndPath(namespace, path), "nbt"),
+                    contents, Hashing.sha256().hashBytes(contents));
         }
     }
 

@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "immersiveengineering:ingot_aluminum"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "immersivegeology:powder_alumina"
+        }
+      ],
+      "reason": "Immersive Geology terminal Arc materials are unavailable",
+      "recipe": "tfie:arcfurnace/ig/alumina_to_ingot"
+    }
+  ],
+  "type": "tfie:arc_furnace",
+  "additives": [
+    {
+      "tag": "c:dusts/coal_coke"
+    }
+  ],
+  "energy": 10240,
+  "input": {
+    "tag": "c:powders/alumina"
+  },
+  "results": [
+    {
+      "id": "immersiveengineering:ingot_aluminum"
+    }
+  ],
+  "secondaries": [
+    {
+      "chance": 0.4,
+      "output": {
+        "tag": "c:powders/cryolite"
+      }
+    }
+  ],
+  "time": 200
+}

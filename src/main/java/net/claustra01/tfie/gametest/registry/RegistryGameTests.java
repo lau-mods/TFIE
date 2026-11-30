@@ -1,6 +1,7 @@
 package net.claustra01.tfie.gametest.registry;
 
 import net.claustra01.tfie.TFIE;
+import net.claustra01.tfie.gametest.GameTestConfig;
 import com.mojang.serialization.JsonOps;
 import io.netty.buffer.Unpooled;
 import net.claustra01.tfie.common.ModBlockEntities;
@@ -90,8 +91,8 @@ public final class RegistryGameTests
         helper.assertTrue(required.equals(Set.of(
                 "neoforge", "minecraft", "tfc", "immersiveengineering", "tfcm", "patchouli")),
                 "Exactly the baseline mods must be required");
-        helper.assertTrue(optional.equals(Set.of("firmalife", "advancedtfctech")),
-                "Only FirmaLife and Advanced TFC Tech may be optional metadata dependencies");
+        helper.assertTrue(optional.equals(Set.of("firmalife", "advancedtfctech", "immersivegeology")),
+                "Only FirmaLife, Advanced TFC Tech and Immersive Geology may be optional metadata dependencies");
         helper.assertTrue(dependencies.stream().noneMatch(dependency ->
                         Set.of("afc", "tfcoverdims", "jei").contains(dependency.getModId())),
                 "AFC, Overdims and JEI must not be metadata dependencies");
@@ -102,7 +103,8 @@ public final class RegistryGameTests
                 "tfcm", "[2.2.1,)",
                 "patchouli", "[1.21.1-93,)",
                 "firmalife", "[3.0.16,)",
-                "advancedtfctech", "[3.3,)");
+                "advancedtfctech", "[3.3,)",
+                "immersivegeology", "[0.9.1-b5526,)");
         for(IModInfo.ModVersion dependency : dependencies)
         {
             if(minimumVersions.containsKey(dependency.getModId()))
@@ -237,10 +239,17 @@ public final class RegistryGameTests
                             .test(net.neoforged.neoforge.common.conditions.ICondition.IContext.EMPTY)
                             == ModList.get().isLoaded(modId),
                     "Mod condition must reflect the installed state of " + modId);
-        String expectedMod = System.getProperty("tfie.gametest.expectedMod");
-        if(expectedMod != null && !Set.of("all", "disabled-materials").contains(expectedMod))
-            helper.assertTrue(ModList.get().isLoaded(expectedMod),
-                    "The optional GameTest run must load " + expectedMod);
+        String expectedMod = GameTestConfig.expectedMod();
+        if(!Set.of("minimal", "all", "disabled-materials", "disabled-materials-ig").contains(expectedMod))
+        {
+            if(expectedMod.equals("firmalife-ig"))
+                helper.assertTrue(ModList.get().isLoaded("firmalife")
+                                && ModList.get().isLoaded("immersivegeology"),
+                        "The FirmaLife+IG GameTest run must load both integrations");
+            else
+                helper.assertTrue(ModList.get().isLoaded(expectedMod),
+                        "The optional GameTest run must load " + expectedMod);
+        }
         for(String itemId : List.of("afc:wood/lumber/hevea", "tfcoverdims:wood/lumber/crimson"))
         {
             ResourceLocation id = ResourceLocation.parse(itemId);
@@ -251,7 +260,7 @@ public final class RegistryGameTests
             helper.assertTrue(BuiltInRegistries.ITEM.containsKey(id) == ModList.get().isLoaded(id.getNamespace()),
                     "The representative wood item must exist exactly when its mod is installed: " + itemId);
         }
-        boolean disabledMaterials = "disabled-materials".equals(expectedMod);
+        boolean disabledMaterials = GameTestConfig.disabledMaterials();
         helper.assertTrue(new MetalEnabledCondition(Metal.TITANIUM)
                         .test(net.neoforged.neoforge.common.conditions.ICondition.IContext.EMPTY) != disabledMaterials,
                 "TFCM titanium condition must reflect the active run configuration");
@@ -288,8 +297,7 @@ public final class RegistryGameTests
     @GameTest(template = TEMPLATE, templateNamespace = TEMPLATE_NAMESPACE, timeoutTicks = 400)
     public static void conditional_recipe_skipping_and_logging(GameTestHelper helper)
     {
-        String expectedMod = System.getProperty("tfie.gametest.expectedMod", "");
-        boolean disabledMaterials = expectedMod.equals("disabled-materials");
+        boolean disabledMaterials = GameTestConfig.disabledMaterials();
         StringWriter log = new StringWriter();
         var logger = (org.apache.logging.log4j.core.Logger) LogManager.getLogger(TFIE.class);
         var appender = WriterAppender.newBuilder().setName("tfie-gametest-skip-reasons")

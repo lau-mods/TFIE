@@ -22,6 +22,8 @@ import net.claustra01.tfie.data.recipes.RecipeOverrides;
 import net.claustra01.tfie.data.recipes.RefineryRecipes;
 import net.claustra01.tfie.data.recipes.SawmillRecipes;
 import net.claustra01.tfie.data.recipes.SqueezerRecipes;
+import net.claustra01.tfie.data.ig.IGMultiblockTemplates;
+import net.claustra01.tfie.data.ig.IGRegistrationCatalog;
 import net.claustra01.tfie.data.providers.BuiltinBlockTags;
 import net.claustra01.tfie.data.providers.BuiltinClimateRanges;
 import net.claustra01.tfie.data.providers.BuiltinFuels;
@@ -117,6 +119,10 @@ public final class DataEntryPoint
         event.createProvider(BuiltinItemSizes::new);
         event.createProvider(output -> new BuiltinFluidTags(output, event.getLookupProvider(),
                 event.getExistingFileHelper()));
+        event.createProvider(output -> named("TFIE IG registration catalog",
+                new IGRegistrationCatalog(output)));
+        event.createProvider(output -> named("TFIE IG multiblock templates",
+                new IGMultiblockTemplates(output)));
     }
 
     private static DataProvider named(String name, DataProvider provider)

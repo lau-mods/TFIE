@@ -1,12 +1,14 @@
 package net.claustra01.tfie.data.recipes;
 
 import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
+import blusunrize.immersiveengineering.api.crafting.StackWithChance;
 import blusunrize.immersiveengineering.api.crafting.TagOutput;
 import blusunrize.immersiveengineering.api.crafting.TagOutputList;
 import net.claustra01.tfcm.common.metal.Metal;
 import net.claustra01.tfie.TFIE;
 import net.claustra01.tfie.common.condition.TFIEConditions;
 import net.claustra01.tfie.common.recipes.ModeAwareArcFurnaceRecipe;
+import net.claustra01.tfie.compat.ig.IGCatalog;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -112,8 +114,24 @@ public final class ArcFurnaceRecipes extends RecipeProvider
         alloy(output, "high_speed_steel", 2, "steel", 12,
                 List.of(add("tungsten", 1), add("vanadium", 1), add("molybdenum", 1), add("manganese", 1)),
                 16, 409600, 800);
+        alloy(output, "stainless_steel", 3, "steel", 5,
+                List.of(add("chromium", 2), add("nickel", 1)), 8, 204800, 400);
         andesite(output, "andesite_alloy_from_zinc", 1, "zinc");
         andesite(output, "andesite_alloy_from_tin", 2, "tin");
+
+        for(IGCatalog.BasicArc row : IGCatalog.BASIC_ARC)
+        {
+            ResourceLocation recipeId = id("tfie:arcfurnace/ig/" + row.path());
+            ModeAwareArcFurnaceRecipe recipe = new ModeAwareArcFurnaceRecipe(
+                    new TagOutputList(new TagOutput(item(row.outputItem()))), TagOutput.EMPTY,
+                    List.of(new StackWithChance(new TagOutput(TagKey.create(Registries.ITEM,
+                            id(row.secondaryTag()))), row.secondaryChance())),
+                    row.time(), row.energy(), tagId(row.inputTag(), 1),
+                    List.of(tagId(row.additiveTag(), 1)), "", 0);
+            output.accept(recipeId, recipe, null, TFIEConditions.ig(recipeId,
+                    "Immersive Geology terminal Arc materials are unavailable",
+                    List.of(id(row.outputItem()), id(row.inputItem())), List.of(), List.of(), null));
+        }
 
         add(output, id("tfie:arcfurnace/steel"), 1, tag("ingots/wrought_iron", 1),
                 List.of(tag("dusts/coal_coke", 1)), id("tfc:metal/ingot/steel"), 1,
@@ -132,8 +150,8 @@ public final class ArcFurnaceRecipes extends RecipeProvider
     {
         String namespace = List.of("weak_steel", "weak_blue_steel", "weak_red_steel", "bismuth_bronze",
                 "black_bronze", "brass", "bronze", "rose_gold", "sterling_silver").contains(resultMetal)
-                ? "tfc" : "tfcm";
-        String mod = resultMetal.equals("hastelloy") ? "firmalife" : null;
+                ? "tfc" : resultMetal.equals("stainless_steel") ? "firmalife" : "tfcm";
+        String mod = List.of("hastelloy", "stainless_steel").contains(resultMetal) ? "firmalife" : null;
         ResourceLocation result = id(namespace + ":metal/ingot/" + resultMetal);
         List<ResourceLocation> items = new ArrayList<>();
         items.add(result);
@@ -153,6 +171,7 @@ public final class ArcFurnaceRecipes extends RecipeProvider
             case "osmiridium" -> List.of("iridium");
             case "solder" -> List.of("bismuth", "tin");
             case "hastelloy" -> List.of("chromium", "molybdenum", "wrought_iron", "tungsten");
+            case "stainless_steel" -> List.of("chromium", "nickel");
             case "high_speed_steel" -> List.of("tungsten", "vanadium", "molybdenum", "manganese");
             default -> List.of();
         });
@@ -191,6 +210,11 @@ public final class ArcFurnaceRecipes extends RecipeProvider
     {
         return new IngredientWithSize(TagKey.create(Registries.ITEM,
                 ResourceLocation.fromNamespaceAndPath("c", path)), count);
+    }
+
+    private static IngredientWithSize tagId(String id, int count)
+    {
+        return new IngredientWithSize(TagKey.create(Registries.ITEM, id(id)), count);
     }
 
     private static IngredientWithSize input(ResourceLocation item, int count)

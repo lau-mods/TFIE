@@ -5,6 +5,7 @@ import blusunrize.immersiveengineering.api.crafting.BlueprintCraftingRecipe;
 import blusunrize.immersiveengineering.api.crafting.MetalPressRecipe;
 import net.claustra01.tfie.TFIE;
 import net.claustra01.tfie.common.ModItems;
+import net.claustra01.tfie.gametest.GameTestConfig;
 import net.claustra01.tfie.gametest.metal.ExpectedMetals;
 import net.dries007.tfc.common.component.size.ItemSizeDefinition;
 import net.dries007.tfc.common.component.size.ItemSizeManager;
@@ -90,7 +91,7 @@ public final class MetalPressGameTests
         }
         helper.assertTrue(checked == metals.size() * 4,
                 "Every available metal must provide all four shapes");
-        if(!"disabled-materials".equals(System.getProperty("tfie.gametest.expectedMod")))
+        if(!GameTestConfig.disabledMaterials())
             helper.assertTrue(checked == (net.neoforged.fml.ModList.get().isLoaded("firmalife") ? 252 : 244),
                     "The full metal set must yield 252 recipes, found " + checked);
         helper.succeed();

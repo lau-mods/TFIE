@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "firmalife"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "firmalife:metal/ingot/stainless_steel"
+        }
+      ],
+      "reason": "Arc Furnace materials are unavailable",
+      "recipe": "tfie:arcfurnace/alloy/stainless_steel"
+    }
+  ],
+  "type": "tfie:arc_furnace",
+  "additives": [
+    {
+      "basePredicate": {
+        "tag": "c:ingots/chromium"
+      },
+      "count": 2
+    },
+    {
+      "tag": "c:ingots/nickel"
+    }
+  ],
+  "energy": 204800,
+  "input": {
+    "basePredicate": {
+      "tag": "c:ingots/steel"
+    },
+    "count": 5
+  },
+  "mode": 3,
+  "results": [
+    {
+      "count": 8,
+      "id": "firmalife:metal/ingot/stainless_steel"
+    }
+  ],
+  "time": 400
+}

@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "firmalife"
+        }
+      ],
+      "reason": "The FirmaLife-owned TFIE replacement is unavailable",
+      "recipe": "immersivegeology:blasting/blast_pellet_chromium_to_ingot"
+    }
+  ],
+  "type": "tfie:empty"
+}

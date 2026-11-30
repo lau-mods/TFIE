@@ -49,7 +49,12 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 // localRuntime is available to clients without becoming a published dependency.
 def localRuntimeConfiguration = configurations.create('localRuntime')
+def immersiveGeologyRuntimeConfiguration = configurations.create('immersiveGeologyRuntime')
 def firmalifeRuntimeConfiguration = configurations.create('firmalifeRuntime')
+def firmalifeIgRuntimeConfiguration = configurations.create('firmalifeIgRuntime')
+def disabledMaterialsIgRuntimeConfiguration = configurations.create('disabledMaterialsIgRuntime')
+firmalifeIgRuntimeConfiguration.extendsFrom(firmalifeRuntimeConfiguration, immersiveGeologyRuntimeConfiguration)
+disabledMaterialsIgRuntimeConfiguration.extendsFrom(firmalifeRuntimeConfiguration, immersiveGeologyRuntimeConfiguration)
 def advancedTfcTechRuntimeConfiguration = configurations.create('advancedTfcTechRuntime')
 def afcRuntimeConfiguration = configurations.create('afcRuntime')
 def overdimsRuntimeConfiguration = configurations.create('overdimsRuntime')
@@ -101,6 +106,14 @@ neoForge {
             systemProperty 'tfie.gametest.report', project.file('build/test-results/gametest/TEST-tfie-firmalife.xml').absolutePath
         }
 
+        gameTestServerFirmalifeIg {
+            type = "gameTestServer"
+            gameDirectory = project.file('run/firmalife-ig')
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'tfie.gametest.expectedMod', 'firmalife-ig'
+            systemProperty 'tfie.gametest.report', project.file('build/test-results/gametest/TEST-tfie-firmalife-ig.xml').absolutePath
+        }
+
         gameTestServerAdvancedTfcTech {
             type = "gameTestServer"
             gameDirectory = project.file('run/advancedtfctech')
@@ -139,6 +152,14 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
             systemProperty 'tfie.gametest.expectedMod', 'disabled-materials'
             systemProperty 'tfie.gametest.report', project.file('build/test-results/gametest/TEST-tfie-disabled-materials.xml').absolutePath
+        }
+
+        gameTestServerDisabledMaterialsIg {
+            type = "gameTestServer"
+            gameDirectory = project.file('run/disabled-materials-ig')
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'tfie.gametest.expectedMod', 'disabled-materials-ig'
+            systemProperty 'tfie.gametest.report', project.file('build/test-results/gametest/TEST-tfie-disabled-materials-ig.xml').absolutePath
         }
 
         serverMissingTfc {
@@ -230,12 +251,14 @@ dependencies {
     implementation("vazkii.patchouli:Patchouli:1.21.1-93-NEOFORGE")
 
     compileOnly("curse.maven:firmalife-453394:9399547") { transitive = false }
+    compileOnly("maven.modrinth:vYa8GL4r:${immersive_geology_modrinth_version}") { transitive = false }
     compileOnly("maven.modrinth:wEKs9gH0:xzXArmox") { transitive = false }
     compileOnly "mezz.jei:jei-1.21.1-common-api:19.64.0.455"
     compileOnly "mezz.jei:jei-1.21.1-neoforge-api:19.64.0.455"
     localRuntime "mezz.jei:jei-1.21.1-neoforge:19.64.0.455"
 
     firmalifeRuntime("curse.maven:firmalife-453394:9399547") { transitive = false }
+    immersiveGeologyRuntime("maven.modrinth:vYa8GL4r:${immersive_geology_modrinth_version}") { transitive = false }
     advancedTfcTechRuntime("maven.modrinth:wEKs9gH0:xzXArmox") { transitive = false }
     afcRuntime("curse.maven:arborfirmacraft-877545:8722148") { transitive = false }
     overdimsRuntime("curse.maven:tfc-overdims-1772161:9719778") { transitive = false }
@@ -354,9 +377,17 @@ tasks.named('runGameTestServer').configure {
     dependsOn requiredDependencyLaunchChecks
 }
 
-['Firmalife': firmalifeRuntimeConfiguration, 'AdvancedTfcTech': advancedTfcTechRuntimeConfiguration,
- 'Afc': afcRuntimeConfiguration, 'Overdims': overdimsRuntimeConfiguration].each { name, configuration ->
-    def directory = name == 'AdvancedTfcTech' ? 'advancedtfctech' : name.toLowerCase()
+['Firmalife': firmalifeRuntimeConfiguration, 'FirmalifeIg': firmalifeIgRuntimeConfiguration,
+ 'AdvancedTfcTech': advancedTfcTechRuntimeConfiguration, 'Afc': afcRuntimeConfiguration,
+ 'Overdims': overdimsRuntimeConfiguration, 'DisabledMaterialsIg': disabledMaterialsIgRuntimeConfiguration]
+        .each { name, configuration ->
+    def directory = switch(name)
+    {
+        case 'AdvancedTfcTech' -> 'advancedtfctech'
+        case 'FirmalifeIg' -> 'firmalife-ig'
+        case 'DisabledMaterialsIg' -> 'disabled-materials-ig'
+        default -> name.toLowerCase()
+    }
     def copyMod = tasks.register("copyGameTest${name}Mod", Copy) {
         from(configuration)
         into("run/${directory}/mods")
@@ -368,7 +399,8 @@ tasks.named('runGameTestServer').configure {
 }
 
 tasks.named('runGameTestServerFirmalife') { mustRunAfter 'runGameTestServer' }
-tasks.named('runGameTestServerAdvancedTfcTech') { mustRunAfter 'runGameTestServerFirmalife' }
+tasks.named('runGameTestServerFirmalifeIg') { mustRunAfter 'runGameTestServerFirmalife' }
+tasks.named('runGameTestServerAdvancedTfcTech') { mustRunAfter 'runGameTestServerFirmalifeIg' }
 tasks.named('runGameTestServerAfc') { mustRunAfter 'runGameTestServerAdvancedTfcTech' }
 tasks.named('runGameTestServerOverdims') { mustRunAfter 'runGameTestServerAfc' }
 def copyAllGameTestMods = tasks.register('copyGameTestAllMods', Copy) {
@@ -385,7 +417,9 @@ tasks.named('runGameTestServerAll') {
 }
 def writeDisabledMaterialsConfig = tasks.register('writeDisabledMaterialsConfig') {
     def config = layout.projectDirectory.file('run/disabled-materials/config/tfcm-common.toml')
+    def igConfig = layout.projectDirectory.file('run/disabled-materials-ig/config/tfcm-common.toml')
     outputs.file(config)
+    outputs.file(igConfig)
     outputs.upToDateWhen { false }
     doLast {
         config.asFile.parentFile.mkdirs()
@@ -393,30 +427,38 @@ def writeDisabledMaterialsConfig = tasks.register('writeDisabledMaterialsConfig'
 disabledMetals = ["titanium"]
 disabledOres = ["hematite"]
 '''
+        igConfig.asFile.parentFile.mkdirs()
+        igConfig.asFile.text = config.asFile.text
     }
 }
 tasks.named('runGameTestServerDisabledMaterials') {
     dependsOn(writeDisabledMaterialsConfig)
     mustRunAfter 'runGameTestServerAll'
 }
+tasks.named('runGameTestServerDisabledMaterialsIg') {
+    dependsOn(writeDisabledMaterialsConfig)
+    mustRunAfter 'runGameTestServerDisabledMaterials'
+}
 def clearArcRestartGameTestWorld = tasks.register('clearArcRestartGameTestWorld', Delete) {
     delete layout.projectDirectory.dir('run/restart/world')
 }
 tasks.named('runGameTestServerRestartPrepare') {
     dependsOn(clearArcRestartGameTestWorld)
-    mustRunAfter 'runGameTestServerDisabledMaterials'
+    mustRunAfter 'runGameTestServerDisabledMaterialsIg'
 }
 tasks.named('runGameTestServerRestartVerify') {
     dependsOn 'runGameTestServerRestartPrepare'
 }
 tasks.named('runGameTestServer') {
-    finalizedBy 'runGameTestServerFirmalife', 'runGameTestServerAdvancedTfcTech',
-            'runGameTestServerAfc', 'runGameTestServerOverdims', 'runGameTestServerAll',
-            'runGameTestServerDisabledMaterials', 'runGameTestServerRestartVerify'
+    finalizedBy 'runGameTestServerFirmalife', 'runGameTestServerFirmalifeIg',
+            'runGameTestServerAdvancedTfcTech', 'runGameTestServerAfc', 'runGameTestServerOverdims',
+            'runGameTestServerAll', 'runGameTestServerDisabledMaterials',
+            'runGameTestServerDisabledMaterialsIg', 'runGameTestServerRestartVerify'
 }
 
 def copyDataCompatMods = tasks.register('copyDataCompatMods', Copy) {
-    from(afcRuntimeConfiguration, overdimsRuntimeConfiguration, firmalifeRuntimeConfiguration)
+    from(afcRuntimeConfiguration, overdimsRuntimeConfiguration, firmalifeRuntimeConfiguration,
+            immersiveGeologyRuntimeConfiguration)
     into('run/data/mods')
 }
 tasks.named('runData') { dependsOn(copyDataCompatMods) }

@@ -1,0 +1,84 @@
+{
+  "values": [
+    {
+      "id": "immersivegeology:nugget_bronze",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:nugget_cobalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:nugget_hastelloy",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:nugget_high_speed_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:nugget_magnesium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:nugget_manganese",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:nugget_molybdenum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:nugget_neodymium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:nugget_osmium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:nugget_platinum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:nugget_sodium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:nugget_thorium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:nugget_tin",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:nugget_titanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:nugget_tungsten",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:nugget_tungsten_carbide",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:nugget_unobtanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:nugget_vanadium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:nugget_zinc",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:nugget_zirconium",
+      "required": false
+    }
+  ]
+}

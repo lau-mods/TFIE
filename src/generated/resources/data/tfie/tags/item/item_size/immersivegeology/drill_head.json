@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "immersivegeology:drill_head_high_speed_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:drill_head_titanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:drill_head_tungsten_carbide",
+      "required": false
+    }
+  ]
+}

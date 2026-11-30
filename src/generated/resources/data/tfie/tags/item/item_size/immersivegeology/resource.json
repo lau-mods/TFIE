@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "immersivegeology:raw_fire_clay",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:refractory_brick",
+      "required": false
+    }
+  ]
+}

@@ -35,6 +35,9 @@ import net.claustra01.tfie.data.providers.BuiltinItemTags;
 import net.claustra01.tfie.data.providers.HempLootTables;
 import net.claustra01.tfie.data.providers.HempPlacedFeatureTags;
 import net.claustra01.tfie.data.providers.HempWorldgenProvider;
+import net.claustra01.tfie.data.providers.IGItemSizeDefinitions;
+import net.claustra01.tfie.data.providers.ItemSizeDefinitions;
+import net.claustra01.tfie.data.providers.ItemSizeTags;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.loot.LootTableProvider;
@@ -113,10 +116,14 @@ public final class DataEntryPoint
                 new ClocheFertilizerRecipes(output, event.getLookupProvider())));
         event.createProvider(output -> new BuiltinItemTags(output, event.getLookupProvider(),
                 event.getExistingFileHelper()));
+        event.createProvider(output -> new ItemSizeTags(output, event.getLookupProvider(),
+                event.getExistingFileHelper()));
         event.createProvider(BuiltinFuels::new);
         event.createProvider(BuiltinFertilizers::new);
         event.createProvider(BuiltinItemHeat::new);
         event.createProvider(BuiltinItemSizes::new);
+        event.createProvider(ItemSizeDefinitions::new);
+        event.createProvider(IGItemSizeDefinitions::new);
         event.createProvider(output -> new BuiltinFluidTags(output, event.getLookupProvider(),
                 event.getExistingFileHelper()));
         event.createProvider(output -> named("TFIE IG registration catalog",

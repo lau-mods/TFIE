@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "immersivegeology:crate_rusty_metal",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crate_stainless_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crate_steel",
+      "required": false
+    }
+  ]
+}

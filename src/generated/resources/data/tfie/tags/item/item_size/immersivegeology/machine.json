@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "immersivegeology:advanced_engineering_block_rusty_metal",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:engineering_block_aluminum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:engineering_block_hastelloy",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:engineering_block_rusty_metal",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:engineering_block_stainless_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:engineering_block_tungsten",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:hydrovent_hydrogen_sulfide",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:hydrovent_sulfur_dioxide",
+      "required": false
+    }
+  ]
+}

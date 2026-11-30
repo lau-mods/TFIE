@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "immersivegeology:ballmill",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:centrifuge",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:foundry",
+      "required": false
+    }
+  ]
+}

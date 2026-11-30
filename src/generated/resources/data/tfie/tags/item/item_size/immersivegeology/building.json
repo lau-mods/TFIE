@@ -1,0 +1,632 @@
+{
+  "values": [
+    {
+      "id": "immersivegeology:alternator",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bloomery",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bulk_blast_furnace",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:chemical_reactor",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:coredrill",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystallizer",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:default_block_rusty_metal",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:energy_pipe_high_voltage_cable",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:fence_bronze",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:fence_hastelloy",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:fence_rusty_metal",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:fence_stainless_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:fence_titanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:fence_tungsten",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:geothermal_exchanger",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gravity_separator",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:pelletizer",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:reverberation_furnace",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:rotary_kiln",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:scaffolding_rusty_metal_grate_top",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:scaffolding_rusty_metal_standard",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:scaffolding_rusty_metal_wooden_top",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:scaffolding_stainless_steel_grate_top",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:scaffolding_stainless_steel_standard",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:scaffolding_stainless_steel_wooden_top",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:scaffolding_tungsten_grate_top",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:scaffolding_tungsten_standard",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:scaffolding_tungsten_wooden_top",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_bronze",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_calcium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_chromium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_cobalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_copper",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_gold",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_hastelloy",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_high_speed_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_lead",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_magnesium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_manganese",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_molten_mantle",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_molybdenum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_neodymium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_nickel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_osmium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_platinum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_rusty_metal",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_silver",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_stainless_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_thorium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_tin",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_titanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_tungsten",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_tungsten_carbide",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_unobtanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_vanadium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_zinc",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_slab_zirconium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_bronze",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_calcium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_chromium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_cobalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_copper",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_gold",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_hastelloy",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_high_speed_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_iron",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_lead",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_magnesium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_manganese",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_molten_mantle",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_molybdenum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_neodymium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_nickel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_osmium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_platinum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_rusty_metal",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_silver",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_stainless_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_thorium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_tin",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_titanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_tungsten",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_tungsten_carbide",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_unobtanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_uranium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_vanadium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_zinc",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_stairs_zirconium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_bronze",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_chromium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_cobalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_gold",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_hastelloy",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_high_speed_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_industrial_refractory_brick",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_iron",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_magnesium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_manganese",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_molybdenum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_neodymium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_osmium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_platinum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_refractory_brick",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_reinforced_refractory_brick",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_reinforced_ruined_concrete",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_ruined_concrete",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_rusty_metal",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_sodium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_srconcrete",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_stainless_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_thorium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_tin",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_titanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_trconcrete",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_tungsten",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_tungsten_carbide",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_unobtanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_vanadium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_zinc",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slab_zirconium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:small_chemical_reactor",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_bronze",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_calcium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_chromium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_cobalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_gold",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_hastelloy",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_high_speed_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_industrial_refractory_brick",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_iron",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_magnesium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_manganese",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_molten_mantle",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_molybdenum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_neodymium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_osmium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_platinum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_refractory_brick",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_reinforced_refractory_brick",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_reinforced_ruined_concrete",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_ruined_concrete",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_rusty_metal",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_sodium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_srconcrete",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_stainless_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_thorium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_tin",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_titanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_trconcrete",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_tungsten",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_tungsten_carbide",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_unobtanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_vanadium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_zinc",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:stairs_zirconium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:steam_turbine",
+      "required": false
+    }
+  ]
+}

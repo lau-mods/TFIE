@@ -1,0 +1,88 @@
+{
+  "values": [
+    {
+      "id": "immersivegeology:plate_bronze",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:plate_cobalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:plate_ehv_insulation",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:plate_hastelloy",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:plate_high_speed_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:plate_magnesium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:plate_manganese",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:plate_molybdenum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:plate_neodymium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:plate_osmium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:plate_platinum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:plate_rusty_metal",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:plate_thorium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:plate_tin",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:plate_titanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:plate_tungsten",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:plate_tungsten_carbide",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:plate_unobtanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:plate_vanadium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:plate_zinc",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:plate_zirconium",
+      "required": false
+    }
+  ]
+}

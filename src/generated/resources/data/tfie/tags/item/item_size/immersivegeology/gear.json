@@ -1,0 +1,104 @@
+{
+  "values": [
+    {
+      "id": "immersivegeology:gear_aluminum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_bronze",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_cobalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_copper",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_gold",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_hastelloy",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_high_speed_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_iron",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_lead",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_magnesium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_manganese",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_neodymium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_nickel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_osmium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_platinum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_silver",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_tin",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_titanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_tungsten",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_tungsten_carbide",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_unobtanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_vanadium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_zinc",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gear_zirconium",
+      "required": false
+    }
+  ]
+}

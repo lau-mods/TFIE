@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "immersivegeology:hammer_bronze",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:hammer_stainless_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:hammer_stone",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:metal_detector",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:prospector_kit",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:prospector_kit_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:tool_hoe_unobtanium",
+      "required": false
+    }
+  ]
+}

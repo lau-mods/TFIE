@@ -1,0 +1,68 @@
+{
+  "values": [
+    {
+      "id": "immersivegeology:wire_bronze",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:wire_cobalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:wire_gold",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:wire_hastelloy",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:wire_iron",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:wire_manganese",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:wire_osmium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:wire_platinum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:wire_tin",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:wire_titanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:wire_tungsten",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:wire_tungsten_carbide",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:wire_unobtanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:wire_vanadium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:wire_zinc",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:wire_zirconium",
+      "required": false
+    }
+  ]
+}

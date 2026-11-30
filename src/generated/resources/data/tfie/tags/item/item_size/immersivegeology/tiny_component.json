@@ -1,0 +1,232 @@
+{
+  "values": [
+    {
+      "id": "immersivegeology:crystal_carnallite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystal_chromium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystal_cobalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystal_copper",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystal_gold",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystal_iron",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystal_lead",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystal_magnesium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystal_molybdenum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystal_neodymium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystal_nickel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystal_platinum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystal_rocksalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystal_saltpeter",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystal_silver",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystal_sodium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystal_thorium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystal_unobtanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystal_uranium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystal_vanadium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystal_zinc",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystal_zirconium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:evaporate_carnallite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:evaporate_crystal_carnallite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:evaporate_crystal_rocksalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:evaporate_crystal_saltpeter",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:evaporate_rocksalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:evaporate_saltpeter",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:oxide_pellet_chromium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:oxide_pellet_cobalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:oxide_pellet_copper",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:oxide_pellet_iron",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:oxide_pellet_lead",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:oxide_pellet_manganese",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:oxide_pellet_molybdenum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:oxide_pellet_nickel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:oxide_pellet_tin",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:oxide_pellet_tungsten",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:oxide_pellet_zinc",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:pellet_acanthite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:pellet_cassiterite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:pellet_chalcocite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:pellet_cuprite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:pellet_galena",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:pellet_hematite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:pellet_magnetite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:pellet_millerite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:pellet_pyrite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:pellet_pyrolusite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:pellet_smithsonite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:pellet_sphalerite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:pellet_vanadinite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sediment_carnallite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sediment_monazite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sediment_rocksalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sediment_saltpeter",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sediment_zircon",
+      "required": false
+    }
+  ]
+}

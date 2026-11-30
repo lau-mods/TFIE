@@ -1,0 +1,132 @@
+{
+  "values": [
+    {
+      "id": "immersivegeology:bucket_aluminum_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_bronze_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_calcium_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_chromium_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_cobalt_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_copper_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_gold_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_hastelloy_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_iron_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_lead_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_magnesium_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_manganese_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_molten_mantle_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_molybdenum_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_neodymium_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_nickel_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_osmium_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_platinum_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_silver_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_sodium_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_stainless_steel_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_steel_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_thorium_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_tin_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_titanium_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_tungsten_carbide_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_tungsten_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_unobtanium_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_uranium_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_vanadium_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_zinc_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bucket_zirconium_fluid",
+      "required": false
+    }
+  ]
+}

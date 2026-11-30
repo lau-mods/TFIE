@@ -1,0 +1,104 @@
+{
+  "values": [
+    {
+      "id": "immersivegeology:sheetmetal_block_bronze",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_calcium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_chromium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_cobalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_gold",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_hastelloy",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_high_speed_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_magnesium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_manganese",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_molten_mantle",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_molybdenum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_neodymium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_osmium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_platinum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_rusty_metal",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_stainless_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_thorium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_tin",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_titanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_tungsten",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_tungsten_carbide",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_unobtanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_vanadium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_zinc",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:sheetmetal_block_zirconium",
+      "required": false
+    }
+  ]
+}

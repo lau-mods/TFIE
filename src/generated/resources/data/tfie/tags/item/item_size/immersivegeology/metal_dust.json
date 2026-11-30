@@ -1,0 +1,316 @@
+{
+  "values": [
+    {
+      "id": "immersivegeology:crushed_ore_acanthite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_alumina",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_anatase",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_apatite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_bauxite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_cassiterite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_chalcocite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_chalcopyrite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_chromite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_cobaltite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_copper",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_cryolite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_cuprite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_fluorite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_galena",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_gold",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_gypsum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_hematite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_ilmenite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_iron",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_lead",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_magnetite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_millerite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_molybdenite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_monazite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_platinum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_pyrite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_pyrolusite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_scheelite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_silver",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_smithsonite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_sphalerite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_thorianite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_thorite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_unobtania",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_uraninite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_vanadinite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_wolframite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crushed_ore_zircon",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_acanthite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_alumina",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_anatase",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_apatite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_bauxite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_cassiterite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_chalcocite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_chalcopyrite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_chromite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_cobaltite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_copper",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_cryolite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_cuprite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_fluorite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_galena",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_gold",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_gypsum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_hematite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_ilmenite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_iron",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_lead",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_magnetite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_millerite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_molybdenite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_monazite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_platinum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_pyrite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_pyrolusite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_scheelite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_silver",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_smithsonite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_sphalerite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_thorianite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_thorite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_unobtania",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_uraninite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_vanadinite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_wolframite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:dirty_crushed_ore_zircon",
+      "required": false
+    }
+  ]
+}

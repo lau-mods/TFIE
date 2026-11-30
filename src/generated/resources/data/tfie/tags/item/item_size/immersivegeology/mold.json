@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "immersivegeology:mold_blank_graphite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:mold_block_graphite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:mold_gear_graphite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:mold_ingot_graphite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:mold_nugget_graphite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:mold_plate_graphite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:mold_rod_graphite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:mold_wire_graphite",
+      "required": false
+    }
+  ]
+}

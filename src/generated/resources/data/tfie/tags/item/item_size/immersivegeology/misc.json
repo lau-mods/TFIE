@@ -1,0 +1,60 @@
+{
+  "values": [
+    {
+      "id": "immersivegeology:slag_acanthite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slag_calcium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slag_chalcocite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slag_chalcopyrite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slag_cobaltite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slag_galena",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slag_ilmenite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slag_millerite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slag_molybdenite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slag_pyrite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slag_silicon",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slag_smithsonite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slag_sphalerite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:slag_vanadinite",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "values": [
+    {
+      "id": "immersivegeology:storage_block_anthracite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_bituminous",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_bronze",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_calcium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_carnallite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_chromium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_cobalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_hastelloy",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_high_speed_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_industrial_refractory_brick",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_lignite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_magnesium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_manganese",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_molten_mantle",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_molybdenum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_neodymium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_osmium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_platinum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_refined_uranium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_refractory_brick",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_reinforced_refractory_brick",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_reinforced_ruined_concrete",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_rocksalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_ruined_concrete",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_rusty_metal",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_saltpeter",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_sodium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_srconcrete",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_stainless_steel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_thorium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_tin",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_titanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_trconcrete",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_tungsten",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_tungsten_carbide",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_unobtanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_vanadium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_zinc",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:storage_block_zirconium",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "values": [
+    {
+      "id": "immersivegeology:alternator_multiblock_skin_default",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:alternator_multiblock_skin_hazard",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bloomery_multiblock_skin_default",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bloomery_multiblock_skin_industrial",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:bloomery_multiblock_skin_legacy",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:chemical_reactor_multiblock_skin_default",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:chemical_reactor_multiblock_skin_hazard",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:chemical_reactor_multiblock_skin_legacy",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:chemical_reactor_multiblock_skin_rusted",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:coredrill_multiblock_skin_default",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:coredrill_multiblock_skin_frostbite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:coredrill_multiblock_skin_seafoam",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystallizer_multiblock_skin_default",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystallizer_multiblock_skin_hive",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystallizer_multiblock_skin_pumpkin",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:crystallizer_multiblock_skin_rusted",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:geothermal_exchanger_multiblock_skin_default",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:geothermal_exchanger_multiblock_skin_steampunk",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gravity_separator_multiblock_skin_default",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gravity_separator_multiblock_skin_green",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gravity_separator_multiblock_skin_hazard",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gravity_separator_multiblock_skin_legacy",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:gravity_separator_multiblock_skin_steampunk",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:pelletizer_multiblock_skin_default",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:pelletizer_multiblock_skin_legacy",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:reverberation_furnace_multiblock_skin_default",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:reverberation_furnace_multiblock_skin_legacy",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:rotary_kiln_multiblock_skin_default",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:rotary_kiln_multiblock_skin_legacy",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:small_chemical_reactor_multiblock_skin_default",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:small_chemical_reactor_multiblock_skin_steampunk",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:steam_turbine_multiblock_skin_default",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:steam_turbine_multiblock_skin_green",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:steam_turbine_multiblock_skin_industrial",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:steam_turbine_multiblock_skin_steampunk",
+      "required": false
+    }
+  ]
+}

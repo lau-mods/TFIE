@@ -1,0 +1,472 @@
+{
+  "values": [
+    {
+      "id": "immersivegeology:clean_flask_ammonia_solution_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_ammonia_solution_molybdenite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_ammonia_solution_osmium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_aqua_regia_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_aqua_regia_gold",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_aqua_regia_platinum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_binding_agent_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_brine_carnallite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_brine_rocksalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_brine_saltpeter",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_chemical_waste_bauxite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_chemical_waste_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_chemical_waste_molybdenite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_chemical_waste_monazite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_chemical_waste_sodium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_chemical_waste_uraninite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_ehv_insulation_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_high_pressure_steam_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrochloric_acid_acanthite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrochloric_acid_chalcocite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrochloric_acid_chromium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrochloric_acid_cobalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrochloric_acid_copper",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrochloric_acid_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrochloric_acid_galena",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrochloric_acid_lead",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrochloric_acid_magnesium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrochloric_acid_manganese",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrochloric_acid_neodymium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrochloric_acid_nickel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrochloric_acid_silicon",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrochloric_acid_silver",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrochloric_acid_titanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrochloric_acid_tungsten",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrochloric_acid_uranium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrochloric_acid_zinc",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrofluoric_acid_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrofluoric_acid_neodymium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrofluoric_acid_thorium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrofluoric_acid_uranium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_hydrogen_sulfide_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_nitric_acid_chromium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_nitric_acid_cobalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_nitric_acid_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_nitric_acid_thorium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_nitric_acid_unobtanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_nitric_acid_uraninite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_phosphoric_acid_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_phosphoric_acid_uraninite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_pig_iron_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_slag_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_sodium_hydroxide_aluminum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_sodium_hydroxide_bauxite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_sodium_hydroxide_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_sodium_hydroxide_unobtanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_sodium_hydroxide_zircon",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_steam_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_sulfur_dioxide_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_sulfuric_acid_chromium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_sulfuric_acid_fluid",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_sulfuric_acid_iron",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_sulfuric_acid_millerite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_sulfuric_acid_neodymium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_sulfuric_acid_nickel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_sulfuric_acid_pyrite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_sulfuric_acid_vanadinite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:clean_flask_sulfuric_acid_zinc",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_ammonia_solution_molybdenite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_ammonia_solution_osmium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_aqua_regia_gold",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_aqua_regia_platinum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_brine_carnallite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_brine_rocksalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_brine_saltpeter",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_chemical_waste_bauxite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_chemical_waste_molybdenite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_chemical_waste_monazite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_chemical_waste_sodium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_chemical_waste_uraninite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_hydrochloric_acid_acanthite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_hydrochloric_acid_chalcocite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_hydrochloric_acid_chromium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_hydrochloric_acid_cobalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_hydrochloric_acid_copper",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_hydrochloric_acid_galena",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_hydrochloric_acid_lead",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_hydrochloric_acid_magnesium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_hydrochloric_acid_manganese",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_hydrochloric_acid_neodymium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_hydrochloric_acid_nickel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_hydrochloric_acid_silicon",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_hydrochloric_acid_silver",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_hydrochloric_acid_titanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_hydrochloric_acid_tungsten",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_hydrochloric_acid_uranium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_hydrochloric_acid_zinc",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_hydrofluoric_acid_neodymium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_hydrofluoric_acid_thorium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_hydrofluoric_acid_uranium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_nitric_acid_chromium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_nitric_acid_cobalt",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_nitric_acid_thorium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_nitric_acid_unobtanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_nitric_acid_uraninite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_phosphoric_acid_uraninite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_sodium_hydroxide_aluminum",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_sodium_hydroxide_bauxite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_sodium_hydroxide_unobtanium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_sodium_hydroxide_zircon",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_sulfuric_acid_chromium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_sulfuric_acid_iron",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_sulfuric_acid_millerite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_sulfuric_acid_neodymium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_sulfuric_acid_nickel",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_sulfuric_acid_pyrite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_sulfuric_acid_vanadinite",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:cloudy_flask_sulfuric_acid_zinc",
+      "required": false
+    }
+  ]
+}

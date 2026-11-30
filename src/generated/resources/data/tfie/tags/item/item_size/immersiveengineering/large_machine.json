@@ -1,0 +1,28 @@
+{
+  "values": [
+    "immersiveengineering:arc_furnace",
+    "immersiveengineering:assembler",
+    "immersiveengineering:auto_workbench",
+    "immersiveengineering:bottling_machine",
+    "immersiveengineering:bucket_wheel",
+    "immersiveengineering:chunk_loader",
+    "immersiveengineering:crusher",
+    "immersiveengineering:diesel_generator",
+    "immersiveengineering:excavator",
+    "immersiveengineering:fermenter",
+    "immersiveengineering:lightning_rod",
+    "immersiveengineering:metal_press",
+    "immersiveengineering:minecart_metalbarrel",
+    "immersiveengineering:minecart_reinforcedcrate",
+    "immersiveengineering:minecart_woodenbarrel",
+    "immersiveengineering:minecart_woodencrate",
+    "immersiveengineering:mixer",
+    "immersiveengineering:radio_tower",
+    "immersiveengineering:refinery",
+    "immersiveengineering:sawmill",
+    "immersiveengineering:shelf",
+    "immersiveengineering:silo",
+    "immersiveengineering:squeezer",
+    "immersiveengineering:tank"
+  ]
+}

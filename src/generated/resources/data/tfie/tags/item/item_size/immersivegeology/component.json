@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "immersivegeology:mechanical_component_hastelloy",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:mechanical_component_tungsten",
+      "required": false
+    }
+  ]
+}

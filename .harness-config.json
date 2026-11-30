@@ -13,11 +13,11 @@
       "type": "opencode"
     },
     "implementation": {
-      "command": "codex",
-      "fast": false,
-      "type": "codex",
-      "model": "gpt-5.6-sol",
-      "effort": "high"
+      "command": "opencode",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "effort": "max",
+      "type": "opencode",
+      "fast": false
     },
     "codeReview": {
       "command": "opencode",

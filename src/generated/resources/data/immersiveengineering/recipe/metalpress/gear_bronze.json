@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/gear/bronze"
+        }
+      ],
+      "reason": "gear shape for bronze is unavailable",
+      "recipe": "immersiveengineering:metalpress/gear_bronze"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "basePredicate": {
+      "tag": "c:ingots/bronze"
+    },
+    "count": 4
+  },
+  "mold": "immersiveengineering:mold_gear",
+  "result": {
+    "id": "tfcm:metal/gear/bronze"
+  }
+}

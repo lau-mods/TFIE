@@ -35,13 +35,13 @@ public final class IGCatalog
 
     public static final List<BasicArc> BASIC_ARC = List.of(
             new BasicArc("aluminium_oxide_to_ingot", "c:metal_oxide/aluminum",
-                    "immersivegeology:metal_oxide_aluminum", "immersiveengineering:ingot_aluminum",
+                    "immersivegeology:metal_oxide_aluminum", "tfcm:metal/ingot/aluminum",
                     "c:dusts/coal_coke", "c:powders/cryolite", 0.5F, 204_800, 400),
             new BasicArc("alumina_to_ingot", "c:powders/alumina",
-                    "immersivegeology:powder_alumina", "immersiveengineering:ingot_aluminum",
+                    "immersivegeology:powder_alumina", "tfcm:metal/ingot/aluminum",
                     "c:dusts/coal_coke", "c:powders/cryolite", 0.4F, 10_240, 200),
             new BasicArc("vanadium_to_ingot", "c:metal_oxide/vanadium",
-                    "immersivegeology:metal_oxide_vanadium", "immersivegeology:ingot_vanadium",
+                    "immersivegeology:metal_oxide_vanadium", "tfcm:metal/ingot/vanadium",
                     "c:grits/magnesium", "c:metal_oxide/magnesium", 0.9F, 10_240, 200));
 
     private IGCatalog()
@@ -49,8 +49,8 @@ public final class IGCatalog
     }
 
     /**
-     * The ledger is derived from the recipe metadata extracted from the pinned IG jar. The
-     * terminal Arc routes that consume chemical intermediates are deliberately not matched.
+     * The ledger is derived from the recipe metadata extracted from the pinned IG jar. TFIE-owned
+     * terminal Arc routes are replaced so their outputs stay in the TFC/TFCM item set.
      */
     public static List<ResourceLocation> disabledRecipeIds()
     {
@@ -61,7 +61,7 @@ public final class IGCatalog
         {
             String path = recipe.id().getPath();
             if(recipe.type().equals("immersiveengineering:arc_furnace")
-                    && isDirectArc(recipe, path))
+                    && (isDirectArc(recipe, path) || isMetalRecoveryArc(path)))
                 ids.add(recipe.id());
             else if(recipe.type().equals("immersiveengineering:metal_press")
                     && isTfieMetalPress(recipe))
@@ -82,9 +82,20 @@ public final class IGCatalog
         Set<String> inputs = Set.copyOf(recipe.primaryInputs());
         if(inputs.stream().anyMatch(value -> value.startsWith("c:crystal/") || value.startsWith("c:grits/")))
             return true;
-        if(inputs.contains("c:powders/alumina") || inputs.contains("c:metal_oxide/aluminum"))
+        if(inputs.contains("c:powders/alumina") || inputs.contains("c:metal_oxide/aluminum")
+                || inputs.contains("c:metal_oxide/vanadium"))
             return true;
         return path.startsWith("arc_smelting/arc_ingot_");
+    }
+
+    /**
+     * IG adds static Arc recipes that recycle its own gears and structure parts back into metal
+     * items. TFIE disables the same metal-product recycling everywhere, so these exact paths are
+     * removed instead of leaving a second source of IG/IE metal items.
+     */
+    private static boolean isMetalRecoveryArc(String path)
+    {
+        return path.startsWith("arc_smelting/recycle_") || path.endsWith("_extraction");
     }
 
     private static boolean isTfieMetalPress(IGJarCatalog.Recipe recipe)
@@ -143,6 +154,8 @@ public final class IGCatalog
     public static boolean requiresFirmalifeForDisable(ResourceLocation recipe)
     {
         String path = recipe.getPath();
+        if(isMetalRecoveryArc(path))
+            return false;
         return path.contains("chromium") || path.contains("stainless_steel") || path.contains("hastelloy");
     }
 

@@ -50,6 +50,7 @@ public final class IGMetallurgyRecipes implements DataProvider
         List<IGFoundryRecipes.Entry> entries = new ArrayList<>(IGFoundryRecipes.casting(skips));
         entries.addAll(IGFoundryRecipes.alloys(skips));
         entries.addAll(smelting());
+        entries.addAll(calcination());
         Set<String> written = new LinkedHashSet<>();
         for(IGFoundryRecipes.Entry entry : entries)
             write(output, entry.id(), entry.json(), written);
@@ -82,9 +83,9 @@ public final class IGMetallurgyRecipes implements DataProvider
             List<String> tfcmMetals = new ArrayList<>();
             boolean valid = true;
             if(json.has("melt"))
-                valid = mapMelt(json.getAsJsonObject("melt"), fluids, tfcmMetals);
+                valid = mapMelt(json.getAsJsonObject("melt"), fluids, tfcmMetals, false);
             if(valid && json.has("rich_melt"))
-                valid = mapMelt(json.getAsJsonObject("rich_melt"), fluids, tfcmMetals);
+                valid = mapMelt(json.getAsJsonObject("rich_melt"), fluids, tfcmMetals, true);
             if(valid && json.has("melt_input"))
                 valid = mapMeltInput(json.getAsJsonObject("melt_input"), fluids);
             if(!valid)
@@ -101,6 +102,54 @@ public final class IGMetallurgyRecipes implements DataProvider
             entries.add(new IGFoundryRecipes.Entry(source.id(), json));
         }
         return entries;
+    }
+
+    /**
+     * Rewrites IG Rotary Kiln calcination results that produce a TFIE-owned metal ingot. Other
+     * calcination results are IG intermediates or IG-specific metals and keep their source recipe.
+     */
+    private List<IGFoundryRecipes.Entry> calcination()
+    {
+        List<IGFoundryRecipes.Entry> entries = new ArrayList<>();
+        for(IGFluidRecipeCatalog.Source source : IGFluidRecipeCatalog.calcination())
+        {
+            JsonObject json = source.json();
+            JsonObject result = json.getAsJsonObject("result");
+            if(result == null || !result.has("id"))
+                continue;
+            ResourceLocation original = ResourceLocation.parse(result.get("id").getAsString());
+            String metal = itemMetal(original);
+            Target target = IGMetalMapping.target(metal);
+            if(target == null || !original.getPath().contains("ingot"))
+                continue;
+            ResourceLocation output = IGMetalMapping.castingItem(metal, "ingot", original);
+            if(!BuiltInRegistries.ITEM.containsKey(output))
+            {
+                skips.add(source.id() + ": the target calcination item is not registered: " + output);
+                continue;
+            }
+            json.remove("neoforge:conditions");
+            result.addProperty("id", output.toString());
+            List<String> tfcmMetals = new ArrayList<>();
+            if(target.namespace() == Namespace.TFCM)
+                tfcmMetals.add(target.metal());
+            IGFoundryRecipes.addConditions(json, source.id(),
+                    "the calcination target item is unavailable", List.of(output), List.of(),
+                    tfcmMetals, target.namespace() == Namespace.FIRMALIFE);
+            entries.add(new IGFoundryRecipes.Entry(source.id(), json));
+        }
+        return entries;
+    }
+
+    private static String itemMetal(ResourceLocation item)
+    {
+        String path = item.getPath();
+        String name = path.substring(path.lastIndexOf('/') + 1);
+        for(String prefix : List.of("ingot_", "nugget_", "plate_", "rod_", "wire_", "gear_",
+                "storage_block_"))
+            if(name.startsWith(prefix))
+                return name.substring(prefix.length());
+        return name;
     }
 
     private boolean mapMeltInput(JsonObject input, List<ResourceLocation> fluids)
@@ -124,7 +173,7 @@ public final class IGMetallurgyRecipes implements DataProvider
     }
 
     private boolean mapMelt(JsonObject melt, List<ResourceLocation> fluids,
-            List<String> tfcmMetals)
+            List<String> tfcmMetals, boolean rich)
     {
         ResourceLocation igFluid = ResourceLocation.parse(melt.get("id").getAsString());
         Target target = IGMetalMapping.target(IGMetalMapping.metalFromIgFluid(igFluid));
@@ -132,7 +181,10 @@ public final class IGMetallurgyRecipes implements DataProvider
         if(!BuiltInRegistries.FLUID.containsKey(fluid))
             return false;
         melt.addProperty("id", fluid.toString());
-        melt.addProperty("amount", IGMetalMapping.scaleIngotAmount(melt.get("amount").getAsInt()));
+        // IG selects the rich regime by coke ratio, not ore quality. Keep the Pig Iron regime
+        // but normalize its output to one 100 mB TFC ingot instead of the 111 mB conversion.
+        melt.addProperty("amount", rich ? IGMetalMapping.TFIE_INGOT_BASIS
+                : IGMetalMapping.scaleIngotAmount(melt.get("amount").getAsInt()));
         fluids.add(fluid);
         if(target != null && target.namespace() == Namespace.TFCM)
             tfcmMetals.add(target.metal());
@@ -149,7 +201,8 @@ public final class IGMetallurgyRecipes implements DataProvider
 
     private void removeStale(Set<String> written)
     {
-        for(String directory : List.of("foundry", "foundry_alloying", "bulk_blast_furnace"))
+        for(String directory : List.of("foundry", "foundry_alloying", "bulk_blast_furnace",
+                "calcination"))
         {
             Path folder = outputFolder.resolve("data/immersivegeology/recipe/" + directory);
             if(!Files.isDirectory(folder))

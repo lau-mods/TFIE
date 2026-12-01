@@ -9,7 +9,7 @@
         },
         {
           "type": "neoforge:item_exists",
-          "item": "immersivegeology:ingot_vanadium"
+          "item": "tfcm:metal/ingot/vanadium"
         },
         {
           "type": "neoforge:item_exists",
@@ -32,7 +32,7 @@
   },
   "results": [
     {
-      "id": "immersivegeology:ingot_vanadium"
+      "id": "tfcm:metal/ingot/vanadium"
     }
   ],
   "secondaries": [

@@ -266,19 +266,19 @@ public final class IGGameTests
             helper.succeed();
             return;
         }
-        helper.assertTrue(IGCatalog.disabledRecipeIds().size() == 113,
-                "The IG ledger must contain 44 Arc, 24 Metal Press, 36 blasting and 9 bloomery exact IDs, "
-                        + "minus the retained vanadium route");
+        helper.assertTrue(IGCatalog.disabledRecipeIds().size() == 155,
+                "The IG ledger must contain 86 Arc (45 direct/terminal and 41 metal recovery), "
+                        + "24 Metal Press, 36 blasting and 9 bloomery exact IDs");
         for(ResourceLocation id : IGCatalog.disabledRecipeIds())
             helper.assertTrue(removed(helper, id),
                     "The IG ledger recipe must not load: " + id);
         helper.assertTrue(helper.getLevel().getRecipeManager()
                         .byKey(ResourceLocation.parse(
-                                "immersivegeology:arc_smelting/arc_dust_vanadium_to_ingot")).isPresent(),
-                "The IG vanadium chemical-terminal Arc route must remain");
+                                "immersivegeology:arc_smelting/arc_dust_vanadium_to_ingot")).isEmpty(),
+                "The original IG vanadium terminal route must be replaced by the TFIE route");
         for(ResourceLocation id : IGCatalog.basicArcRecipeIds())
             helper.assertTrue(helper.getLevel().getRecipeManager().byKey(id).isPresent(),
-                    "The retained IG terminal Arc recipe must load as a TFIE basic recipe: " + id);
+                    "The terminal IG Arc process must load as a TFIE-owned basic recipe: " + id);
         for(String id : List.of(
                 "immersivegeology:crusher/copper_normal_ore_to_dirty_crushed",
                 "immersivegeology:crushing/crush_crushed_ore_copper_to_coppergrit",
@@ -386,14 +386,14 @@ public final class IGGameTests
         ModeAwareArcFurnaceRecipe stainless = (ModeAwareArcFurnaceRecipe)helper.getLevel()
                 .getRecipeManager().byKey(ResourceLocation.parse(
                         "tfie:arcfurnace/alloy/stainless_steel")).orElseThrow().value();
-        helper.assertTrue(stainless.mode() == 3 && stainless.input.getCount() == 5
+        helper.assertTrue(stainless.mode() == 2 && stainless.input.getCount() == 5
                         && stainless.additives.size() == 2
                         && stainless.additives.get(0).getCount() == 2
                         && stainless.additives.get(1).getCount() == 1
                         && stainless.getBaseOutputs().getFirst().getCount() == 8
                         && stainless.getTotalProcessEnergy() == 204_800
                         && stainless.getTotalProcessTime() == 400,
-                "Stainless Steel must use mode 3, Steel 5, Chromium 2, Nickel 1, output 8, 204800 FE and 400 ticks");
+                "Stainless Steel must use mode 2, Steel 5, Chromium 2, Nickel 1, output 8, 204800 FE and 400 ticks");
         helper.assertTrue(IGAlloyTable.UNITS.size() == 3
                         && IGAlloyTable.UNITS.get(0).inputs().get(0).amount() == 9
                         && IGAlloyTable.UNITS.get(0).inputs().get(1).amount() == 1
@@ -429,24 +429,21 @@ public final class IGGameTests
         }
         for(String source : List.of(
                 "arc_smelting/arc_aluminium_oxide_to_ingot",
-                "arc_smelting/arc_dust_alumina_to_ingot"))
+                "arc_smelting/arc_dust_alumina_to_ingot",
+                "arc_smelting/arc_dust_vanadium_to_ingot"))
             helper.assertTrue(helper.getLevel().getRecipeManager()
                             .byKey(ResourceLocation.parse("immersivegeology:" + source)).isEmpty(),
                     "The original IG terminal Arc source must stay replaced: " + source);
-        helper.assertTrue(helper.getLevel().getRecipeManager()
-                        .byKey(ResourceLocation.parse(
-                                "immersivegeology:arc_smelting/arc_dust_vanadium_to_ingot")).isPresent(),
-                "The IG vanadium chemical-terminal Arc route must remain");
 
         ModeAwareArcFurnaceRecipe stainless = (ModeAwareArcFurnaceRecipe)helper.getLevel()
                 .getRecipeManager().byKey(ResourceLocation.parse(
                         "tfie:arcfurnace/alloy/stainless_steel")).orElseThrow().value();
-        helper.assertTrue(stainless.mode() == 3 && stainless.slag.get().isEmpty()
+        helper.assertTrue(stainless.mode() == 2 && stainless.slag.get().isEmpty()
                         && stainless.secondaryOutputs.isEmpty()
                         && stainless.getBaseOutputs().getFirst().is(
                         item("firmalife:metal/ingot/stainless_steel"))
                         && stainless.getBaseOutputs().getFirst().getCount() == 8,
-                "Stainless Steel must be mode 3 with eight ingots and no extra outputs");
+                "Stainless Steel must be mode 2 with eight ingots and no extra outputs");
         helper.succeed();
     }
 
@@ -756,7 +753,7 @@ public final class IGGameTests
         ModeAwareArcFurnaceRecipe stainless = (ModeAwareArcFurnaceRecipe)helper.getLevel()
                 .getRecipeManager().byKey(ResourceLocation.parse(
                         "tfie:arcfurnace/alloy/stainless_steel")).orElseThrow().value();
-        helper.assertTrue(stainless.mode() == 3 && stainless.input.getCount() == 5
+        helper.assertTrue(stainless.mode() == 2 && stainless.input.getCount() == 5
                         && stainless.additives.get(0).getCount() == 2
                         && stainless.additives.get(1).getCount() == 1
                         && stainless.getBaseOutputs().getFirst().getCount() == 8
@@ -853,7 +850,7 @@ public final class IGGameTests
                     """
                     {"type":"tfie:arc_furnace","additives":[{"tag":"c:dusts/coal_coke"},
                     {"tag":"c:powders/cryolite"}],"energy":10241,"input":{"tag":"c:powders/alumina"},
-                    "results":[{"count":2,"id":"immersiveengineering:ingot_aluminum"}],"time":201}
+                    "results":[{"count":2,"id":"tfcm:metal/ingot/aluminum"}],"time":201}
                     """, StandardCharsets.UTF_8);
             Files.writeString(pack.resolve(
                             "data/ledger_test/recipe/arc_smelting/arc_crystal_copper_to_copperingot.json"),

@@ -25,8 +25,10 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.fml.ModList;
 import net.claustra01.tfie.util.EmptyRecipe;
 import org.slf4j.Logger;
 
@@ -51,6 +53,7 @@ public final class TFIE
         TFIEConditions.register(modEventBus);
         ModClocheRenderFunctions.register();
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, DrillheadRepair::onAnvilUpdate);
+        NeoForge.EVENT_BUS.addListener(TFIE::applyIgConfigDefaults);
         modEventBus.addListener(this::registerRecipes);
         modEventBus.addListener(this::setup);
         modEventBus.addListener(this::registerCapabilities);
@@ -69,6 +72,22 @@ public final class TFIE
             {
                 throw new IllegalStateException("Unable to create the GameTest report", exception);
             }
+        }
+    }
+
+    private static void applyIgConfigDefaults(ServerAboutToStartEvent event)
+    {
+        if(!ModList.get().isLoaded("immersivegeology"))
+            return;
+        try
+        {
+            Class.forName("net.claustra01.tfie.compat.ig.IGConfigDefaults")
+                    .getMethod("apply").invoke(null);
+        }
+        catch(ReflectiveOperationException exception)
+        {
+            throw new IllegalStateException(
+                    "Unable to apply Immersive Geology config defaults", exception);
         }
     }
 

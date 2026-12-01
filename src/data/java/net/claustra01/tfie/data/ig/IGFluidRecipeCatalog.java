@@ -39,6 +39,11 @@ public final class IGFluidRecipeCatalog
         return sources("immersivegeology:foundry_alloying");
     }
 
+    public static List<Source> calcination()
+    {
+        return sources("immersivegeology:rotary_kiln");
+    }
+
     private static List<Source> sources(String type)
     {
         return IGJarCatalog.recipes().stream()

@@ -736,8 +736,7 @@ public final class RecipeLedgerGameTests
 
     private static void assertUntouchedControls(GameTestHelper helper)
     {
-        for(String path : List.of(
-                "gear_copper", "blaze_rod", "bullet_casing", "melon"))
+        for(String path : List.of("blaze_rod", "bullet_casing", "melon"))
             assertMetalPressControl(helper, "immersiveengineering:metalpress/" + path);
         for(String metal : List.of("ardite", "manyullyn"))
             for(String shape : List.of("plate", "rod", "wire", "gear"))
@@ -754,18 +753,22 @@ public final class RecipeLedgerGameTests
                     assertMetalPressControl(helper, "immersiveengineering:metalpress/" + path);
             }
         for(String metal : List.of(
-                "aluminum", "ardite", "brass", "bronze", "cobalt", "constantan", "copper",
-                "electrum", "gold", "invar", "iron", "lead", "manyullyn", "nickel", "osmium",
-                "platinum", "rose_gold", "silver", "steel", "tin", "tungsten", "uranium", "zinc"))
+                "aluminum", "brass", "bronze", "cobalt", "constantan", "copper", "electrum",
+                "gold", "invar", "lead", "nickel", "osmium", "platinum", "rose_gold", "silver",
+                "steel", "tin", "tungsten", "uranium", "zinc"))
         {
-            assertNoTfieRecipeOverride(helper, "metalpress/gear_" + metal);
+            ResourceLocation gearId = id("immersiveengineering:metalpress/gear_" + metal);
+            MetalPressRecipe gear = (MetalPressRecipe)helper.getLevel().getRecipeManager()
+                    .byKey(gearId).orElseThrow().value();
+            helper.assertTrue(gear.output.get().is(itemType("tfcm:metal/gear/" + metal)),
+                    "IE Metal Press Gear must output the TFCM Gear: " + metal);
             helper.assertTrue(helper.getLevel().getRecipeManager()
                             .byKey(id("tfie:metalpress/gear/" + metal)).isEmpty(),
-                    "TFIE must not add a Gear replacement: " + metal);
-            if(!firstInTag("c:ingots/" + metal).isEmpty()
-                    && !firstInTag("c:gears/" + metal).isEmpty())
-                assertMetalPressControl(helper, "immersiveengineering:metalpress/gear_" + metal);
+                    "TFIE must not add a separate Gear replacement: " + metal);
         }
+        helper.assertTrue(helper.getLevel().getRecipeManager()
+                        .byKey(id("immersiveengineering:metalpress/gear_iron")).isEmpty(),
+                "The ambiguous IE Iron Gear recipe must be removed");
         for(String path : List.of(
                 "raw_lead_to_raw_block_lead", "raw_block_lead_to_raw_lead",
                 "storage_aluminum_to_slab", "storage_aluminum_from_slab"))

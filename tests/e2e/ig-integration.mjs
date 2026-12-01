@@ -33,7 +33,7 @@ await scenario(async ({ clients }) => {
     [4, 'immersivegeology:ingot_titanium'],
     [5, 'immersivegeology:ingot_hastelloy'],
   ], [
-    { slot: 0, key: 'r', tab: 2, acId: 'AC-F032-009', label: 'stainless-steel-mode-3-arc-recipe' },
+    { slot: 0, key: 'r', tab: 2, acId: 'AC-F032-009', label: 'stainless-steel-mode-2-arc-recipe' },
     { slot: 1, key: 'r', tab: 2, acId: 'AC-F032-009', label: 'ig-aluminium-oxide-basic-arc-recipe' },
     { slot: 2, key: 'r', tab: 2, acId: 'AC-F032-009', label: 'ig-alumina-basic-arc-recipe' },
     { slot: 3, key: 'r', tab: 2, acId: 'AC-F032-009', label: 'ig-vanadium-terminal-arc-recipe' },

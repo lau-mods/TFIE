@@ -111,10 +111,10 @@ public final class ArcFurnaceRecipes extends RecipeProvider
         alloy(output, "hastelloy", 2, "nickel", 7,
                 List.of(add("chromium", 3), add("molybdenum", 2), add("wrought_iron", 1), add("tungsten", 1)),
                 14, 358400, 700);
-        alloy(output, "high_speed_steel", 2, "steel", 12,
+        alloy(output, "high_speed_steel", 3, "steel", 12,
                 List.of(add("tungsten", 1), add("vanadium", 1), add("molybdenum", 1), add("manganese", 1)),
                 16, 409600, 800);
-        alloy(output, "stainless_steel", 3, "steel", 5,
+        alloy(output, "stainless_steel", 2, "steel", 5,
                 List.of(add("chromium", 2), add("nickel", 1)), 8, 204800, 400);
         andesite(output, "andesite_alloy_from_zinc", 1, "zinc");
         andesite(output, "andesite_alloy_from_tin", 2, "tin");

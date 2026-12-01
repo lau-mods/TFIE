@@ -105,7 +105,7 @@ public final class IGMachineGameTests
         for(int tick = 0; tick < 250; tick++)
             arc.helper().tickServer();
         ItemStack output = state.getInventory().getStackInSlot(16);
-        helper.assertTrue(output.is(item("immersiveengineering:ingot_aluminum").getItem())
+        helper.assertTrue(output.is(item("tfcm:metal/ingot/aluminum").getItem())
                         && output.getCount() == 2,
                 "The reloaded datapack Arc process must produce the overridden two ingots");
         clearArea(helper, arc.origin(), arc.size());
@@ -245,9 +245,9 @@ public final class IGMachineGameTests
         for(int tick = 0; tick < 250; tick++)
             arc.helper().tickServer();
         ItemStack output = state.getInventory().getStackInSlot(16);
-        helper.assertTrue(output.is(item("immersivegeology:ingot_vanadium").getItem())
+        helper.assertTrue(output.is(item("tfcm:metal/ingot/vanadium").getItem())
                         && output.getCount() == 1,
-                "The formed Arc must finish the retained IG terminal route");
+                "The formed Arc must finish the TFIE-owned terminal route with a TFCM ingot");
     }
 
     private static RecipeHolderHolder findMetalPress(GameTestHelper helper, ItemStack mold, ItemStack input)

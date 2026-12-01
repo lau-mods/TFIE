@@ -109,8 +109,22 @@ public final class MetalPressGameTests
         helper.assertTrue(helper.getLevel().getRecipeManager()
                         .byKey(ExpectedMetals.id("immersiveengineering:metalpress/rod_netherite")).isEmpty(),
                 "The IE netherite rod recipe must be removed");
+        helper.assertTrue(helper.getLevel().getRecipeManager()
+                        .byKey(ExpectedMetals.id("immersiveengineering:metalpress/gear_iron")).isEmpty(),
+                "The ambiguous IE iron gear recipe must be removed");
+        for(String metal : List.of(
+                "aluminum", "brass", "bronze", "cobalt", "constantan", "copper", "electrum",
+                "gold", "invar", "lead", "nickel", "osmium", "platinum", "rose_gold", "silver",
+                "steel", "tin", "tungsten", "uranium", "zinc"))
+        {
+            MetalPressRecipe gear = (MetalPressRecipe)helper.getLevel().getRecipeManager()
+                    .byKey(ExpectedMetals.id("immersiveengineering:metalpress/gear_" + metal))
+                    .orElseThrow().value();
+            helper.assertTrue(gear.output.get().is(item("tfcm:metal/gear/" + metal)),
+                    "The IE Metal Press Gear for " + metal + " must output the TFCM Gear");
+        }
 
-        for(String kept : List.of("gear_copper", "gear_steel", "blaze_rod", "bullet_casing", "melon"))
+        for(String kept : List.of("blaze_rod", "bullet_casing", "melon"))
             helper.assertTrue(helper.getLevel().getRecipeManager()
                             .byKey(ExpectedMetals.id("immersiveengineering:metalpress/" + kept)).isPresent(),
                     "Unrelated IE metal press recipe " + kept + " must stay");

@@ -14,7 +14,7 @@
   },
   "rich_coke_ratio": 0.9375,
   "rich_melt": {
-    "amount": 111,
+    "amount": 100,
     "id": "tfc:metal/pig_iron"
   },
   "time": 119,

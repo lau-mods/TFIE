@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/gear/aluminum"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "aluminum"
+        }
+      ],
+      "reason": "gear shape for aluminum is unavailable",
+      "recipe": "immersiveengineering:metalpress/gear_aluminum"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "basePredicate": {
+      "tag": "c:ingots/aluminum"
+    },
+    "count": 4
+  },
+  "mold": "immersiveengineering:mold_gear",
+  "result": {
+    "id": "tfcm:metal/gear/aluminum"
+  }
+}

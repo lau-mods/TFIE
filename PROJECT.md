@@ -1890,7 +1890,7 @@ Action:
 対象外の対照レシピを実処理し、対象外IDと登録条件を確認する。TFIE製材の全入力・出力名前空間もゲーム内の有効レシピから照合する。
 
 Expected Result:
-別名前空間の同名パスを削除しない。Metal PressのArdite・Manyullyn、Gear、Blaze Rod、Bullet Casing、Melonを今回の金属置換へ追加せず、それぞれの上流登録条件に従う。Raw Ore保管変換と既存Block/Slab加工を維持する。TFIE製材に`beneath:`木材を含めず、Overdimsは`tfcoverdims:`を使用する。旧TFIE0.0.3に存在しないBeneath製材IDを削除対象として捏造しない。検証方式: GameTest。
+別名前空間の同名パスを削除しない。Metal PressのArdite・Manyullyn、Blaze Rod、Bullet Casing、Melonは今回の金属置換へ追加せず、それぞれの上流登録条件に従う。TFIE対応金属のIE GearレシピはTFCM Gear出力へ置換し、IronのGearレシピは無効化する。Raw Ore保管変換と既存Block/Slab加工を維持する。TFIE製材に`beneath:`木材を含めず、Overdimsは`tfcoverdims:`を使用する。旧TFIE0.0.3に存在しないBeneath製材IDを削除対象として捏造しない。検証方式: GameTest。
 
 ##### AC-F027-006: 再読込と素材無効化後の一貫性
 
@@ -2136,7 +2136,7 @@ IGの既存液体金属精錬とFoundry鋳造を、TFC・TFCM・FirmaLifeの既�
 | Molten Pig Iron | `tfc:metal/pig_iron`へ対応させる。 |
 | 合金材料として指定するWrought Iron | `tfc:metal/wrought_iron`を使用し、通常のMolten Ironとは区別する。 |
 
-対応金属の液体精錬では、Ingot1個相当を表す基準液量を100mBへ変更する。Pig Ironも同じ基準を用いる。実際の出力量は、この基準量とIG既存の処理数量・歩留まりによって定まる。歩留まり、温度条件、燃料・Flux条件、処理時間、電力、機械容量は、F-032で変更する合金配合を除きIGの定義を維持する。液体の生成側と消費側へ同じ対応を適用する。
+対応金属の液体精錬では、Ingot1個相当を表す基準液量を100mBへ変更する。Pig Ironも同じ基準を用いる。実際の出力量は、この基準量とIG既存の処理数量・歩留まりによって定まる。ただしRich Melt（高いcoke比を選ぶ還元レジーム）のPig Iron出力は端数を残さず、100mBのIngot1個分へ揃える。Rich Meltの選択条件と、通常MeltのCast Iron／Rich MeltのPig Ironという区別は維持する。歩留まり、温度条件、燃料・Flux条件、処理時間、電力、機械容量は、F-032で変更する合金配合を除きIGの定義を維持する。液体の生成側と消費側へ同じ対応を適用する。
 
 IGのPig IronからSteelへの液体精錬を維持し、入力を`tfc:metal/pig_iron`、出力を`tfc:metal/steel`へ変更する。入出力の基準液量を100mB体系へ合わせ、IG固有の精錬条件を維持する。この処理へTFIEのWrought IronとCoke Dustによる固体製鋼レシピを移植しない。
 
@@ -2257,7 +2257,7 @@ F-030〜F-032の全GameTest・E2EおよびDataGen検証はFirmaLife 3.0.16導入
 
 IGとの接続は本書で指定した範囲に限定する。基準版はMinecraft 1.21.1・NeoForge向けの[Immersive Geology v0.9.1-b5526 Release](https://www.curseforge.com/minecraft/mc-mods/immersive-geology/files/9664029)とし、今後公開されるMinecraft 1.21.1対応IGも保守対象とする。実装・検証では使用した配布版とソースrefを記録し、未公開・未検証の将来版を検証済みとして扱わない。
 
-IGは任意連携とする。IGなしでも既存の必須構成で起動し、IG用クラス・Item・Fluid・構造の参照で読込を妨げない。既存の他Modの必須・任意依存条件は維持する。TFIEからIGの鉱石・鉱脈登録、生成設定、鉱種を変更しない。
+IGは任意連携とする。IGなしでも既存の必須構成で起動し、IG用クラス・Item・Fluid・構造の参照で読込を妨げない。既存の他Modの必須・任意依存条件は維持する。TFIEはIGの鉱石・鉱脈登録、鉱種、バイオーム、構造物を変更しない。ただしIG導入時の初期サーバー設定として、IG側の鉱物生成を無効化する。`disable_mineral_generation`をtrueにし、全`ores.*.canSpawn`をfalse、全`evaporates.*.disabled`をtrueにして保存する。configで制御できない`salt_flat`バイオームと構造物は対象外とする。
 
 鉱石加工と精錬の採否は次のとおりとする。
 
@@ -2265,13 +2265,15 @@ IGは任意連携とする。IGなしでも既存の必須構成で起動し、I
 |---|---|
 | IGの粉砕、選鉱、洗浄、化学処理、中間生成物の加工 | IGの既存処理を維持する。 |
 | IGが追加する、原鉱石・鉱石加工物からIngotを直接得る精錬 | 対象Recipe IDを特定して無効化する。対象には、IG Crushed OreからIngotへの直通精錬を含める。その他、TFIE本体機能で無効化しているレシピと同等のものは無効化する。 |
-| IGの化学処理後の中間生成物を用いる終端精錬 | 既存処理を維持する。 |
+| IGの化学処理後の中間生成物を用いる終端精錬 | 処理を維持し、TFIEが引き継ぐ経路の出力はTFC/TFCMの標準素材とする。同じ入力のIG元レシピは残さない。 |
 | IGの既存液体金属精錬とPig IronからSteelへの処理 | 処理経路を維持し、流体・金属量をF-031へ合わせる。 |
 | TFIEのBriquet製錬、既存高炉、TFCMの鉱石加工とTFC Heating | 本書の既存仕様を維持する。 |
 
-上記の例外はIGの採用した後段レシピに限定する。IGの鉱石処理全体を名前空間または機械種別で一括削除しない。
+上記の例外はIGの採用した後段レシピに限定する。IGの鉱石処理全体を名前空間または機械種別で一括削除しない。IGの金属製品を回収する静的Arcリサイクル`arc_smelting/recycle_*`と、構造物部材を金属へ戻す`arc_smelting/*_extraction`は、IE標準のArc Recyclingと同様に無効化する。TFC/TFCMの標準素材を二重に得る経路を残さない。
 
-IG化学処理後のArc精錬は、Briquet・Insulating Glassと同様に、Blueprint未装着時および全modeで許可する基本加工へ追加する。IG由来の合金はこの例外に含めない。既存TFIEに対応するIE Arc合金にはF-006の固定modeを適用し、同じ配合のmode不要経路を残さない。対応する既存配合がないIG固有合金は、後述の採用規則に従う。F-004のArc出力温度・出力容量・確定処理を維持する。
+IGのRotary Kilnが`c:metal_oxide/uranium`からIngotを生成する終端処理は、IGの加熱温度・処理時間・入力条件を維持し、出力だけを`tfcm:metal/ingot/uranium`へ置換する。`tungsten_carbide`のようにTFC/TFCMへ対応する金属がないIG固有素材は、IGの出力を維持する。
+
+IG化学処理後のArc精錬は、Briquet・Insulating Glassと同様に、Blueprint未装着時および全modeで許可する基本加工へ追加する。TFIEが引き継ぐAluminum・Vanadiumの終端精錬は、IGの元レシピを無効化し、`tfcm:metal/ingot/aluminum`・`tfcm:metal/ingot/vanadium`を出力するTFIEレシピだけを残す。IG由来の合金はこの例外に含めない。既存TFIEに対応するIE Arc合金にはF-006の固定modeを適用し、同じ配合のmode不要経路を残さない。対応する既存配合がないIG固有合金は、後述の採用規則に従う。F-004のArc出力温度・出力容量・確定処理を維持する。
 
 IG合金のうち既存TFIEに対応配合があるものは、詳細仕様第9・12章の材料、比率、出力数、標準出力に合わせて再定義する。IE Arcは第9章、Alloy Kilnは第12章を基準とし、IG専用の液体合金は第9章の対応配合を基準とする。同じIE機械で既存TFIEの正規レシピと競合するIGレシピは、TFIE正規レシピへの置換として一意化し、二重登録とmodeを要求しない別経路を残さない。IG専用設備へArc用Blueprintを要求しない。
 
@@ -2283,11 +2285,11 @@ IG合金のうち既存TFIEに対応配合があるものは、詳細仕様第9�
 | Hastelloy | `tfc:metal/nickel`7、`firmalife:metal/chromium`3、`tfcm:metal/molybdenum`2、`tfc:metal/wrought_iron`1、`tfcm:metal/tungsten`1 | `tfcm:metal/hastelloy`14 |
 | Stainless Steel | `tfc:metal/steel`5、`firmalife:metal/chromium`2、`tfc:metal/nickel`1 | `firmalife:metal/stainless_steel`8 |
 
-Stainless SteelはTFIEの既存固定配合表にないため、[FirmaLife v3.0.16の合金範囲](https://github.com/eerussianguy/firmalife/blob/v3.0.16/src/generated/resources/data/firmalife/recipe/alloy/stainless_steel.json)に従い、本Featureの固定配合としてSteel62.5%・Chromium25%・Nickel12.5%を採用する。これはFirmaLifeの許容範囲から採用する値であり、上流の固定配合を引用するものではない。この定義と同じ比率でTFIEのArc合金へStainless Steelレシピを追加する。正規Recipe IDは`tfie:arcfurnace/alloy/stainless_steel`、主入力はSteel Ingot5個、添加材はChromium Ingot2個とNickel Ingot1個、出力は`firmalife:metal/ingot/stainless_steel`8個、Blueprint modeは3、費用は204,800FE・400ticksとする。副産物を追加せず、90%出力温度を適用する。IGの有無にかかわらずFirmaLife導入時だけ有効とし、素材の有効条件も適用する。
+Stainless SteelはTFIEの既存固定配合表にないため、[FirmaLife v3.0.16の合金範囲](https://github.com/eerussianguy/firmalife/blob/v3.0.16/src/generated/resources/data/firmalife/recipe/alloy/stainless_steel.json)に従い、本Featureの固定配合としてSteel62.5%・Chromium25%・Nickel12.5%を採用する。これはFirmaLifeの許容範囲から採用する値であり、上流の固定配合を引用するものではない。この定義と同じ比率でTFIEのArc合金へStainless Steelレシピを追加する。正規Recipe IDは`tfie:arcfurnace/alloy/stainless_steel`、主入力はSteel Ingot5個、添加材はChromium Ingot2個とNickel Ingot1個、出力は`firmalife:metal/ingot/stainless_steel`8個、Blueprint modeは2、費用は204,800FE・400ticksとする。副産物を追加せず、90%出力温度を適用する。IGの有無にかかわらずFirmaLife導入時だけ有効とし、素材の有効条件も適用する。
 
 上記以外のIG合金でも、既存TFIEの対応配合を優先する。対応配合がないものは、TFCMまたは既存の素材提供元に採用済みの合金定義がある場合、その条件へ整合させる。対応する既存定義がないIG固有合金は既存IGの処理を維持し、TFIEに新しい合金・流体・製法を追加しない。
 
-Metal Pressは、TFIEが担当する金属・形状と重複するIGレシピを無効化する。重複は金属、入力用途、金型、出力形状で判定し、出力数が異なるものも競合に含める。TFIEのIngot1個からPlate1個、Ingot2個からSheet1個、Ingot1個からRod2個、Ingot1個からWire4個という数量と、2,400FE・60ticksを維持する。TFIEが担当しない金属・形状や、Gear等の非重複加工を一括削除しない。
+Metal Pressは、TFIEが担当する金属・形状と重複するIGレシピを無効化する。重複は金属、入力用途、金型、出力形状で判定し、出力数が異なるものも競合に含める。TFIEのIngot1個からPlate1個、Ingot2個からSheet1個、Ingot1個からRod2個、Ingot1個からWire4個という数量と、2,400FE・60ticksを維持する。重複レシピの出力はTFC/TFCMの標準素材とし、IG側の同名アイテム出力を残さない。IE側のGear用Metal Pressレシピも、TFIE対応金属では出力を`tfcm:metal/gear/M`へ置換する。IronのGear経路は無効化し、Ardite・ManyullynなどTFIE非対応金属のGearと非重複加工は維持する。
 
 IGのマルチブロックに含まれる構造用金属Storage Blockは、対応するTFC/TFCMのPlated Blockへ差し替える。対応する既存金属がFirmaLifeに属する場合は、その既存Plated Blockを使用する。構造用の通常IronはWrought Ironへ対応させ、溶融IronのCast Iron対応を構造へ一律適用しない。IG独自金属で対応するPlated Blockがないものと、Engineering Block・Sheetmetal・Scaffolding等の固有部材は維持する。
 
@@ -2332,7 +2334,7 @@ Action:
 入力成分、数量、出力、標準アイテム、候補数を照合して実加工する。TFIE正規20配合の全190組を照合し、IE Arc合金の固定modeとIG専用設備の独自加工条件を確認する。Foundry合金はF-031で検証する。
 
 Expected Result:
-対応する合金は本Featureと既存TFIEの配合に一致する。Stainless Steelはmode3でSteel5個、Chromium2個、Nickel1個から8個を204,800FE・400ticksで生成する。全190組で同一mode・主入力の候補重複は0件となる。既存TFIEに対応する合金のmode不要経路を残さない。IG専用設備へBlueprintを要求しない。検証方式はGameTestとする。
+対応する合金は本Featureと既存TFIEの配合に一致する。Stainless Steelはmode2でSteel5個、Chromium2個、Nickel1個から8個を204,800FE・400ticksで生成する。全190組で同一mode・主入力の候補重複は0件となる。既存TFIEに対応する合金のmode不要経路を残さない。IG専用設備へBlueprintを要求しない。検証方式はGameTestとする。
 
 ##### AC-F032-004: Metal Pressの競合除去
 
@@ -2705,7 +2707,7 @@ TFCMの無効化設定はゲーム再起動時に登録内容へ反映される�
 | Rod | 同金属Ingot 1個を使用する。 | Rod 2個を生成する。 | `immersiveengineering:mold_rod`を使用する。 | 2,400 | 60 ticks |
 | Wire | 同金属Ingot 1個を使用する。 | Wire 4個を生成する。 | `immersiveengineering:mold_wire`を使用する。 | 2,400 | 60 ticks |
 
-材料温度を要求せず、金型は消費しない。金属量はPlateが100mB、Sheetが200mB、Rodが50mB、Wireが25mBであり、各経路の金属量を保存する。既存IEの対象金属のPlate・Rod・Wire経路は対応するTFIE経路へ置き換え、同じ入力と金型から異なる出力が競合する状態を残さない。GearやBlaze Rodなど、今回変更する4形状と無関係なIE機能へ一律の削除を広げない。
+材料温度を要求せず、金型は消費しない。金属量はPlateが100mB、Sheetが200mB、Rodが50mB、Wireが25mBであり、各経路の金属量を保存する。既存IEの対象金属のPlate・Rod・Wire経路は対応するTFIE経路へ置き換え、同じ入力と金型から異なる出力が競合する状態を残さない。GearはTFIEの4形状へ追加しないが、IEが持つ対象金属のGear用Metal PressレシピはTFCM Gear出力へ置き換える。Ironの曖昧なGear経路は無効化し、Ardite・ManyullynのGearとBlaze RodなどTFIE非対応のIE機能は維持する。
 
 正規レシピIDは`tfie:metalpress/F/M`とし、`F`へ`plate`、`sheet`、`rod`、`wire`、`M`へ対応する金属の末尾IDを代入する。入力・出力のどちらかの金属または形状が無効・未登録なら、その1レシピを読み込まない。
 
@@ -2800,8 +2802,8 @@ TFIE標準の鉱石製錬の入力はBriquetだけとする。IGの化学処理�
 | Osmiridium | 1 | Osmium 2個 | Iridium 1個 | 3 | 76,800 | 150 |
 | Solder | 1 | Antimony 2個 | Bismuth 1個、Tin 1個 | 4 | 102,400 | 200 |
 | Hastelloy | 2 | Nickel 7個 | Chromium 3個、Molybdenum 2個、Wrought Iron 1個、Tungsten 1個 | 14 | 358,400 | 700 |
-| High Speed Steel | 2 | Steel 12個 | Tungsten 1個、Vanadium 1個、Molybdenum 1個、Manganese 1個 | 16 | 409,600 | 800 |
-| Stainless Steel | 3 | Steel 5個 | Chromium 2個、Nickel 1個 | 8 | 204,800 | 400 |
+| High Speed Steel | 3 | Steel 12個 | Tungsten 1個、Vanadium 1個、Molybdenum 1個、Manganese 1個 | 16 | 409,600 | 800 |
+| Stainless Steel | 2 | Steel 5個 | Chromium 2個、Nickel 1個 | 8 | 204,800 | 400 |
 | Andesite AlloyのZinc経路 | 1 | Loose Andesite 1個 | Zinc Nugget 1個 | 1 | 25,600 | 50 |
 | Andesite AlloyのTin経路 | 2 | Loose Andesite 1個 | Tin Nugget 1個 | 1 | 25,600 | 50 |
 
@@ -2865,7 +2867,7 @@ Arc Furnaceの主入力0〜11の任意の1枠へBlueprintを置く。専用ス�
 | Copper | Brass | Bronze | Bismuth Bronze | Black Bronze | Constantan |
 | Gold | Rose Gold | Electrum | 対象なし | 対象なし | 対象なし |
 | Silver | Sterling Silver | 対象なし | 対象なし | 対象なし | 対象なし |
-| Steel | Weak Steel | High Speed Steel | Stainless Steel | 対象なし | 対象なし |
+| Steel | Weak Steel | Stainless Steel | High Speed Steel | 対象なし | 対象なし |
 | Black Steel | Weak Blue Steel | Weak Red Steel | 対象なし | 対象なし | 対象なし |
 | Nickel | 対象なし | Hastelloy | 対象なし | 対象なし | 対象なし |
 | Wrought Iron | Steel | Invar | 対象なし | 対象なし | 対象なし |

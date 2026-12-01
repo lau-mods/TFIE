@@ -191,16 +191,30 @@ public final class IGMetallurgyGameTests
                 {
                     String rich = recipe.json().getAsJsonObject("rich_melt").get("id").getAsString();
                     String richExpected = TARGET_FLUIDS.getOrDefault(metalOf(rich), rich);
-                    int richAmount = Math.max(1, Math.round(recipe.json().getAsJsonObject("rich_melt")
-                            .get("amount").getAsInt() * 100.0F / 144.0F));
                     helper.assertTrue(fluidOf(value, "richMelt").is(fluid(richExpected).getFluid())
-                                    && fluidOf(value, "richMelt").getAmount() == richAmount,
-                            "The IG rich liquid smelting output must keep its yield: " + recipe.id());
+                                    && fluidOf(value, "richMelt").getAmount() == 100,
+                            "The IG rich liquid smelting output must use the 100 mB Pig Iron basis: "
+                                    + recipe.id());
                 }
             }
             else if(recipe.type().equals("immersivegeology:foundry_alloying"))
                 helper.assertTrue(helper.getLevel().getRecipeManager().byKey(recipe.id()).isPresent(),
                         "The adopted IG Foundry alloy must load: " + recipe.id());
+            else if(recipe.type().equals("immersivegeology:rotary_kiln")
+                    && path.equals("calcination/decompose_metal_oxide_uranium_to_uraniumingot"))
+            {
+                Object value = helper.getLevel().getRecipeManager().byKey(recipe.id())
+                        .orElseThrow().value();
+                helper.assertTrue(outputOf(value).is(item("tfcm:metal/ingot/uranium").getItem())
+                                && outputOf(value).getCount() == 1,
+                        "The Rotary Kiln uranium calcination must output the TFCM uranium ingot");
+                Object tungsten = helper.getLevel().getRecipeManager().byKey(ResourceLocation.parse(
+                                "immersivegeology:calcination/synthesis_tungstencarbide"))
+                        .orElseThrow().value();
+                helper.assertTrue(outputOf(tungsten).is(
+                                item("immersivegeology:ingot_tungsten_carbide").getItem()),
+                        "An IG-specific carbide keeps its IG output");
+            }
         }
         helper.assertTrue(adopted > 0, "The adopted IG Foundry casts must load");
         helper.succeed();
@@ -290,8 +304,7 @@ public final class IGMetallurgyGameTests
                         metals.add(targetMetal(richExpected));
                     JsonObject generatedRich = generated.getAsJsonObject("rich_melt");
                     helper.assertTrue(generatedRich.get("id").getAsString().equals(richExpected)
-                                    && generatedRich.get("amount").getAsInt() == scaled(
-                                    recipe.json().getAsJsonObject("rich_melt").get("amount").getAsInt()),
+                                    && generatedRich.get("amount").getAsInt() == 100,
                             "DataGen rich liquid smelting mismatch for " + recipe.id());
                 }
                 if(recipe.json().has("melt_input"))
@@ -327,6 +340,21 @@ public final class IGMetallurgyGameTests
                         fluids.stream().anyMatch(fluid -> targetNamespace(fluid).equals("firmalife")));
                 helper.assertTrue(helper.getLevel().getRecipeManager().byKey(recipe.id()).isPresent(),
                         "An adopted liquid smelting recipe must load: " + recipe.id());
+                checked++;
+            }
+            else if(recipe.type().equals("immersivegeology:rotary_kiln")
+                    && path.equals("calcination/decompose_metal_oxide_uranium_to_uraniumingot"))
+            {
+                JsonObject generated = generatedJson(helper, recipe.id());
+                expectedPaths.add(recipePath(recipe.id()));
+                helper.assertTrue("immersivegeology:rotary_kiln".equals(
+                                generated.get("type").getAsString()),
+                        "DataGen must keep the Rotary Kiln type for " + recipe.id());
+                helper.assertTrue(generated.getAsJsonObject("result").get("id").getAsString()
+                                .equals("tfcm:metal/ingot/uranium"),
+                        "DataGen must map the uranium calcination result to TFCM");
+                assertConditions(helper, generated, recipe.id(),
+                        List.of("tfcm:metal/ingot/uranium"), List.of(), List.of("uranium"), false);
                 checked++;
             }
         }
@@ -384,7 +412,8 @@ public final class IGMetallurgyGameTests
                     "Rerunning DataGen must reproduce the committed bytes of " + entry.getKey());
         for(String directory : List.of("data/immersivegeology/recipe/foundry",
                 "data/immersivegeology/recipe/foundry_alloying",
-                "data/immersivegeology/recipe/bulk_blast_furnace"))
+                "data/immersivegeology/recipe/bulk_blast_furnace",
+                "data/immersivegeology/recipe/calcination"))
             for(String resource : committedResources(directory))
                 helper.assertTrue(expectedPaths.contains(resource),
                         "A stale generated file is absent from the DataGen rerun: " + resource);
@@ -605,8 +634,8 @@ public final class IGMetallurgyGameTests
                         && fluidOf(hematite, "meltPerUnit").getAmount() == 100,
                 "Hematite must melt to 100 mB tfc:metal/cast_iron");
         helper.assertTrue(fluidOf(hematite, "richMelt").is(fluid("tfc:metal/pig_iron").getFluid())
-                        && fluidOf(hematite, "richMelt").getAmount() == 111,
-                "The rich hematite regime must melt to the 100 mB basis Pig Iron amount");
+                        && fluidOf(hematite, "richMelt").getAmount() == 100,
+                "The rich hematite regime must melt to the 100 mB Pig Iron amount");
         float min = floatField(hematite, "minYield");
         float max = floatField(hematite, "maxYield");
         helper.assertTrue(min == 0.2F && max == 0.9F
@@ -652,7 +681,7 @@ public final class IGMetallurgyGameTests
         helper.succeed();
     }
 
-    @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID, timeoutTicks = 1200,
+    @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID, timeoutTicks = 2200,
             batch = "tfie_ig_metallurgy_smelting")
     public static void ig_liquid_smelting_process(GameTestHelper helper)
     {
@@ -668,16 +697,16 @@ public final class IGMetallurgyGameTests
         FluidTank tank = (FluidTank)invoke(furnace.state(), "getMetalTank");
         Object hematite = bulkRecipe(helper, IGMachineGameTests.firstInTag("c:crushed_ore/hematite"));
 
-        // Rich regime: 4 ore with 5 coke reaches the 1.25 rich ratio, so the same recipe melts
+        // Rich regime: 8 ore with 10 coke reaches the 1.25 rich ratio, so the same recipe melts
         // to Pig Iron instead of Cast Iron.
-        inventory.setStackInSlot(0, stack("c:crushed_ore/hematite", 4));
-        inventory.setStackInSlot(1, cokeStack(5));
-        inventory.setStackInSlot(2, stack("c:metal_oxide/calcium", 1));
+        inventory.setStackInSlot(0, stack("c:crushed_ore/hematite", 8));
+        inventory.setStackInSlot(1, cokeStack(10));
+        inventory.setStackInSlot(2, stack("c:metal_oxide/calcium", 2));
         setFloat(furnace.state(), "heat", 85.0F);
-        for(int tick = 0; tick < 320; tick++)
+        for(int tick = 0; tick < 900; tick++)
             furnace.helper().tickServer();
         float richQuality = (float)invoke(furnace.state(), "getQuality");
-        int expectedPigIron = Math.round(4 * fluidOf(hematite, "richMelt").getAmount()
+        int expectedPigIron = Math.round(8 * fluidOf(hematite, "richMelt").getAmount()
                 * metalFraction(hematite, richQuality));
         helper.assertTrue(tank.getFluid().is(fluid("tfc:metal/pig_iron").getFluid())
                         && tank.getFluidAmount() == expectedPigIron,
@@ -688,17 +717,18 @@ public final class IGMetallurgyGameTests
                         fluid("tfc:metal/pig_iron").getFluid()),
                 "The rich smelting result must be transferable to the Foundry");
 
-        // The remaining 300 mB Pig Iron is refined into Steel through the real process.
+        // The remaining Pig Iron is refined into Steel through the real process.
+        int remainingPigIron = expectedPigIron - 100;
         for(int slot = 0; slot < inventory.getSlots(); slot++)
             inventory.setStackInSlot(slot, ItemStack.EMPTY);
         inventory.setStackInSlot(0, cokeStack(11));
-        inventory.setStackInSlot(1, stack("c:metal_oxide/calcium", 2));
+        inventory.setStackInSlot(1, stack("c:metal_oxide/calcium", 4));
         setFloat(furnace.state(), "heat", 150.0F);
-        for(int tick = 0; tick < 700; tick++)
+        for(int tick = 0; tick < 900; tick++)
             furnace.helper().tickServer();
         Object refining = refiningRecipe(helper, fluid("tfc:metal/pig_iron", 100));
         float refiningQuality = (float)invoke(furnace.state(), "getQuality");
-        int expectedSteel = Math.round(300 * metalFraction(refining, refiningQuality));
+        int expectedSteel = Math.round(remainingPigIron * metalFraction(refining, refiningQuality));
         helper.assertTrue(tank.getFluid().is(fluid("tfc:metal/steel").getFluid())
                         && tank.getFluidAmount() == expectedSteel,
                 "Pig Iron to Steel must keep the 100 mB basis and yield (expected " + expectedSteel

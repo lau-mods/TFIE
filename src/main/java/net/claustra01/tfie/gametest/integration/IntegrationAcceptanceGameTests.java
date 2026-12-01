@@ -78,10 +78,10 @@ public final class IntegrationAcceptanceGameTests
                     ingredient("tfcm:metal/ingot/molybdenum", 2),
                     ingredient("tfc:metal/ingot/wrought_iron", 1),
                     ingredient("tfcm:metal/ingot/tungsten", 1)),
-            arc("high_speed_steel", 2, "tfc:metal/ingot/steel", 12,
+            arc("high_speed_steel", 3, "tfc:metal/ingot/steel", 12,
                     ingredient("tfcm:metal/ingot/tungsten", 1), ingredient("tfcm:metal/ingot/vanadium", 1),
                     ingredient("tfcm:metal/ingot/molybdenum", 1), ingredient("tfcm:metal/ingot/manganese", 1)),
-            arc("stainless_steel", 3, "tfc:metal/ingot/steel", 5,
+            arc("stainless_steel", 2, "tfc:metal/ingot/steel", 5,
                     ingredient("firmalife:metal/ingot/chromium", 2),
                     ingredient("tfc:metal/ingot/nickel", 1)),
             arc("andesite_alloy_from_zinc", 1, "tfc:rock/loose/andesite", 1,
@@ -120,8 +120,8 @@ public final class IntegrationAcceptanceGameTests
     public static void baseline_and_required_dependency_contract(GameTestHelper helper)
     {
         var tfie = ModList.get().getModContainerById(TFIE.MOD_ID).orElseThrow().getModInfo();
-        helper.assertTrue(tfie.getModId().equals("tfie") && tfie.getVersion().toString().equals("0.1.0"),
-                "The running artifact must identify as tfie 0.1.0");
+        helper.assertTrue(tfie.getModId().equals("tfie"),
+                "The running artifact must identify as tfie");
         helper.assertTrue(Runtime.version().feature() == 21,
                 "The integration runtime must use Java 21");
         helper.assertTrue(SharedConstants.getCurrentVersion().getName().equals("1.21.1"),

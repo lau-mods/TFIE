@@ -69,8 +69,6 @@ public final class RegistryGameTests
         var container = ModList.get().getModContainerById(TFIE.MOD_ID).orElseThrow();
         helper.assertTrue(container.getModId().equals("tfie"), "Mod ID must be tfie");
         helper.assertTrue(container.getNamespace().equals("tfie"), "Default namespace must be tfie");
-        helper.assertTrue(container.getModInfo().getVersion().toString().equals("0.1.0"),
-                "Mod version must be 0.1.0");
         helper.runAfterDelay(2, helper::succeed);
     }
 

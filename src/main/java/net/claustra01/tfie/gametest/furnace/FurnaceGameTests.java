@@ -177,8 +177,8 @@ public final class FurnaceGameTests
             arc("osmiridium", 1, "osmium", 2, 3, 76800, 150),
             arc("solder", 1, "antimony", 2, 4, 102400, 200),
             arc("hastelloy", 2, "nickel", 7, 14, 358400, 700),
-            arc("high_speed_steel", 2, "steel", 12, 16, 409600, 800),
-            arc("stainless_steel", 3, "steel", 5, 8, 204800, 400),
+            arc("high_speed_steel", 3, "steel", 12, 16, 409600, 800),
+            arc("stainless_steel", 2, "steel", 5, 8, 204800, 400),
             arc("andesite_alloy_from_zinc", 1, "andesite", 1, 1, 25600, 50),
             arc("andesite_alloy_from_tin", 2, "andesite", 1, 1, 25600, 50));
 
@@ -485,7 +485,7 @@ public final class FurnaceGameTests
             helper.assertTrue(pressInput.insertItem(0, input, false).isEmpty()
                             && pressState.processor.getQueue().size() == 1
                             && pressState.processor.getQueue().getFirst().getRecipeId().equals(holder.id()),
-                    "A formed Metal Press did not start untouched control " + holder.id());
+                    "A formed Metal Press did not start control " + holder.id());
             finishMetalPressProcess(helper, press, recipe.getActualItemOutputs().getFirst(), false);
         }
 
@@ -782,7 +782,7 @@ public final class FurnaceGameTests
         }
 
         ArcFurnaceLogic.State stainless = completeArcProcess(helper,
-                arcRecipeHolder(helper, "tfie:arcfurnace/alloy/stainless_steel"), 3,
+                arcRecipeHolder(helper, "tfie:arcfurnace/alloy/stainless_steel"), 2,
                 itemWithCount("tfc:metal/ingot/steel", 5),
                 List.of(itemWithCount("firmalife:metal/ingot/chromium", 2),
                         item("tfc:metal/ingot/nickel")));

@@ -1,0 +1,35 @@
+{
+  "type": "immersivegeology:foundry",
+  "energy": 1152,
+  "input": {
+    "amount": 100,
+    "fluid": "tfc:metal/bronze"
+  },
+  "mold": "immersivegeology:mold_rod_graphite",
+  "result": {
+    "id": "tfc:metal/rod/bronze",
+    "count": 2
+  },
+  "time": 3,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:foundry/rod_bronze",
+      "reason": "the bronze rod cast has no registered target item or fluid",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfc:metal/rod/bronze"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfc:metal/bronze"
+        }
+      ]
+    }
+  ]
+}

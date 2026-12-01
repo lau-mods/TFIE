@@ -1,0 +1,33 @@
+{
+  "type": "immersivegeology:bulk_blast_furnace",
+  "coke_ratio": 0.45000002,
+  "flux_ratio": 0.5,
+  "heat": 80,
+  "max_yield": 0.84999996,
+  "melt": {
+    "amount": 100,
+    "id": "tfc:metal/nickel"
+  },
+  "min_yield": 0.3,
+  "ore": {
+    "tag": "c:pellets/millerite"
+  },
+  "time": 115,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:bulk_blast_furnace/millerite_pellet_to_molten_nickel",
+      "reason": "the liquid smelting target fluid is unavailable",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfc:metal/nickel"
+        }
+      ]
+    }
+  ]
+}

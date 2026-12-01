@@ -1,0 +1,37 @@
+{
+  "type": "immersivegeology:bulk_blast_furnace",
+  "coke_ratio": 0.5,
+  "flux_ratio": 0.1,
+  "heat": 43,
+  "max_yield": 1.0,
+  "melt": {
+    "amount": 100,
+    "id": "tfcm:metal/cobalt"
+  },
+  "min_yield": 0.5,
+  "ore": {
+    "tag": "c:oxide_pellet/cobalt"
+  },
+  "time": 137,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:bulk_blast_furnace/oxide_pellet_to_molten_cobalt",
+      "reason": "the liquid smelting target fluid is unavailable",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfcm:metal/cobalt"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "COBALT"
+        }
+      ]
+    }
+  ]
+}

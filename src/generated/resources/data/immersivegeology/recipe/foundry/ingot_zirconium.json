@@ -1,0 +1,39 @@
+{
+  "type": "immersivegeology:foundry",
+  "energy": 1152,
+  "input": {
+    "amount": 100,
+    "fluid": "tfcm:metal/zirconium"
+  },
+  "mold": "immersivegeology:mold_ingot_graphite",
+  "result": {
+    "id": "tfcm:metal/ingot/zirconium",
+    "count": 1
+  },
+  "time": 3,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:foundry/ingot_zirconium",
+      "reason": "the zirconium ingot cast has no registered target item or fluid",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/zirconium"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfcm:metal/zirconium"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "ZIRCONIUM"
+        }
+      ]
+    }
+  ]
+}

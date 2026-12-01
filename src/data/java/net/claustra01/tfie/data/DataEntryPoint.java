@@ -22,6 +22,7 @@ import net.claustra01.tfie.data.recipes.RecipeOverrides;
 import net.claustra01.tfie.data.recipes.RefineryRecipes;
 import net.claustra01.tfie.data.recipes.SawmillRecipes;
 import net.claustra01.tfie.data.recipes.SqueezerRecipes;
+import net.claustra01.tfie.data.ig.IGMetallurgyRecipes;
 import net.claustra01.tfie.data.ig.IGMultiblockTemplates;
 import net.claustra01.tfie.data.ig.IGRegistrationCatalog;
 import net.claustra01.tfie.data.providers.BuiltinBlockTags;
@@ -128,6 +129,8 @@ public final class DataEntryPoint
                 event.getExistingFileHelper()));
         event.createProvider(output -> named("TFIE IG registration catalog",
                 new IGRegistrationCatalog(output)));
+        event.createProvider(output -> named("TFIE IG metallurgy recipes",
+                new IGMetallurgyRecipes(output)));
         event.createProvider(output -> named("TFIE IG multiblock templates",
                 new IGMultiblockTemplates(output)));
     }

@@ -1,0 +1,39 @@
+{
+  "type": "immersivegeology:foundry",
+  "energy": 1152,
+  "input": {
+    "amount": 100,
+    "fluid": "tfcm:metal/cobalt"
+  },
+  "mold": "immersivegeology:mold_rod_graphite",
+  "result": {
+    "id": "tfcm:metal/rod/cobalt",
+    "count": 2
+  },
+  "time": 3,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:foundry/rod_cobalt",
+      "reason": "the cobalt rod cast has no registered target item or fluid",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/rod/cobalt"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfcm:metal/cobalt"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "COBALT"
+        }
+      ]
+    }
+  ]
+}

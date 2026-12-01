@@ -1,0 +1,39 @@
+{
+  "type": "immersivegeology:foundry",
+  "energy": 1152,
+  "input": {
+    "amount": 400,
+    "fluid": "tfcm:metal/vanadium"
+  },
+  "mold": "immersivegeology:mold_gear_graphite",
+  "result": {
+    "id": "tfcm:metal/gear/vanadium",
+    "count": 1
+  },
+  "time": 3,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:foundry/gear_vanadium",
+      "reason": "the vanadium gear cast has no registered target item or fluid",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/gear/vanadium"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfcm:metal/vanadium"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "VANADIUM"
+        }
+      ]
+    }
+  ]
+}

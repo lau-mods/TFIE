@@ -1,0 +1,37 @@
+{
+  "type": "immersivegeology:bulk_blast_furnace",
+  "coke_ratio": 0.35,
+  "flux_ratio": 0.4,
+  "heat": 0,
+  "max_yield": 0.9,
+  "melt": {
+    "amount": 100,
+    "id": "tfcm:metal/lead"
+  },
+  "min_yield": 0.25,
+  "ore": {
+    "tag": "c:crushed_ore/galena"
+  },
+  "time": 61,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:bulk_blast_furnace/galena_to_molten_lead",
+      "reason": "the liquid smelting target fluid is unavailable",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfcm:metal/lead"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "LEAD"
+        }
+      ]
+    }
+  ]
+}

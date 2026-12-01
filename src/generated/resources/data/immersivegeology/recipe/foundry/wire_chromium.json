@@ -1,0 +1,39 @@
+{
+  "type": "immersivegeology:foundry",
+  "energy": 1152,
+  "input": {
+    "amount": 100,
+    "fluid": "firmalife:metal/chromium"
+  },
+  "mold": "immersivegeology:mold_wire_graphite",
+  "result": {
+    "id": "tfcm:metal/wire/chromium",
+    "count": 4
+  },
+  "time": 3,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:foundry/wire_chromium",
+      "reason": "the chromium wire cast has no registered target item or fluid",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "firmalife"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/wire/chromium"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "firmalife:metal/chromium"
+        }
+      ]
+    }
+  ]
+}

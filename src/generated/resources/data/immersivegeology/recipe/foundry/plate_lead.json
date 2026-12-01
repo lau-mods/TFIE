@@ -1,0 +1,39 @@
+{
+  "type": "immersivegeology:foundry",
+  "energy": 1152,
+  "input": {
+    "amount": 100,
+    "fluid": "tfcm:metal/lead"
+  },
+  "mold": "immersivegeology:mold_plate_graphite",
+  "result": {
+    "id": "tfcm:metal/plate/lead",
+    "count": 1
+  },
+  "time": 3,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:foundry/plate_lead",
+      "reason": "the lead plate cast has no registered target item or fluid",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/plate/lead"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfcm:metal/lead"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "LEAD"
+        }
+      ]
+    }
+  ]
+}

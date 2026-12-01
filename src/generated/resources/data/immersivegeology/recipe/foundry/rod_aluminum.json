@@ -1,0 +1,39 @@
+{
+  "type": "immersivegeology:foundry",
+  "energy": 1152,
+  "input": {
+    "amount": 100,
+    "fluid": "tfcm:metal/aluminum"
+  },
+  "mold": "immersivegeology:mold_rod_graphite",
+  "result": {
+    "id": "tfcm:metal/rod/aluminum",
+    "count": 2
+  },
+  "time": 3,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:foundry/rod_aluminum",
+      "reason": "the aluminum rod cast has no registered target item or fluid",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/rod/aluminum"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfcm:metal/aluminum"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "ALUMINUM"
+        }
+      ]
+    }
+  ]
+}

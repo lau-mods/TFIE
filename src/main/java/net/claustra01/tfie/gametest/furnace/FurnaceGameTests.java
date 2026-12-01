@@ -1126,7 +1126,8 @@ public final class FurnaceGameTests
         helper.succeed();
     }
 
-    @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID, timeoutTicks = 600)
+    @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID, timeoutTicks = 600,
+            batch = "tfie_arc_reload")
     public static void arc_block_entity_and_datapack_reload_lifecycle(GameTestHelper helper)
     {
         FormedMachine<ArcFurnaceLogic.State> formed = form(helper, new ArcFurnaceMultiblock(),

@@ -1,0 +1,35 @@
+{
+  "type": "immersivegeology:foundry",
+  "energy": 1152,
+  "input": {
+    "amount": 100,
+    "fluid": "tfc:metal/cast_iron"
+  },
+  "mold": "immersivegeology:mold_wire_graphite",
+  "result": {
+    "id": "tfcm:metal/wire/cast_iron",
+    "count": 4
+  },
+  "time": 3,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:foundry/wire_iron",
+      "reason": "the iron wire cast has no registered target item or fluid",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/wire/cast_iron"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfc:metal/cast_iron"
+        }
+      ]
+    }
+  ]
+}

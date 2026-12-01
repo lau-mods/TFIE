@@ -1,0 +1,56 @@
+{
+  "type": "immersivegeology:foundry_alloying",
+  "energy": 32,
+  "inputs": [
+    {
+      "amount": 5,
+      "fluid": "tfc:metal/steel"
+    },
+    {
+      "amount": 2,
+      "fluid": "firmalife:metal/chromium"
+    },
+    {
+      "amount": 1,
+      "fluid": "tfc:metal/nickel"
+    }
+  ],
+  "result": {
+    "amount": 8,
+    "id": "firmalife:metal/stainless_steel"
+  },
+  "time": 120,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:foundry_alloying/stainless_steel",
+      "reason": "the stainless_steel Foundry alloy has no registered target fluid",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "firmalife"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfc:metal/steel"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "firmalife:metal/chromium"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfc:metal/nickel"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "firmalife:metal/stainless_steel"
+        }
+      ]
+    }
+  ]
+}

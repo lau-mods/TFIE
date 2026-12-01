@@ -1,0 +1,37 @@
+{
+  "type": "immersivegeology:bulk_blast_furnace",
+  "coke_ratio": 0.525,
+  "flux_ratio": 0.4,
+  "heat": 60,
+  "max_yield": 0.83,
+  "melt": {
+    "amount": 100,
+    "id": "tfcm:metal/manganese"
+  },
+  "min_yield": 0.3,
+  "ore": {
+    "tag": "c:pellets/pyrolusite"
+  },
+  "time": 103,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:bulk_blast_furnace/pyrolusite_pellet_to_molten_manganese",
+      "reason": "the liquid smelting target fluid is unavailable",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfcm:metal/manganese"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "MANGANESE"
+        }
+      ]
+    }
+  ]
+}

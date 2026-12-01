@@ -1,0 +1,35 @@
+{
+  "type": "immersivegeology:foundry",
+  "energy": 1152,
+  "input": {
+    "amount": 100,
+    "fluid": "tfc:metal/copper"
+  },
+  "mold": "immersivegeology:mold_ingot_graphite",
+  "result": {
+    "id": "tfc:metal/ingot/copper",
+    "count": 1
+  },
+  "time": 3,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:foundry/ingot_copper",
+      "reason": "the copper ingot cast has no registered target item or fluid",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfc:metal/ingot/copper"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfc:metal/copper"
+        }
+      ]
+    }
+  ]
+}

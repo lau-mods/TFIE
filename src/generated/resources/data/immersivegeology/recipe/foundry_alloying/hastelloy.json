@@ -1,0 +1,84 @@
+{
+  "type": "immersivegeology:foundry_alloying",
+  "energy": 48,
+  "inputs": [
+    {
+      "amount": 7,
+      "fluid": "tfc:metal/nickel"
+    },
+    {
+      "amount": 3,
+      "fluid": "firmalife:metal/chromium"
+    },
+    {
+      "amount": 2,
+      "fluid": "tfcm:metal/molybdenum"
+    },
+    {
+      "amount": 1,
+      "fluid": "tfc:metal/wrought_iron"
+    },
+    {
+      "amount": 1,
+      "fluid": "tfcm:metal/tungsten"
+    }
+  ],
+  "result": {
+    "amount": 14,
+    "id": "tfcm:metal/hastelloy"
+  },
+  "time": 200,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:foundry_alloying/hastelloy",
+      "reason": "the hastelloy Foundry alloy has no registered target fluid",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "firmalife"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfc:metal/nickel"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "firmalife:metal/chromium"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfcm:metal/molybdenum"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfc:metal/wrought_iron"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfcm:metal/tungsten"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfcm:metal/hastelloy"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "MOLYBDENUM"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "TUNGSTEN"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "HASTELLOY"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "type": "immersivegeology:foundry",
+  "energy": 1152,
+  "input": {
+    "amount": 100,
+    "fluid": "tfcm:metal/thorium"
+  },
+  "mold": "immersivegeology:mold_ingot_graphite",
+  "result": {
+    "id": "tfcm:metal/ingot/thorium",
+    "count": 1
+  },
+  "time": 3,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:foundry/ingot_thorium",
+      "reason": "the thorium ingot cast has no registered target item or fluid",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/thorium"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfcm:metal/thorium"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "THORIUM"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "type": "immersivegeology:foundry",
+  "energy": 1152,
+  "input": {
+    "amount": 100,
+    "fluid": "tfcm:metal/neodymium"
+  },
+  "mold": "immersivegeology:mold_wire_graphite",
+  "result": {
+    "id": "tfcm:metal/wire/neodymium",
+    "count": 4
+  },
+  "time": 3,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:foundry/wire_neodymium",
+      "reason": "the neodymium wire cast has no registered target item or fluid",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/wire/neodymium"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfcm:metal/neodymium"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "NEODYMIUM"
+        }
+      ]
+    }
+  ]
+}

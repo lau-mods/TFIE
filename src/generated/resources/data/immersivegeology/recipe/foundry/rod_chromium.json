@@ -1,0 +1,39 @@
+{
+  "type": "immersivegeology:foundry",
+  "energy": 1152,
+  "input": {
+    "amount": 100,
+    "fluid": "firmalife:metal/chromium"
+  },
+  "mold": "immersivegeology:mold_rod_graphite",
+  "result": {
+    "id": "firmalife:metal/rod/chromium",
+    "count": 2
+  },
+  "time": 3,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:foundry/rod_chromium",
+      "reason": "the chromium rod cast has no registered target item or fluid",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "firmalife"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "firmalife:metal/rod/chromium"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "firmalife:metal/chromium"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "type": "immersivegeology:foundry",
+  "energy": 1152,
+  "input": {
+    "amount": 100,
+    "fluid": "tfc:metal/gold"
+  },
+  "mold": "immersivegeology:mold_plate_graphite",
+  "result": {
+    "id": "tfcm:metal/plate/gold",
+    "count": 1
+  },
+  "time": 3,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:foundry/plate_gold",
+      "reason": "the gold plate cast has no registered target item or fluid",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/plate/gold"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfc:metal/gold"
+        }
+      ]
+    }
+  ]
+}

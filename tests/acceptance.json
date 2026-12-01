@@ -275,7 +275,22 @@
     {"acId":"AC-F032-008","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_ledger_reload_and_disabled_materials"},
     {"acId":"AC-F032-008","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_ledger_datapack_override"},
     {"acId":"AC-F032-008","report":"build/test-results/gametest/TEST-tfie-disabled-materials-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_ledger_reload_and_disabled_materials"},
-    {"acId":"AC-F032-009","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_display_values"}
+    {"acId":"AC-F032-009","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_display_values"},
+    {"acId":"AC-F031-001","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_metallurgy_override_set"},
+    {"acId":"AC-F031-001","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_metallurgy_datagen_output"},
+    {"acId":"AC-F031-001","report":"build/test-results/gametest/TEST-tfie-disabled-materials-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_metallurgy_override_set"},
+    {"acId":"AC-F031-002","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_liquid_smelting_mapping"},
+    {"acId":"AC-F031-002","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_liquid_smelting_process"},
+    {"acId":"AC-F031-003","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_casting_matrix"},
+    {"acId":"AC-F031-004","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_iron_and_pig_iron"},
+    {"acId":"AC-F031-005","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_forbidden_casts_and_reload"},
+    {"acId":"AC-F031-005","report":"build/test-results/gametest/TEST-tfie-disabled-materials-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_forbidden_casts_and_reload"},
+    {"acId":"AC-F031-005","report":"build/test-results/gametest/TEST-tfie-disabled-materials-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_metallurgy_override_set"},
+    {"acId":"AC-F031-005","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_metallurgy_datapack_values"},
+    {"acId":"AC-F031-006","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_foundry_alloys"},
+    {"acId":"AC-F031-007","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_liquid_smelting_mapping"},
+    {"acId":"AC-F031-007","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_casting_matrix"},
+    {"acId":"AC-F031-007","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_foundry_alloys"}
   ],
   "e2e": [
     {"acId":"AC-F001-004","scenario":"tests/e2e/creative-tab.mjs"},

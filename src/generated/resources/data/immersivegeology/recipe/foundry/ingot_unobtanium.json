@@ -1,0 +1,35 @@
+{
+  "type": "immersivegeology:foundry",
+  "energy": 1152,
+  "input": {
+    "amount": 100,
+    "fluid": "immersivegeology:fluid_unobtanium"
+  },
+  "mold": "immersivegeology:mold_ingot_graphite",
+  "result": {
+    "id": "immersivegeology:ingot_unobtanium",
+    "count": 1
+  },
+  "time": 3,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:foundry/ingot_unobtanium",
+      "reason": "the unobtanium ingot cast has no registered target item or fluid",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "immersivegeology:ingot_unobtanium"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "immersivegeology:fluid_unobtanium"
+        }
+      ]
+    }
+  ]
+}

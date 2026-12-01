@@ -297,16 +297,21 @@ public final class IGMachineGameTests
         throw new IllegalStateException("No item capability at " + position);
     }
 
-    private static ItemStack firstInTag(String tag)
+    public static ItemStack firstInTag(String tag)
     {
         return BuiltInRegistries.ITEM.getTag(TagKey.create(Registries.ITEM, ResourceLocation.parse(tag)))
                 .flatMap(values -> values.stream().findFirst())
                 .map(value -> new ItemStack(value.value())).orElse(ItemStack.EMPTY);
     }
 
-    private static ItemStack item(String id)
+    public static ItemStack item(String id)
     {
-        return BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)).getDefaultInstance();
+        return item(ResourceLocation.parse(id));
+    }
+
+    public static ItemStack item(ResourceLocation id)
+    {
+        return BuiltInRegistries.ITEM.get(id).getDefaultInstance();
     }
 
     private static <S extends IMultiblockState> FormedMachine<S> form(GameTestHelper helper,
@@ -315,7 +320,7 @@ public final class IGMachineGameTests
         return form(helper, multiblock, origin, trigger, master, false);
     }
 
-    private static <S extends IMultiblockState> FormedMachine<S> formIg(GameTestHelper helper,
+    public static <S extends IMultiblockState> FormedMachine<S> formIg(GameTestHelper helper,
             String name, BlockPos origin)
     {
         TemplateMultiblock multiblock = igTemplate(name);
@@ -350,7 +355,7 @@ public final class IGMachineGameTests
                 multiblock.getSize(helper.getLevel()));
     }
 
-    private static TemplateMultiblock igTemplate(String name)
+    public static TemplateMultiblock igTemplate(String name)
     {
         try
         {
@@ -373,7 +378,7 @@ public final class IGMachineGameTests
         }
     }
 
-    private static net.minecraft.world.item.Item igFormationItem()
+    public static net.minecraft.world.item.Item igFormationItem()
     {
         return BuiltInRegistries.ITEM.stream()
                 .filter(item -> item.getClass().getName()
@@ -381,7 +386,7 @@ public final class IGMachineGameTests
                 .findFirst().orElseThrow();
     }
 
-    private static void clearArea(GameTestHelper helper, BlockPos origin, net.minecraft.core.Vec3i size)
+    public static void clearArea(GameTestHelper helper, BlockPos origin, net.minecraft.core.Vec3i size)
     {
         for(BlockPos position : BlockPos.betweenClosed(origin.offset(-2, 0, -2),
                 origin.offset(size.getX() + 2, size.getY() + 2, size.getZ() + 2)))
@@ -408,7 +413,7 @@ public final class IGMachineGameTests
         return (List<T>)field(target, name);
     }
 
-    private record FormedMachine<S extends IMultiblockState>(S state,
+    public record FormedMachine<S extends IMultiblockState>(S state,
                                                               IMultiblockBEHelperMaster<S> helper,
                                                               BlockPos origin, BlockPos master,
                                                               net.minecraft.core.Vec3i size)

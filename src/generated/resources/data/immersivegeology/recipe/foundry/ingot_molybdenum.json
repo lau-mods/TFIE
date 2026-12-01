@@ -1,0 +1,39 @@
+{
+  "type": "immersivegeology:foundry",
+  "energy": 1152,
+  "input": {
+    "amount": 100,
+    "fluid": "tfcm:metal/molybdenum"
+  },
+  "mold": "immersivegeology:mold_ingot_graphite",
+  "result": {
+    "id": "tfcm:metal/ingot/molybdenum",
+    "count": 1
+  },
+  "time": 3,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:foundry/ingot_molybdenum",
+      "reason": "the molybdenum ingot cast has no registered target item or fluid",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/molybdenum"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfcm:metal/molybdenum"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "MOLYBDENUM"
+        }
+      ]
+    }
+  ]
+}

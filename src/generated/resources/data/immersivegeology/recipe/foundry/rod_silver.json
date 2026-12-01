@@ -1,0 +1,35 @@
+{
+  "type": "immersivegeology:foundry",
+  "energy": 1152,
+  "input": {
+    "amount": 100,
+    "fluid": "tfc:metal/silver"
+  },
+  "mold": "immersivegeology:mold_rod_graphite",
+  "result": {
+    "id": "tfc:metal/rod/silver",
+    "count": 2
+  },
+  "time": 3,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:foundry/rod_silver",
+      "reason": "the silver rod cast has no registered target item or fluid",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfc:metal/rod/silver"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfc:metal/silver"
+        }
+      ]
+    }
+  ]
+}

@@ -19,6 +19,7 @@ import net.claustra01.tfie.compat.ig.IGAlloyTable;
 import net.claustra01.tfie.compat.ig.IGCatalog;
 import net.claustra01.tfie.compat.ig.IGJarCatalog;
 import net.claustra01.tfie.compat.ig.IGMultiblockTable;
+import net.claustra01.tfie.compat.ig.metal.IGMetallurgyLedger;
 import net.claustra01.tfie.gametest.GameTestConfig;
 import net.claustra01.tfie.util.EmptyRecipe;
 import net.minecraft.core.BlockPos;
@@ -192,6 +193,10 @@ public final class IGGameTests
                     expectedRecipes.add(id.getAsString());
                 IGCatalog.disabledRecipeIds().stream()
                         .filter(id -> !IGCatalog.requiresFirmalifeForDisable(id))
+                        .forEach(id -> expectedRecipes.remove(id.toString()));
+                IGMetallurgyLedger.disabledCastingIds()
+                        .forEach(id -> expectedRecipes.remove(id.toString()));
+                IGMetallurgyLedger.skippedForDisabledMaterials()
                         .forEach(id -> expectedRecipes.remove(id.toString()));
                 assertIds(helper, expectedRecipes,
                         helper.getLevel().getRecipeManager().getRecipeIds()

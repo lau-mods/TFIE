@@ -1,0 +1,8 @@
+{
+  "type": "tfie:empty",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

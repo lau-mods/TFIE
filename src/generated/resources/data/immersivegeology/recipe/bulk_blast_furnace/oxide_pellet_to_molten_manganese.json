@@ -1,0 +1,37 @@
+{
+  "type": "immersivegeology:bulk_blast_furnace",
+  "coke_ratio": 0.5,
+  "flux_ratio": 0.1,
+  "heat": 25,
+  "max_yield": 1.0,
+  "melt": {
+    "amount": 100,
+    "id": "tfcm:metal/manganese"
+  },
+  "min_yield": 0.5,
+  "ore": {
+    "tag": "c:oxide_pellet/manganese"
+  },
+  "time": 121,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:bulk_blast_furnace/oxide_pellet_to_molten_manganese",
+      "reason": "the liquid smelting target fluid is unavailable",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfcm:metal/manganese"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "MANGANESE"
+        }
+      ]
+    }
+  ]
+}

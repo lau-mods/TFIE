@@ -1,0 +1,42 @@
+{
+  "type": "immersivegeology:bulk_blast_furnace",
+  "coke_ratio": 0.5,
+  "flux_ratio": 0.25,
+  "heat": 60,
+  "max_yield": 0.95,
+  "melt": {
+    "amount": 100,
+    "id": "tfc:metal/cast_iron"
+  },
+  "min_yield": 0.2,
+  "ore": {
+    "tag": "c:crushed_ore/magnetite"
+  },
+  "rich_coke_ratio": 1.25,
+  "rich_melt": {
+    "amount": 111,
+    "id": "tfc:metal/pig_iron"
+  },
+  "time": 140,
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "recipe": "immersivegeology:bulk_blast_furnace/magnetite_to_molten_iron",
+      "reason": "the liquid smelting target fluid is unavailable",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfc:metal/cast_iron"
+        },
+        {
+          "type": "tfie:fluid_exists",
+          "fluid": "tfc:metal/pig_iron"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "immersiveengineering:dust_hop_graphite"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfc:powder/diamond"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/high_carbon"
+        }
+      ],
+      "reason": "Arc Furnace materials are unavailable",
+      "recipe": "tfie:arcfurnace/alloy/high_carbon"
+    }
+  ],
+  "type": "tfie:arc_furnace",
+  "additives": [
+    [
+      {
+        "item": "tfc:powder/diamond"
+      },
+      {
+        "tag": "c:dusts/diamond"
+      }
+    ]
+  ],
+  "energy": 51200,
+  "input": {
+    "item": "immersiveengineering:dust_hop_graphite"
+  },
+  "mode": 6,
+  "results": [
+    {
+      "count": 2,
+      "id": "tfcm:metal/ingot/high_carbon"
+    }
+  ],
+  "time": 100
+}

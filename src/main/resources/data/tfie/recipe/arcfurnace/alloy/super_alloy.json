@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/super_alloy"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "titanium"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/tough_alloy"
+        }
+      ],
+      "reason": "Arc Furnace materials are unavailable",
+      "recipe": "tfie:arcfurnace/alloy/super_alloy"
+    }
+  ],
+  "type": "tfie:arc_furnace",
+  "additives": [
+    {
+      "tag": "c:ingots/tough_alloy"
+    }
+  ],
+  "energy": 51200,
+  "input": {
+    "tag": "c:ingots/titanium"
+  },
+  "mode": 6,
+  "results": [
+    {
+      "count": 2,
+      "id": "tfcm:metal/ingot/super_alloy"
+    }
+  ],
+  "time": 100
+}

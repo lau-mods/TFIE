@@ -11,6 +11,8 @@ import blusunrize.immersiveengineering.common.blocks.multiblocks.MetalPressMulti
 import blusunrize.immersiveengineering.common.blocks.multiblocks.logic.CrusherLogic;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.logic.MetalPressLogic;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.logic.arcfurnace.ArcFurnaceLogic;
+import com.igteam.immersivegeology.common.block.multiblocks.logic.BloomeryLogic;
+import com.igteam.immersivegeology.common.block.multiblocks.recipe.BloomeryRecipe;
 import net.claustra01.tfie.TFIE;
 import net.claustra01.tfie.compat.ig.IGCatalog;
 import net.minecraft.core.BlockPos;
@@ -42,6 +44,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -56,6 +59,64 @@ public final class IGMachineGameTests
 
     private IGMachineGameTests()
     {
+    }
+
+    private record BloomeryBatch(String ore, String ingot, int time)
+    {
+    }
+
+    @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID)
+    public static void ig_bloomery_briquet_recipes(GameTestHelper helper)
+    {
+        List<BloomeryBatch> batches = List.of(
+                new BloomeryBatch("native_copper", "tfc:metal/ingot/copper", 200),
+                new BloomeryBatch("malachite", "tfc:metal/ingot/copper", 200),
+                new BloomeryBatch("tetrahedrite", "tfc:metal/ingot/copper", 200),
+                new BloomeryBatch("cassiterite", "tfc:metal/ingot/tin", 400),
+                new BloomeryBatch("sphalerite", "tfc:metal/ingot/zinc", 400),
+                new BloomeryBatch("garnierite", "tfc:metal/ingot/nickel", 400),
+                new BloomeryBatch("native_gold", "tfc:metal/ingot/gold", 200),
+                new BloomeryBatch("native_silver", "tfc:metal/ingot/silver", 200),
+                new BloomeryBatch("bismuthinite", "tfc:metal/ingot/bismuth", 200),
+                new BloomeryBatch("galena", "tfcm:metal/ingot/lead", 200),
+                new BloomeryBatch("stibnite", "tfcm:metal/ingot/antimony", 400));
+        Level level = helper.getLevel();
+        if(!ModList.get().isLoaded(IGCatalog.MOD_ID))
+        {
+            for(BloomeryBatch batch : batches)
+                helper.assertTrue(level.getRecipeManager().byKey(bloomeryRecipeId(batch.ore())).isEmpty(),
+                        "Bloomery recipes must require Immersive Geology");
+            helper.succeed();
+            return;
+        }
+
+        FormedMachine<BloomeryLogic.State> machine = formIg(helper, "bloomery", new BlockPos(1, 2, 1));
+        IItemHandlerModifiable inventory = machine.state().getInventory(0);
+        for(BloomeryBatch batch : batches)
+        {
+            ItemStack input = item("tfcm:ore_processing/briquet/" + batch.ore());
+            BloomeryRecipe recipe = BloomeryRecipe.findRecipe(level, input);
+            helper.assertTrue(recipe != null && level.getRecipeManager().byKey(bloomeryRecipeId(batch.ore()))
+                            .orElseThrow().value() == recipe && recipe.time == batch.time()
+                            && recipe.input.getCount() == 1,
+                    "Crude Bloomery must select the one-Briquet recipe for " + batch.ore());
+            helper.assertTrue(inventory.insertItem(0, input, false).isEmpty(),
+                    "Crude Bloomery must accept " + batch.ore());
+            inventory.insertItem(1, item("immersiveengineering:coal_coke"), false);
+            for(int tick = 0; tick <= batch.time() + 2; tick++)
+                machine.helper().tickServer();
+            ItemStack result = inventory.extractItem(2, 1, false);
+            helper.assertTrue(result.is(item(batch.ingot()).getItem()) && result.getCount() == 1
+                            && inventory.getStackInSlot(0).isEmpty() && inventory.getStackInSlot(2).isEmpty(),
+                    "Crude Bloomery must produce one " + batch.ingot());
+        }
+        clearArea(helper, machine.origin(), machine.size());
+        helper.succeed();
+    }
+
+    private static ResourceLocation bloomeryRecipeId(String ore)
+    {
+        return ResourceLocation.fromNamespaceAndPath(TFIE.MOD_ID, "bloomery/briquet/" + ore);
     }
 
     @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID, timeoutTicks = 400)

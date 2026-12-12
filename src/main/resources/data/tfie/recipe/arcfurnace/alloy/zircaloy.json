@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/zircaloy"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "zirconium"
+        }
+      ],
+      "reason": "Arc Furnace materials are unavailable",
+      "recipe": "tfie:arcfurnace/alloy/zircaloy"
+    }
+  ],
+  "type": "tfie:arc_furnace",
+  "additives": [
+    {
+      "tag": "c:ingots/tin"
+    }
+  ],
+  "energy": 204800,
+  "input": {
+    "basePredicate": {
+      "tag": "c:ingots/zirconium"
+    },
+    "count": 7
+  },
+  "mode": 6,
+  "results": [
+    {
+      "count": 8,
+      "id": "tfcm:metal/ingot/zircaloy"
+    }
+  ],
+  "time": 400
+}

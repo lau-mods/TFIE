@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/hsla_steel"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "manganese"
+        }
+      ],
+      "reason": "Arc Furnace materials are unavailable",
+      "recipe": "tfie:arcfurnace/alloy/hsla_steel"
+    }
+  ],
+  "type": "tfie:arc_furnace",
+  "additives": [
+    {
+      "tag": "c:ingots/manganese"
+    }
+  ],
+  "energy": 409600,
+  "input": {
+    "basePredicate": {
+      "tag": "c:ingots/wrought_iron"
+    },
+    "count": 15
+  },
+  "mode": 6,
+  "results": [
+    {
+      "count": 16,
+      "id": "tfcm:metal/ingot/hsla_steel"
+    }
+  ],
+  "time": 800
+}

@@ -1,6 +1,7 @@
 package net.claustra01.tfie.data;
 
 import net.claustra01.tfie.TFIE;
+import net.claustra01.tfie.compat.ig.IGCatalog;
 import net.claustra01.tfie.data.recipes.AnvilRecipes;
 import net.claustra01.tfie.data.recipes.AlloySmelterRecipes;
 import net.claustra01.tfie.data.recipes.ArcFurnaceRecipes;
@@ -23,6 +24,7 @@ import net.claustra01.tfie.data.recipes.RefineryRecipes;
 import net.claustra01.tfie.data.recipes.SawmillRecipes;
 import net.claustra01.tfie.data.recipes.SqueezerRecipes;
 import net.claustra01.tfie.data.ig.IGMetallurgyRecipes;
+import net.claustra01.tfie.data.ig.IGBloomeryRecipes;
 import net.claustra01.tfie.data.ig.IGRegistrationCatalog;
 import net.claustra01.tfie.data.providers.BuiltinBlockTags;
 import net.claustra01.tfie.data.providers.BuiltinClimateRanges;
@@ -43,6 +45,7 @@ import net.minecraft.data.DataProvider;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
@@ -130,6 +133,9 @@ public final class DataEntryPoint
                 new IGRegistrationCatalog(output)));
         event.createProvider(output -> named("TFIE IG metallurgy recipes",
                 new IGMetallurgyRecipes(output)));
+        if(ModList.get().isLoaded(IGCatalog.MOD_ID))
+            event.createProvider(output -> named("TFIE IG bloomery recipes",
+                    new IGBloomeryRecipes(output, event.getLookupProvider())));
     }
 
     private static DataProvider named(String name, DataProvider provider)

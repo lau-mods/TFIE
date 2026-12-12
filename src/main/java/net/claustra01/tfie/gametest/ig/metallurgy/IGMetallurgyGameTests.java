@@ -9,6 +9,7 @@ import net.claustra01.tfie.compat.ig.IGCatalog;
 import net.claustra01.tfie.compat.ig.IGJarCatalog;
 import net.claustra01.tfie.gametest.GameTestConfig;
 import net.claustra01.tfie.gametest.ig.IGMachineGameTests;
+import net.dries007.tfc.common.component.heat.HeatCapability;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.DataProvider;
@@ -1295,7 +1296,8 @@ public final class IGMetallurgyGameTests
         for(int tick = 0; tick < 20; tick++)
             foundry.helper().tickServer();
         ItemStack output = inventory.getStackInSlot(constant("FIRST_OUTPUT_SLOT"));
-        helper.assertTrue(output.is(expected.getItem()) && output.getCount() == count,
+        helper.assertTrue(output.is(expected.getItem()) && output.getCount() == count
+                        && HeatCapability.getTemperature(output) == 0,
                 "The IG Foundry must cast " + count + " " + expected + " from " + fluid.getAmount()
                         + " mB " + fluid.getFluid());
     }

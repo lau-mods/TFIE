@@ -1,4 +1,4 @@
-package net.claustra01.tfie.common.heat;
+package net.claustra01.tfie.common.multiblock;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.IItemHandler;

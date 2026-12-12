@@ -11,14 +11,14 @@ await scenario(async ({ clients }) => {
   const arcPoint = ([x, y, z]) => [arcOrigin[0] + x, arcOrigin[1] + y, arcOrigin[2] + z];
   const arcMaster = arcPoint([2, 1, 2]);
 
-  const blockData = async position => {
+  const blockData = async (position, path = '', expected = 'inventory') => {
     await mct(client, 'chat', 'clear');
     const previous = await mct(client, 'chat', 'last');
-    command(client, `data get block ${position.join(' ')}`);
+    command(client, `data get block ${position.join(' ')}${path ? ` ${path}` : ''}`);
     const response = await waitFor(() => mct(client, 'chat', 'last'),
         value => Boolean(value?.message?.timestamp)
             && value.message.timestamp !== previous?.message?.timestamp
-            && JSON.stringify(value).includes('inventory'), 5_000);
+            && JSON.stringify(value).includes(expected), 5_000);
     return JSON.stringify(response);
   };
   const itemCount = (state, item) => {
@@ -122,15 +122,20 @@ await scenario(async ({ clients }) => {
     throw new Error(`Arc recipes or progress changed without FE across reconnect: before=${beforeReconnect} after=${afterReconnect}`);
   }
 
-  // Releasing one output slot commits the waiting Briquet process once, with its server-created heat component.
+  // Releasing one output slot commits the waiting Briquet process once.
+  const outputPath = 'componentNBT[1].inventory.Items[{Slot:21}]';
   await mct(client, 'chat', 'command', `data remove block ${arcMaster.join(' ')} `
-      + 'componentNBT[1].inventory.Items[{Slot:21}]');
+      + outputPath);
   command(client, `fill ${energyStart.join(' ')} ${energyEnd.join(' ')} immersiveengineering:capacitor_creative`);
-  const hasHeatedCastIron = value => value.includes('tfc:metal/ingot/cast_iron')
-      && value.includes('tfc:heat') && value.includes('count: 1, Slot: 21');
-  const committed = await waitFor(() => blockData(arcMaster), hasHeatedCastIron, 15_000);
-  if (!hasHeatedCastIron(committed)) {
-    throw new Error(`Waiting Arc process did not commit exactly one heated output: ${committed}`);
+  const castIron = 'tfc:metal/ingot/cast_iron';
+  const hasCastIron = value => value.includes(castIron) && value.includes('count: 1, Slot: 21');
+  const committed = await waitFor(() => blockData(arcMaster), hasCastIron, 15_000);
+  if (!hasCastIron(committed)) {
+    throw new Error(`Waiting Arc process did not commit exactly one cast iron ingot: ${committed}`);
+  }
+  const outputStack = await blockData(arcMaster, outputPath, castIron);
+  if (outputStack.includes('tfc:heat')) {
+    throw new Error(`Waiting Arc process added a heat component to its output: ${outputStack}`);
   }
 
   await interactWithBlock(client, camera, mct, arcMaster, 1);
@@ -141,7 +146,7 @@ await scenario(async ({ clients }) => {
     await mct(client, 'input', 'mouse-move', String(output.centerX), String(output.centerY));
     await sleep(500);
   }
-  screenshot(client, 'AC-F028-004', 'saved-waiting-process-resumed-with-heated-output');
+  screenshot(client, 'AC-F028-004', 'saved-waiting-process-resumed-with-output');
   await mct(client, 'input', 'key', 'press', 'escape');
 
   // Run the probabilistic Crusher recipe on the dedicated server; this is an actual byproduct, not JEI data.

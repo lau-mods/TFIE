@@ -80,7 +80,7 @@ await scenario(async ({ clients }) => {
     await mct(client, 'input', 'mouse-move', String(arcHotbar[1].centerX), String(arcHotbar[1].centerY));
     await sleep(500);
   }
-  screenshot(client, 'AC-F029-004', 'arc-modes-basic-processing-and-heated-metals');
+  screenshot(client, 'AC-F029-004', 'arc-modes-basic-processing-and-output-capacity');
   await mct(client, 'input', 'key', 'press', 'escape');
 
   command(client, 'clear @s');

@@ -32,7 +32,7 @@ Feature IDとAC IDは固定識別子とする。後から題名や本文を修�
 | F-001 | 対応環境と登録を実装する。 | 第2・4章を適用する。 |
 | F-002 | 金属素材と共通素材データを整備する。 | 第6・30章を適用する。 |
 | F-003 | Metal Pressと金型を実装する。 | 第7章を適用する。 |
-| F-004 | 加熱炉の出力温度と確定処理を実装する。 | 第5章を適用する。 |
+| F-004 | 炉の出力と確定処理を管理する。 | 第5章を適用する。 |
 | F-005 | BriquetのArc製錬を実装する。 | 第8章を適用する。 |
 | F-006 | Arc配合と8mode Blueprintを実装する。 | 第9・10章を適用する。 |
 | F-007 | Blast FurnaceとImproved Blast Furnaceを有効化する。 | 第11章を適用する。 |
@@ -234,26 +234,26 @@ Sheet金型、Plate金型、Molds Blueprint、加工中および加工後の表�
 Expected Result:
 SheetとPlateの名前・外観・用途を区別し、Sheet金型にmissing textureや欠損モデルを生じない。採用金型と実出力の表示が一致し、Block金型の廃止資源を表示しない。 詳細仕様第7章の該当する全表行・条件も合否対象とする。検証方式はE2Eとする。
 
-### F-004: 加熱炉の出力温度と確定処理
+### F-004: 炉の出力と確定処理
 
 #### Description
 
-Arc Furnace、Blast Furnace、Improved Blast Furnace、Alloy Kilnの金属出力へTFC Heatを付与し、出力容量と材料消費を整合させる。Sawmillの段階別排出とClocheの通常抽選をこの炉用規則で置換しない。
+Arc Furnace、Blast Furnace、Improved Blast Furnace、Alloy Kilnのレシピ出力をそのまま使用し、出力容量と材料消費を整合させる。Sawmillの段階別排出とClocheの通常抽選をこの炉用規則で置換しない。
 
 本Featureは詳細仕様第5章を担当する。該当章の全表行、本文の条件、例外および参照する共通要求を合否対象とする。次のACで取り上げる具体例だけへ実装範囲を縮小しない。
 
 #### Acceptance Criteria
 
-##### AC-F004-001: 融点の90パーセントと通常冷却
+##### AC-F004-001: 常温のレシピ出力
 
 Preconditions:
-各対象炉へ採用レシピを設定し、出力金属のTFC融点・熱容量を読み込む。
+各対象炉へ採用レシピを設定する。
 
 Action:
-金属を生成した瞬間の温度を取得し、出力欄に残して時間を進める。
+生成直後の金属出力の温度を確認する。
 
 Expected Result:
-生成温度は登録融点×0.9となり、整数へ丸めない。Raw Iron Bloomは基準融点1535℃に対し1381.5℃となる。TFCの通常Heat Component、熱容量、冷却を使用し、Slag・Insulating Glassへ同温度を付けず、Metal Pressにもこの加熱を適用しない。 詳細仕様第5章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+TFIEの標準レシピで生成した金属出力は常温となる。 詳細仕様第5章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F004-002: 異温度スタックと出力容量
 
@@ -318,7 +318,7 @@ Action:
 各系列をBlueprint未装着、mode1〜8のそれぞれで加工する。
 
 Expected Result:
-第8章の各標準Ingotを1個生成し、1回51200FE・100ticksとなる。Flux・添加材・Slagを要求または生成せず、金属出力は融点の90%となる。鉄3系列はCast Ironとなり、ChromiteはFirmaLife導入時だけChromiumを出力する。 詳細仕様第8章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+第8章の各標準Ingotを1個生成し、1回51200FE・100ticksとなる。Flux・添加材・Slagを要求・生成しない。鉄3系列はCast Ironとなり、ChromiteはFirmaLife導入時だけChromiumを出力する。 詳細仕様第8章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F005-002: 圧縮前素材と標準製錬の禁止
 
@@ -514,7 +514,7 @@ Action:
 各系列を許可燃料で1回加工する。
 
 Expected Result:
-各Briquet1個からtfc:raw_iron_bloom1個を生成し、Slag・Pig Ironを生成しない。基礎時間は1200ticks、金属量は100mB、基準生成温度は1381.5℃となる。改良高炉の予熱器による通常加速と搬入出は維持する。 詳細仕様第11章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+各Briquet1個からtfc:raw_iron_bloom1個を生成し、Slag・Pig Ironを生成しない。基礎時間は1200ticks、金属量は100mBとなる。改良高炉の予熱器による通常加速と搬入出は維持する。 詳細仕様第11章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F007-002: 燃料と非対応製錬の拒否
 
@@ -579,7 +579,7 @@ Action:
 Brass、Bronze、Constantan、Electrum、Invar、Andesite AlloyのZinc経路・Tin経路を各1回加工する。
 
 Expected Result:
-Copper9+Zinc1→Brass10、Copper9+Tin1→Bronze10、Copper1+Nickel1→Constantan2、Gold1+Silver1→Electrum2、Wrought Iron2+Nickel1→Invar3、Loose Andesite1+ZincまたはTin Nugget1→Andesite Alloy1となる。各200ticks、Blueprint不要、金属出力は融点×0.9となる。 詳細仕様第12章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+Copper9+Zinc1→Brass10、Copper9+Tin1→Bronze10、Copper1+Nickel1→Constantan2、Gold1+Silver1→Electrum2、Wrought Iron2+Nickel1→Invar3、Loose Andesite1+ZincまたはTin Nugget1→Andesite Alloy1となる。各200ticksで、Blueprintは不要とする。 詳細仕様第12章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F008-002: Insulating Glassと旧配合の排除
 
@@ -590,7 +590,7 @@ Action:
 窯で連続加工し、直前レシピのキャッシュが存在する状態でも候補を照合する。
 
 Expected Result:
-Insulating Glass2個を200ticksで生成し、熱を付けない。同じ入力のIE旧比率を残さず、Rose Gold・Manyullynを無効化し、Sterling Silver・Osmiridium・3成分以上の合金を新設しない。キャッシュの有無で誤配合が成立しない。 詳細仕様第12章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+Insulating Glass2個を200ticksで生成する。同じ入力のIE旧比率を残さず、Rose Gold・Manyullynを無効化し、Sterling Silver・Osmiridium・3成分以上の合金を新設しない。キャッシュの有無で誤配合が成立しない。 詳細仕様第12章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F008-003: Alloy Kilnの形成と運用
 
@@ -601,7 +601,7 @@ Action:
 X・Y・Z各0〜1の2×2×2に配置し、起点(1,1,1)から形成し、採用配合を運転する。
 
 Expected Result:
-マスター(0,0,1)の通常構造として形成する。通常プレイで製作と加工が成立し、燃料を高炉専用のCoke・Charcoalだけへ誤って制限しない。出力待機と熱の条件はF-004に従う。 詳細仕様第12章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+マスター(0,0,1)の通常構造として形成する。通常プレイで製作と加工が成立し、燃料を高炉専用のCoke・Charcoalだけへ誤って制限しない。出力待機と出力Componentの扱いはF-004に従う。 詳細仕様第12章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F008-004: Alloy Kilnの描画
 
@@ -709,7 +709,7 @@ Action:
 Hammer欄・主手・副手の優先順で操作し、目標位置と直近3操作を変えて完成を試す。
 
 Expected Result:
-#c:tools/hammerを通常の順で判定し、受理操作ごとに耐久を消費する。操作位置変化、any/not_last/last等の判定、0未満・150超の破壊、最初の負操作の例外、TFC設定の許容誤差が第14章と一致する。完成品にHeatがあれば通常のsetTemperatureIfWarmerで継承し、金床へ一律90%温度を付けない。 詳細仕様第14章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+#c:tools/hammerを通常の順で判定し、受理操作ごとに耐久を消費する。操作位置変化、any/not_last/last等の判定、0未満・150超の破壊、最初の負操作の例外、TFC設定の許容誤差が第14章と一致する。完成品にHeatがあれば通常のsetTemperatureIfWarmerで入力温度を継承する。 詳細仕様第14章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F010-003: 鍛造品質の対象と境界
 
@@ -1783,7 +1783,7 @@ Action:
 両ガイドのTFIEカテゴリを開き、金型、薬液、マルチブロック、Blueprint、Jute互換、Hemp、Herbicide、External Heater、Drill Head、Kinetic Dynamoの全10項目を順に表示する。
 
 Expected Result:
-IEカテゴリは`tfie:tfc_ie_changes`、TFCカテゴリは`tfc:tfc_ie_changes`となり、第32章の全Entry IDで対応する項目が開く。IEのautoload priority4・category weight8、TFCのsortnum10を使用する。説明は8mode、主入力配置・非消費、Briquet限定の標準製錬とF-032のIG終端精錬例外、Wrought Iron→Steel、90%温度、4形状、Hemp栽培条件と野生地下水条件を反映する。高炉・Alloy Kilnの製作や形成を禁止する旧説明を残さない。検証方式: E2E。
+IEカテゴリは`tfie:tfc_ie_changes`、TFCカテゴリは`tfc:tfc_ie_changes`となり、第32章の全Entry IDで対応する項目が開く。IEのautoload priority4・category weight8、TFCのsortnum10を使用する。説明は8mode、主入力配置・非消費、Briquet限定の標準製錬とF-032のIG終端精錬例外、Wrought Iron→Steel、4形状、Hemp栽培条件と野生地下水条件を反映する。高炉・Alloy Kilnの製作や形成を禁止する旧説明を残さない。検証方式: E2E。
 
 ##### AC-F026-002: 動的な設定値とレシピ値の表示
 
@@ -2027,7 +2027,7 @@ Action:
 全190組の候補照合、レシピ登録順・添加材搬入順の変更、Blueprint交換、並列加工、出力欄の開放、チャンク再読込を実施する。
 
 Expected Result:
-同一mode・主入力の候補重複は0件となる。mode3のCopper＋ZincはBismuthを待ち、mode1ではBismuthが同居してもBrassだけを作る。TFIE標準配合ではBlueprint未装着とmode6〜8でBriquet・Glassだけを処理する。予約を二重使用せず、Blueprint変更で開始済み配合を変えない。金属出力は登録融点の90%となり、異温度非合流、全量が収まるまでの待機、追加FE・二重消費・消失なしを満たす。検証方式: GameTestおよびE2E。
+同一mode・主入力の候補重複は0件となる。mode3のCopper＋ZincはBismuthを待ち、mode1ではBismuthが同居してもBrassだけを作る。TFIE標準配合ではBlueprint未装着とmode6〜8でBriquet・Glassだけを処理する。予約を二重使用せず、Blueprint変更で開始済み配合を変えない。金属出力は常温となり、異温度非合流、全量が収まるまでの待機、追加FE・二重消費・消失なしを満たす。検証方式: GameTestおよびE2E。
 
 ##### AC-F029-005: 旧版との差分と非追加方針
 
@@ -2273,7 +2273,7 @@ IGは任意連携とする。IGなしでも既存の必須構成で起動し、I
 
 IGのRotary Kilnが`c:metal_oxide/uranium`からIngotを生成する終端処理は、IGの加熱温度・処理時間・入力条件を維持し、出力だけを`tfcm:metal/ingot/uranium`へ置換する。`tungsten_carbide`のようにTFC/TFCMへ対応する金属がないIG固有素材は、IGの出力を維持する。
 
-IG化学処理後のArc精錬は、Briquet・Insulating Glassと同様に、Blueprint未装着時および全modeで許可する基本加工へ追加する。TFIEが引き継ぐAluminum・Vanadiumの終端精錬は、IGの元レシピを無効化し、`tfcm:metal/ingot/aluminum`・`tfcm:metal/ingot/vanadium`を出力するTFIEレシピだけを残す。IG由来の合金はこの例外に含めない。既存TFIEに対応するIE Arc合金にはF-006の固定modeを適用し、同じ配合のmode不要経路を残さない。対応する既存配合がないIG固有合金は、後述の採用規則に従う。F-004のArc出力温度・出力容量・確定処理を維持する。
+IG化学処理後のArc精錬は、Briquet・Insulating Glassと同様に、Blueprint未装着時および全modeで許可する基本加工へ追加する。TFIEが引き継ぐAluminum・Vanadiumの終端精錬は、IGの元レシピを無効化し、`tfcm:metal/ingot/aluminum`・`tfcm:metal/ingot/vanadium`を出力するTFIEレシピだけを残す。IG由来の合金はこの例外に含めない。既存TFIEに対応するIE Arc合金にはF-006の固定modeを適用し、同じ配合のmode不要経路を残さない。対応する既存配合がないIG固有合金は、後述の採用規則に従う。F-004のArc出力容量・確定処理を維持する。
 
 IG合金のうち既存TFIEに対応配合があるものは、詳細仕様第9・12章の材料、比率、出力数、標準出力に合わせて再定義する。IE Arcは第9章、Alloy Kilnは第12章を基準とし、IG専用の液体合金は第9章の対応配合を基準とする。同じIE機械で既存TFIEの正規レシピと競合するIGレシピは、TFIE正規レシピへの置換として一意化し、二重登録とmodeを要求しない別経路を残さない。IG専用設備へArc用Blueprintを要求しない。
 
@@ -2285,7 +2285,7 @@ IG合金のうち既存TFIEに対応配合があるものは、詳細仕様第9�
 | Hastelloy | `tfc:metal/nickel`7、`firmalife:metal/chromium`3、`tfcm:metal/molybdenum`2、`tfc:metal/wrought_iron`1、`tfcm:metal/tungsten`1 | `tfcm:metal/hastelloy`14 |
 | Stainless Steel | `tfc:metal/steel`5、`firmalife:metal/chromium`2、`tfc:metal/nickel`1 | `firmalife:metal/stainless_steel`8 |
 
-Stainless SteelはTFIEの既存固定配合表にないため、[FirmaLife v3.0.16の合金範囲](https://github.com/eerussianguy/firmalife/blob/v3.0.16/src/generated/resources/data/firmalife/recipe/alloy/stainless_steel.json)に従い、本Featureの固定配合としてSteel62.5%・Chromium25%・Nickel12.5%を採用する。これはFirmaLifeの許容範囲から採用する値であり、上流の固定配合を引用するものではない。この定義と同じ比率でTFIEのArc合金へStainless Steelレシピを追加する。正規Recipe IDは`tfie:arcfurnace/alloy/stainless_steel`、主入力はSteel Ingot5個、添加材はChromium Ingot2個とNickel Ingot1個、出力は`firmalife:metal/ingot/stainless_steel`8個、Blueprint modeは2、費用は204,800FE・400ticksとする。副産物を追加せず、90%出力温度を適用する。IGの有無にかかわらずFirmaLife導入時だけ有効とし、素材の有効条件も適用する。
+Stainless SteelはTFIEの既存固定配合表にないため、[FirmaLife v3.0.16の合金範囲](https://github.com/eerussianguy/firmalife/blob/v3.0.16/src/generated/resources/data/firmalife/recipe/alloy/stainless_steel.json)に従い、本Featureの固定配合としてSteel62.5%・Chromium25%・Nickel12.5%を採用する。これはFirmaLifeの許容範囲から採用する値であり、上流の固定配合を引用するものではない。この定義と同じ比率でTFIEのArc合金へStainless Steelレシピを追加する。正規Recipe IDは`tfie:arcfurnace/alloy/stainless_steel`、主入力はSteel Ingot5個、添加材はChromium Ingot2個とNickel Ingot1個、出力は`firmalife:metal/ingot/stainless_steel`8個、Blueprint modeは2、費用は204,800FE・400ticksとする。副産物は発生しない。IGの有無にかかわらずFirmaLife導入時だけ有効とし、素材の有効条件も適用する。
 
 上記以外のIG合金でも、既存TFIEの対応配合を優先する。対応配合がないものは、TFCMまたは既存の素材提供元に採用済みの合金定義がある場合、その条件へ整合させる。対応する既存定義がないIG固有合金は既存IGの処理を維持し、TFIEに新しい合金・流体・製法を追加しない。
 
@@ -2402,7 +2402,7 @@ Expected Result:
 | 2 | 対応環境と依存関係 |
 | 3 | 用語と共通条件 |
 | 4 | TFIEの登録物 |
-| 5 | 共通の出力温度と状態管理 |
+| 5 | 炉の出力と状態管理 |
 | 6 | 金属素材と形状 |
 | 7 | Metal Press |
 | 8 | Briquet製錬の全系列 |
@@ -2529,23 +2529,17 @@ Arc用Blueprintとmode ComponentのIDはTFIE 0.1.0の新規定義とする。そ
 
 Creative Tabの定義は[ModCreativeTabs](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/java/net/claustra01/tfie/common/ModCreativeTabs.java)を継承する。
 
-### 5. 共通の出力温度と状態管理
+### 5. 炉の出力と状態管理
 
 #### 金属出力の温度
 
-Arc Furnace、Blast Furnace、Improved Blast Furnace、Alloy Kilnが生成する、TFCの温度を保持する金属主出力を対象とする。生成温度を次式で定める。
-
-```text
-生成温度[℃] = 出力金属に登録された融点[℃] × 0.9
-```
-
-例えば融点1,535℃のRaw Iron Bloomは1,381.5℃で生成する。温度を整数へ丸めず、TFCの通常のHeat Componentへ設定する。熱容量と冷却は出力素材のTFC定義を使用し、出力欄にある間も冷却する。金属ではないInsulating Glass、Slag、木材、食材および確率副産物に、この規則による温度を付けない。常温加工であるMetal Pressにも一律の90%加熱を適用しない。
-
-同一アイテムでも温度を含むComponentが異なるスタックは合流しない。空き出力枠を使用し、空きがなければ待機する。既存スタックを再加熱したり、既存温度と新規温度を平均したりしない。採用した90%は、Ice and Fire TFC compatの融点2,000℃・生成温度1,800℃という関係を各金属へ一般化したものである。[温度値](https://github.com/lau-mods/IaFTFC/blob/c6bee8e29734515379e788620e6ec91401f71204/src/main/java/net/claustra01/iaftfc/metal/Dragonsteel.java)、[Heat Component処理](https://github.com/lau-mods/IaFTFC/blob/c6bee8e29734515379e788620e6ec91401f71204/src/main/java/net/claustra01/iaftfc/metal/DragonForgeHeat.java)
+Arc Furnace、Blast Furnace、Improved Blast Furnace、Alloy KilnとIGの金属精錬設備では、レシピが指定したアイテムを出力する。TFIEの標準金属出力は常温となる。
 
 #### 出力容量と確定処理
 
 本節の一括確定と出力待機は、Arc Furnace、Blast Furnace、Improved Blast Furnace、Alloy Kilnの内部出力へ適用する。Sawmillの剥皮・切断時の副産物排出と外部へのアイテム排出は、木材加工の章で定義するIEの段階別処理を維持する。
+
+温度を含むComponentが一致する出力スタックは、通常の上限まで合流する。既存の高温スタックは、TFCの通常処理で冷却する。
 
 対象炉では、1処理分の主出力と副産物を所定の出力欄へすべて配置することを、材料消費と排出を確定する条件とする。部分的な生成物だけを排出して残りを消失させない。所定枠が不足する場合は処理の進捗と未消費材料を保持して待機し、待機中に追加の材料・FEを消費しない。他の出力可能な処理は継続する。待機中の副産物再抽選、入力や出力の複製、Blueprintの消費を認めない。
 
@@ -2559,7 +2553,7 @@ Arcのレシピ再読込で開始済み処理のレシピが無効になった�
 
 TFIE 0.1.0の金属加工は、下表に列挙する金属と、その金属に実在する形状だけを対象とする。TFCが登録する形状はTFCのアイテムを、FirmaLife固有金属の既存形状はFirmaLifeのアイテムを、TFCM追加金属と追加形状はTFCMのアイテムを標準出力とする。IE固有の機械部品を金属素材の同義物として置換しない。
 
-TFCの基本形状を持つ金属は次の19種である。融点は基準データの値を示す。出力温度の計算には、そのワールドで出力金属に登録されている融点を用いる。
+TFCの基本形状を持つ金属は次の19種である。融点は基準データの値を示す。
 
 | 金属名 | 材料IDの末尾 | 基準融点℃ |
 |---|---|---:|
@@ -2727,7 +2721,7 @@ Molds Blueprintのクラフトは、Wrought Iron Plate 1個、Blue Dye 3個、Pa
 
 ### 8. Briquet製錬の全系列
 
-BriquetはTFCMの鉱石加工物であり、1個が回収金属100 mBに相当する。Arc Furnaceは次表のBriquet 1個から、対応する標準Ingot 1個を51,200 FE・100 ticksで生成する。添加材、Flux、Slagその他の副産物を要求・生成しない。Blueprint未装着時およびmode 1〜8で処理する。出力温度は出力金属の融点の90%とする。
+BriquetはTFCMの鉱石加工物であり、1個が回収金属100 mBに相当する。Arc Furnaceは次表のBriquet 1個から、対応する標準Ingot 1個を51,200 FE・100 ticksで生成する。添加材、Flux、Slagその他の副産物を要求・生成しない。Blueprint未装着時およびmode 1〜8で処理する。
 
 | 系列ID | 入力Briquet ID | 出力Ingot ID | 追加条件 |
 |---|---|---|---|
@@ -2807,7 +2801,7 @@ TFIE標準の鉱石製錬の入力はBriquetだけとする。IGの化学処理�
 | Andesite AlloyのZinc経路 | 1 | Loose Andesite 1個 | Zinc Nugget 1個 | 1 | 25,600 | 50 |
 | Andesite AlloyのTin経路 | 2 | Loose Andesite 1個 | Tin Nugget 1個 | 1 | 25,600 | 50 |
 
-金属合金は17種類、Andesite Alloyは2経路とする。HastelloyとStainless SteelはFirmaLifeのChromiumを使用するため、FirmaLife導入時だけ有効にする。各配合に追加のFlux、炭素材、Slag、確率副産物を設けない。出力には共通の90%温度を付与する。
+金属合金は17種類、Andesite Alloyは2経路とする。HastelloyとStainless SteelはFirmaLifeのChromiumを使用するため、FirmaLife導入時だけ有効にする。各配合に追加のFlux、炭素材、Slag、確率副産物を設けない。
 
 Andesite AlloyはLoose Andesite 1個とZincまたはTin Nugget 1個からIngot 1個を生成する。Tungsten Steel、Netherite、Signalum等について、上表にない合金製法をTFIEから追加しない。
 
@@ -2826,13 +2820,13 @@ Constantan、Electrum、Brass、Bronze、Rose Gold、Invarの費用は、IEに�
 | 主出力 | `tfc:metal/ingot/steel`1個を生成する。 |
 | 副産物 | `immersiveengineering:slag`1個を確定で生成する。 |
 | 費用 | 204,800FE・400ticksとする。 |
-| 出力温度 | Steelの融点の90%とする。Slagへ同じ温度を付けない。 |
+
 
 IE標準のIronからSteelへの経路をこの配合へ置き換える。Charcoal PowderをArc製鋼の添加材として認めない。高炉燃料としてのCharcoal許可とは別の条件である。[IE標準Steel](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/arcfurnace/steel.json)
 
 #### Insulating Glass
 
-`#c:glass_blocks`2個を主入力、`tfcm:metal/dust/wrought_iron`1個を添加材として、`immersiveengineering:insulating_glass`2個を51,200FE・100ticksで生成する。正規Recipe IDは`tfie:arcfurnace/insulating_glass`とする。非金属加工として扱い、Blueprint未装着時と全mode 1〜8で許可する。温度付与とSlag生成を行わない。
+`#c:glass_blocks`2個を主入力、`tfcm:metal/dust/wrought_iron`1個を添加材として、`immersiveengineering:insulating_glass`2個を51,200FE・100ticksで生成する。正規Recipe IDは`tfie:arcfurnace/insulating_glass`とする。非金属加工として扱い、Blueprint未装着時と全mode 1〜8で許可する。Slagを生成しない。
 
 Wrought Iron DustはTFCMのQuernでWrought Iron Ingot1個から1個を得る。TFIEはWrought Iron IngotからDustへのCrusherレシピを追加せず、DustからIngotへのArc製錬も追加しない。[Quern製法](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/generated/resources/data/tfcm/recipe/quern/metal/dust/wrought_iron.json)、[IE Insulating Glass](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/arcfurnace/insulating_glass.json)
 
@@ -2902,13 +2896,13 @@ Blueprintの挿入・交換・取り外しは随時認める。変更を新規�
 
 IE標準のArc JSONには非消費Blueprint入力の概念がないため、通常の材料としてBlueprintを登録して消費させる方式を採用しない。添加材の個数0を指定して存在条件の代用にもしない。TFIEでBlueprintの状態確認とmodeによる限定照合を実装する。[ArcFurnaceRecipe](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/api/java/blusunrize/immersiveengineering/api/crafting/ArcFurnaceRecipe.java)
 
-削除・置換台帳で明示したRecipe IDとArc Recycling以外は、IE標準形式 `immersiveengineering:arc_furnace` を使用する他Mod・データパックのレシピを無効化しない。標準形式のレシピはBlueprint不要で、主入力・添加材が一致すれば処理し、金属出力には第5章の温度処理を適用する。TFIEのmode付き候補を選択した場合はその添加材を待ち、標準配合へ切り替えない。TFIEのmode 0配合が成立する場合もそちらを優先し、それ以外は一致するIE標準配合を使用する。標準形式の候補同士にはTFIEのmode重複判定を適用しない。
+削除・置換台帳で明示したRecipe IDとArc Recycling以外は、IE標準形式 `immersiveengineering:arc_furnace` を使用する他Mod・データパックのレシピを無効化しない。標準形式のレシピはBlueprint不要で、主入力・添加材が一致すれば処理する。TFIEのmode付き候補を選択した場合はその添加材を待ち、標準配合へ切り替えない。TFIEのmode 0配合が成立する場合もそちらを優先し、それ以外は一致するIE標準配合を使用する。標準形式の候補同士にはTFIEのmode重複判定を適用しない。
 
 ### 11. Blast FurnaceとImproved Blast Furnace
 
 両設備を通常プレイで製作・形成・運用する。受け入れる製錬材料は、Hematite、Magnetite、LimoniteのBriquetの3種類だけとする。各1個から`tfc:raw_iron_bloom`1個を生成し、SlagやPig Ironを出力しない。入力IDはBriquet全系列表に示す。正規Recipe IDは`tfie:blastfurnace/briquet/hematite`、`tfie:blastfurnace/briquet/magnetite`、`tfie:blastfurnace/briquet/limonite`とする。
 
-Raw Iron Bloomは1個100mB、基準融点1,535℃、生成温度1,381.5℃とする。Raw Iron BloomからRefined Iron Bloom、続いてWrought Iron Ingotへ至るTFC金床加工を維持する。BriquetをArcへ入れた場合のCast Iron出力と区別する。[Raw Iron Bloomの金属量と融点](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/generated/resources/data/tfc/recipe/heating/raw_iron_bloom.json)、[Refined Iron Bloom](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/generated/resources/data/tfc/recipe/anvil/refined_iron_bloom.json)、[Wrought Iron](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/generated/resources/data/tfc/recipe/anvil/metal/ingot/wrought_iron.json)
+Raw Iron Bloomは1個100mB、基準融点1,535℃とする。Raw Iron BloomからRefined Iron Bloom、続いてWrought Iron Ingotへ至るTFC金床加工を維持する。BriquetをArcへ入れた場合のCast Iron出力と区別する。[Raw Iron Bloomの金属量と融点](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/generated/resources/data/tfc/recipe/heating/raw_iron_bloom.json)、[Refined Iron Bloom](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/generated/resources/data/tfc/recipe/anvil/refined_iron_bloom.json)、[Wrought Iron](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/generated/resources/data/tfc/recipe/anvil/metal/ingot/wrought_iron.json)
 
 基礎時間は1個当たり1,200ticksとする。Improved Blast Furnaceの予熱器による加速と、IEの通常の搬入出・進行規則を維持する。通常高炉の1,200ticksを改良高炉でも必ず同じ実経過時間とする制約は設けない。
 
@@ -2937,9 +2931,9 @@ Coke Block、Charcoal Blockおよびその他の燃料をIE高炉へ追加しな
 | Andesite Alloy | Loose Andesite1個 | Zinc Nugget1個 | 1 |
 | Andesite Alloy | Loose Andesite1個 | Tin Nugget1個 | 1 |
 
-正規Recipe IDは`tfie:alloysmelter/M`とする。Andesite Alloyの末尾は`andesite_alloy_from_zinc`と`andesite_alloy_from_tin`に分ける。金属主出力へ融点の90%を付与し、通常冷却と異温度非合流を適用する。
+正規Recipe IDは`tfie:alloysmelter/M`とする。Andesite Alloyの末尾は`andesite_alloy_from_zinc`と`andesite_alloy_from_tin`に分ける。
 
-非金属加工として、`#c:glass_blocks`2個と`tfcm:metal/dust/wrought_iron`1個から`immersiveengineering:insulating_glass`2個を200ticksで生成する。正規Recipe IDは`tfie:alloysmelter/insulating_glass`とする。この出力は加熱しない。
+非金属加工として、`#c:glass_blocks`2個と`tfcm:metal/dust/wrought_iron`1個から`immersiveengineering:insulating_glass`2個を200ticksで生成する。正規Recipe IDは`tfie:alloysmelter/insulating_glass`とする。
 
 同じ入力に対するIE標準の別比率を残さず、上表へ置き換える。Rose GoldとManyullynの標準経路を無効化し、Sterling Silver、Osmiridiumおよび3成分以上の合金は追加しない。IEが直前の一致レシピを再利用する場合も、異なる配合を選ぶ競合が残らないことを要求する。[IE AlloyRecipe](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/api/java/blusunrize/immersiveengineering/api/crafting/AlloyRecipe.java)、[時間の既定値](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/main/java/blusunrize/immersiveengineering/common/crafting/serializers/AlloyRecipeSerializer.java)
 
@@ -3070,7 +3064,7 @@ TFIE独自の溶接レシピは追加しない。Double IngotやDouble Sheetの�
 
 入力にTFC Heatが登録されている場合、操作時の温度がその材料の`workingTemperature`以上であることを要求する。材料が冷えて条件を満たさなくなった場合は、その操作を受け付けず、再加熱を要する。TFIEが独立した共通温度を設定することはなく、TFC/TFCMの材料別熱データを使用する。入力にHeatがないレシピへ、TFIEから新たな温度条件を加えない。
 
-完成品にもHeatがある場合、TFCの`setTemperatureIfWarmer`により入力温度を引き継ぐ。完成品が既にそれ以上の温度を持つ場合は下げず、完成品にHeatがなければこの転記を行わない。Arc Furnace、高炉、Alloy Kilnの金属出力に適用する「融点の90%」を、金床出力には適用しない。
+完成品にもHeatがある場合、TFCの`setTemperatureIfWarmer`により入力温度を引き継ぐ。完成品が既にそれ以上の温度を持つ場合は下げず、完成品にHeatがなければこの転記を行わない。
 
 根拠は[温度条件](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/component/heat/IHeatView.java)と[金床の操作・熱の引継ぎ](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/blockentities/AnvilBlockEntity.java)である。
 
@@ -4104,7 +4098,7 @@ IE ManualのカテゴリIDを `tfie:tfc_ie_changes`、TFC Field Guideのカテ�
 
 IE Manualから設定値を参照するキー `crucibleExternalHeaterFEPerTick` と `crucibleExternalHeaterTemperature` は、実際のサーバー設定値を返す。未知の参照キーを実数値として表示しない。Hempの説明では、栽培時の気温・水分と、野生生成時の気温・地下水を区別する。
 
-TFIE 0.1.0のガイドには、Arc用Blueprintの8mode・主入力への配置・非消費・配合表・未装着時の基本加工、Briquetを使う標準製錬とF-032のIG終端精錬例外、Wrought IronからSteelへの製造、出力温度90%、高炉とAlloy Kilnの有効化、Metal Pressの4形状を反映する。製作・形成を禁止していた高炉・合金窯の説明は残さない。Optional連携の説明は導入状態と一致させる。根拠は[IE Manual登録](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/assets/immersiveengineering/manual/autoload.json)、[TFCカテゴリ](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/assets/tfc/patchouli_books/field_guide/en_us/categories/tfc_ie_changes.json)、[設定値の表示連携](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/java/net/claustra01/tfie/client/ClientEvents.java)である。
+TFIE 0.1.0のガイドには、Arc用Blueprintの8mode・主入力への配置・非消費・配合表・未装着時の基本加工、Briquetを使う標準製錬とF-032のIG終端精錬例外、Wrought IronからSteelへの製造、高炉とAlloy Kilnの有効化、Metal Pressの4形状を反映する。製作・形成を禁止していた高炉・合金窯の説明は残さない。Optional連携の説明は導入状態と一致させる。根拠は[IE Manual登録](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/assets/immersiveengineering/manual/autoload.json)、[TFCカテゴリ](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/assets/tfc/patchouli_books/field_guide/en_us/categories/tfc_ie_changes.json)、[設定値の表示連携](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/java/net/claustra01/tfie/client/ClientEvents.java)である。
 
 ### 33. 削除・置換するレシピの台帳
 
@@ -4320,7 +4314,7 @@ IE ManualとTFC Field Guideには、本書の対象素材、形成構造、製�
 | Crusherの鉱石処理 | TFCM側だけへ委ね、IEの迂回レシピを削除する。TFIEから鉱石処理を重複追加しない。 |
 | Arcの鉱石製錬 | Briquetだけを標準入力とし、F-032のIG終端精錬例外を適用する。鉄3系列はCast Ironを出力する。原鉱石・Raw Ore・Dust等の標準処理とArc Recyclingを無効化する。 |
 | Arcの合金とSteel | 固定8modeの非消費Blueprintを主入力へ置く。主入力と添加材の割当を維持したまま競合を解消する。Wrought IronからSteelへの専用配合を用いる。 |
-| 炉の出力温度 | 出力金属の融点の90%を付与し、異温度スタックを合流しない。容量不足時に生成物を失わず、待機中の追加消費を行わない。 |
+| 炉の出力 | 金属は常温で生成する。Componentが異なるスタックは合流しない。容量不足時に生成物を失わず、待機中の追加消費を行わない。 |
 | 高炉とAlloy Kiln | 建材の通常クラフト、形成、通常プレイでの運用を有効にする。高炉は鉄BriquetからRaw Iron Bloomだけを出力し、Alloy Kilnは指定7合金レシピとInsulating Glassを扱う。 |
 | ドリルヘッド | Invar、Titanium、Netherite、Tungsten Steelの4種を追加する。Iron Headの修理材をWrought Ironへ限定する。 |
 | 一般クラフト | 指定するIron入力をWrought Ironへ限定し、IE Crafting TableをTreated Lumberで製作する。Components Blueprint・Fluorescent Tubeの標準材料は維持し、TFC Bucketの追加経路を設けない。 |
@@ -4365,8 +4359,8 @@ FirmaLifeの採用6件は、3.0.16の直前の更新で追加された機能だ�
 | Blueprintの操作 | 右クリックで1から8を順に循環し、8の次は1へ戻る。炉を開く操作ではmodeを変更しない。専用GUI・専用スロットを作らない。 |
 | Blueprintの非消費 | 通常処理、並列処理、出力待機、再起動、解体の各状態でBlueprintを材料消費しない。自動搬入と2枚目の投入を拒否する。外部操作による複数枚・不正modeでは新規処理を停止する。 |
 | 予約と切替 | 同じ材料数量を複数処理へ予約しない。Blueprint変更後も開始済み処理を元の配合で扱い、新規開始分だけへ変更を適用する。 |
-| 熱 | 金属出力が登録融点の90%を持ち、時間経過で冷却する。温度の異なる既存出力へ合流せず、再加熱・平均化しない。 |
-| 加熱炉の出力待機 | 主出力と副産物がすべて収まるまで待機する。出力の一部消失、二重消費、追加FE、副産物の再抽選を生じさせない。Sawmillには段階別排出を適用する。 |
+| 温度 | 金属出力は常温となる。既存の高温スタックは通常どおり冷却する。 |
+| 炉の出力待機 | 主出力と副産物がすべて収まるまで待機する。出力の一部消失、二重消費、追加FE、副産物の再抽選を生じさせない。Sawmillには段階別排出を適用する。 |
 | Arcの保存 | チャンク再読込とサーバー再起動の前後でmode、進捗、予約、入力、出力、温度、待機状態が一致する。 |
 | Coke Oven | 空出力・原料16個からCoke16個とCreosote8,000mBを6,000ticksで得る。Coke60個の欄には最大4個だけを追加する。液体残量500mB未満では開始しない。 |
 | 高炉 | 鉄Briquet3系列以外を製錬しない。単体CokeとCharcoalだけを燃料とし、Raw Iron Bloomだけを出力する。 |
@@ -4401,7 +4395,6 @@ FirmaLifeの採用6件は、3.0.16の直前の更新で追加された機能だ�
 | [TFC Overdims](https://github.com/lau-mods/TFC-Overdims/tree/d01a4b088802a7dcac9f81b5d601ecf07a15ac62) | 0.1.5 Beta、`d01a4b088802a7dcac9f81b5d601ecf07a15ac62` | Crimson・WarpedのIDとLumber数量を確認する。 |
 | [Advanced TFC Tech Unofficial](https://github.com/HermitOwO/AdvancedTFCTech/tree/911df3cb4821324c3565d0d0cc59ea14dadd2c52) | 3.3、`911df3cb4821324c3565d0d0cc59ea14dadd2c52` | Grist MillとPower Loomの構造・形成起点を確認する。 |
 | [TFC-IE Crossover](https://github.com/NMagpie/TFC-IE-Crossover/tree/41eb5d40bdd9e97152cd400decce4c04f746b902) | 2.1.3、`41eb5d40bdd9e97152cd400decce4c04f746b902` | 継承レシピとの比較と、High Carbon SteelのSlag復元を確認する。 |
-| [Ice and Fire TFC compat](https://github.com/lau-mods/IaFTFC/tree/c6bee8e29734515379e788620e6ec91401f71204) | 0.1.4、`c6bee8e29734515379e788620e6ec91401f71204` | 90%温度と通常Heat Componentの採用元を確認する。 |
 
 本書をTFIE 0.1.0の仕様定義とする。機能の採否に関する未決事項は残さない。今後の仕様変更は、対象機能、変更前後の入出力・数量・条件、既存ワールドへの影響を明示した変更として扱う。
 
@@ -4421,7 +4414,7 @@ TFIEの公開リポジトリは`https://github.com/lau-mods/TFIE`とする。仕
 
 第37章の固定参照版は数値と挙動の照合に使用する。上流の既定ブランチのHEADを、この固定参照版と同一とみなさない。将来版への対応では実際に使用した版と差分を記録する。数値や対象集合は本書を採用値とし、上流の標準値と違うことだけを理由に元へ戻さない。通常API、公開拡張点、Mixin等の選択は対象版のコードで確認し、必要な範囲だけへ変更を限定する。
 
-本書で定義したレシピとデータは原則としてJSON資源を使用し、既存のMinecraft・NeoForge・TFC・IEの機構を優先する。非消費Blueprint、予約、熱出力、動的Recycling無効化など、通常JSONだけでは仕様を満たさない接続点には必要なコードを実装する。Blueprintを通常の消費Ingredientにする、添加材数0で代用する、候補の登録順をmodeとみなす実装を行わない。
+本書で定義したレシピとデータは原則としてJSON資源を使用し、既存のMinecraft・NeoForge・TFC・IEの機構を優先する。非消費Blueprint、予約、出力容量の確定、動的Recycling無効化など、通常JSONだけでは仕様を満たさない接続点には必要なコードを実装する。Blueprintを通常の消費Ingredientにする、添加材数0で代用する、候補の登録順をmodeとみなす実装を行わない。
 
 既存ソース、テクスチャ等を使用する場合は、その配布条件と必要な権利表示を維持する。参照用リポジトリのコードをTFIEの依存関係として追加する必要はない。とくにAFCとOverdimsの資料参照は、本番依存宣言への追加を意味しない。
 

@@ -15,6 +15,7 @@ import com.igteam.immersivegeology.common.block.multiblocks.logic.BloomeryLogic;
 import com.igteam.immersivegeology.common.block.multiblocks.recipe.BloomeryRecipe;
 import net.claustra01.tfie.TFIE;
 import net.claustra01.tfie.compat.ig.IGCatalog;
+import net.dries007.tfc.common.component.heat.HeatCapability;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -107,6 +108,7 @@ public final class IGMachineGameTests
                 machine.helper().tickServer();
             ItemStack result = inventory.extractItem(2, 1, false);
             helper.assertTrue(result.is(item(batch.ingot()).getItem()) && result.getCount() == 1
+                            && HeatCapability.getTemperature(result) == 0
                             && inventory.getStackInSlot(0).isEmpty() && inventory.getStackInSlot(2).isEmpty(),
                     "Crude Bloomery must produce one " + batch.ingot());
         }

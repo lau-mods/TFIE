@@ -7,7 +7,7 @@ import blusunrize.immersiveengineering.common.blocks.multiblocks.logic.arcfurnac
 import blusunrize.immersiveengineering.common.blocks.multiblocks.process.MultiblockProcess;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.process.ProcessContext;
 import net.claustra01.tfie.common.arc.ArcFurnaceProcessSnapshotAccess;
-import net.claustra01.tfie.common.heat.FurnaceOutputCapacity;
+import net.claustra01.tfie.common.multiblock.FurnaceOutputCapacity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;

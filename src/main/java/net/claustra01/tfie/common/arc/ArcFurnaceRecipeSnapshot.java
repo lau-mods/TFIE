@@ -4,7 +4,6 @@ import blusunrize.immersiveengineering.api.crafting.ArcFurnaceRecipe;
 import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
 import blusunrize.immersiveengineering.api.crafting.StackWithChance;
 import net.claustra01.tfie.common.recipes.ModeAwareArcFurnaceRecipe;
-import net.dries007.tfc.common.component.TFCComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 
@@ -40,9 +39,7 @@ public final class ArcFurnaceRecipeSnapshot
     {
         if(stack.isEmpty())
             return "empty";
-        ItemStack snapshotStack = stack.copy();
-        snapshotStack.remove(TFCComponents.HEAT);
         return BuiltInRegistries.ITEM.getKey(stack.getItem()) + "*" + stack.getCount()
-                + snapshotStack.getComponentsPatch();
+                + stack.getComponentsPatch();
     }
 }

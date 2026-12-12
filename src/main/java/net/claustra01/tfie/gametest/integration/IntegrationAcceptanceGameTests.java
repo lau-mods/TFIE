@@ -8,8 +8,7 @@ import net.claustra01.tfie.TFIE;
 import net.claustra01.tfie.common.ModDataComponents;
 import net.claustra01.tfie.common.ModItems;
 import net.claustra01.tfie.common.arc.ArcFurnaceRecipeSelection;
-import net.claustra01.tfie.common.heat.FurnaceOutputCapacity;
-import net.claustra01.tfie.common.heat.FurnaceOutputHeat;
+import net.claustra01.tfie.common.multiblock.FurnaceOutputCapacity;
 import net.claustra01.tfie.common.recipes.ModeAwareArcFurnaceRecipe;
 import net.claustra01.tfie.gametest.GameTestConfig;
 import net.claustra01.tfie.gametest.metal.ExpectedMetals;
@@ -347,16 +346,12 @@ public final class IntegrationAcceptanceGameTests
 
         ItemStack cold = item("tfc:metal/ingot/copper");
         ItemStack hot = cold.copy();
-        HeatCapability.setTemperature(cold, 700);
-        FurnaceOutputHeat.apply(hot);
-        helper.assertTrue(Math.abs(HeatCapability.getTemperature(hot) - 972) < 0.01
-                        && !ItemStack.isSameItemSameComponents(cold, hot),
-                "Arc metal output must use 90% melting heat without merging unlike temperatures");
+        HeatCapability.setTemperature(hot, 700);
         ItemStackHandler full = new ItemStackHandler(2);
-        full.setStackInSlot(0, cold);
+        full.setStackInSlot(0, hot);
         full.setStackInSlot(1, itemWithCount("minecraft:cobblestone", 64));
-        helper.assertTrue(!FurnaceOutputCapacity.canFitAll(full, new int[]{0, 1}, List.of(hot)),
-                "A completed Arc output must wait until the full heated stack can fit");
+        helper.assertTrue(!FurnaceOutputCapacity.canFitAll(full, new int[]{0, 1}, List.of(cold)),
+                "A completed Arc output must wait when only an incompatible stack has space");
         helper.succeed();
     }
 

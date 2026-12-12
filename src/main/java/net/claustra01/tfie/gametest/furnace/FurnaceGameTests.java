@@ -45,8 +45,7 @@ import net.claustra01.tfie.common.ModDataComponents;
 import net.claustra01.tfie.common.ModItems;
 import net.claustra01.tfie.common.arc.ArcFurnaceRecipeSelection;
 import net.claustra01.tfie.common.arc.ArcFurnaceRecipeLookup;
-import net.claustra01.tfie.common.heat.FurnaceOutputCapacity;
-import net.claustra01.tfie.common.heat.FurnaceOutputHeat;
+import net.claustra01.tfie.common.multiblock.FurnaceOutputCapacity;
 import net.claustra01.tfie.common.recipes.ModeAwareArcFurnaceRecipe;
 import net.claustra01.tfie.compat.ig.IGCatalog;
 import net.claustra01.tfie.gametest.GameTestConfig;
@@ -187,51 +186,24 @@ public final class FurnaceGameTests
     }
 
     @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID)
-    public static void furnace_output_heat_and_capacity(GameTestHelper helper)
+    public static void furnace_output_capacity(GameTestHelper helper)
     {
-        ItemStack bloom = item("tfc:raw_iron_bloom");
-        FurnaceOutputHeat.apply(bloom);
-        helper.assertTrue(Math.abs(HeatCapability.getTemperature(bloom) - 1381.5f) < 0.01f,
-                "Raw Iron Bloom must be created at exactly 90% of 1535 C");
-        ItemStack copper = item("tfc:metal/ingot/copper");
-        FurnaceOutputHeat.apply(copper);
-        helper.assertTrue(Math.abs(HeatCapability.getTemperature(copper) - 972f) < 0.01f,
-                "Furnace output heat must use the loaded metal Heat Definition");
-        if(ModList.get().isLoaded("firmalife"))
-        {
-            ItemStack chromium = item("firmalife:metal/ingot/chromium");
-            FurnaceOutputHeat.apply(chromium);
-            helper.assertTrue(Math.abs(HeatCapability.getTemperature(chromium) - 1125f) < 0.01f,
-                    "Chromium must use FirmaLife's registered 1250 C melting point");
-        }
-        ItemStack slag = item("immersiveengineering:slag");
-        FurnaceOutputHeat.apply(slag);
-        helper.assertTrue(HeatCapability.getTemperature(slag) == 0,
-                "Slag must not receive furnace output heat");
-        ItemStack glass = item("immersiveengineering:insulating_glass");
-        FurnaceOutputHeat.apply(glass);
-        helper.assertTrue(HeatCapability.getTemperature(glass) == 0,
-                "Insulating Glass must not receive furnace output heat");
-
         ItemStack cold = item("tfc:metal/ingot/copper");
         ItemStack hot = cold.copy();
-        HeatCapability.setTemperature(cold, 700);
         HeatCapability.setTemperature(hot, 900);
         helper.assertTrue(!ItemStack.isSameItemSameComponents(cold, hot),
                 "Different Heat components must not merge");
         ItemStackHandler outputs = new ItemStackHandler(2);
-        outputs.setStackInSlot(0, cold);
-        helper.assertTrue(FurnaceOutputCapacity.canFitAll(outputs, new int[]{0, 1}, List.of(hot)),
+        outputs.setStackInSlot(0, hot);
+        helper.assertTrue(FurnaceOutputCapacity.canFitAll(outputs, new int[]{0, 1}, List.of(cold)),
                 "A differently heated output must use an empty slot");
         outputs.setStackInSlot(1, itemWithCount("minecraft:cobblestone", 64));
-        helper.assertTrue(!FurnaceOutputCapacity.canFitAll(outputs, new int[]{0, 1}, List.of(hot)),
+        helper.assertTrue(!FurnaceOutputCapacity.canFitAll(outputs, new int[]{0, 1}, List.of(cold)),
                 "A differently heated output must wait when every output slot is occupied");
 
         ItemStackHandler aggregate = new ItemStackHandler(1);
         ItemStack first = itemWithCount("tfc:metal/ingot/copper", 40);
         ItemStack second = itemWithCount("tfc:metal/ingot/gold", 40);
-        FurnaceOutputHeat.apply(first);
-        FurnaceOutputHeat.apply(second);
         helper.assertTrue(!FurnaceOutputCapacity.canFitAll(aggregate, new int[]{0}, List.of(first, second)),
                 "All outputs must fit together before a furnace process commits");
         ItemStackHandler designated = new ItemStackHandler(26);
@@ -251,7 +223,7 @@ public final class FurnaceGameTests
                         item("immersiveengineering:slag")),
                 "Normal Arc slots must not count as capacity for Slag");
 
-        ItemStack arcOutput = assertArcCommitAndWaiting(helper);
+        assertArcCommitAndWaiting(helper);
         for(String ore : new String[]{"hematite", "magnetite", "limonite"})
             if(optionalRecipe(helper, "tfie:blastfurnace/briquet/" + ore) != null)
             {
@@ -264,12 +236,7 @@ public final class FurnaceGameTests
         helper.assertTrue(HeatCapability.getTemperature(pressed) == 0,
                 "Metal Press outputs must not receive furnace output heat");
 
-        float createdTemperature = HeatCapability.getTemperature(arcOutput);
-        helper.runAfterDelay(40, () -> {
-            helper.assertTrue(HeatCapability.getTemperature(arcOutput) < createdTemperature,
-                    "Furnace metal output must cool through TFC's normal Heat Component");
-            helper.succeed();
-        });
+        helper.succeed();
     }
 
     @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID, timeoutTicks = 200)
@@ -315,10 +282,9 @@ public final class FurnaceGameTests
         arc.helper().tickServer();
         ItemStack arcOutput = arcState.getInventory().getStackInSlot(17);
         helper.assertTrue(arcOutput.is(item("tfc:metal/ingot/cast_iron").getItem())
-                        && Math.abs(HeatCapability.getTemperature(arcOutput)
-                        - HeatCapability.getDefinition(arcOutput).forgingTemperature() / 0.6f * 0.9f) < 0.01f
+                        && HeatCapability.getTemperature(arcOutput) == 0
                         && HeatCapability.getTemperature(arcState.getInventory().getStackInSlot(16)) == 700,
-                "A formed Arc must commit one 90%-temperature output into a separate free slot");
+                "A formed Arc must commit one unheated output into a separate free slot");
         FormedMachine<BlastFurnaceLogic.State> blast = form(helper, new BlastFurnaceMultiblock(),
                 new BlockPos(8, 2, 1), new BlockPos(1, 1, 2), new BlockPos(1, 1, 1));
         runBlastFurnace(helper, blast.state().getInventory(), blast.state().getInventory(),
@@ -352,14 +318,7 @@ public final class FurnaceGameTests
                 "A real Metal Press process must leave its metal output unheated: "
                         + HeatCapability.getTemperature(pressed));
 
-        float createdTemperature = HeatCapability.getTemperature(arcOutput);
-        helper.runAfterDelay(40, () ->
-        {
-            helper.assertTrue(HeatCapability.getTemperature(arcState.getInventory().getStackInSlot(17))
-                            < createdTemperature,
-                    "A heated output must cool while it remains in the formed Arc inventory");
-            helper.succeed();
-        });
+        helper.succeed();
     }
 
     @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID, timeoutTicks = 200)
@@ -574,19 +533,12 @@ public final class FurnaceGameTests
                         ore + " did not start in Blueprint mode " + mode);
                 ArcFurnaceLogic.State processed = completeArcProcess(helper, selected, mode, input.copy(), List.of());
                 ItemStack processedOutput = processed.getInventory().getStackInSlot(16);
-                float expectedTemperature = HeatCapability.getDefinition(processedOutput)
-                        .forgingTemperature() / 0.6f * 0.9f;
                 helper.assertTrue(processed.getInventory().getStackInSlot(0).isEmpty()
                                 && processedOutput.is(item(expected.output).getItem())
                                 && processedOutput.getCount() == 1
-                                && Math.abs(HeatCapability.getTemperature(processedOutput)
-                                - expectedTemperature) < 0.01f,
-                        ore + " did not complete at exactly 90% melting temperature in Blueprint mode " + mode);
+                                && HeatCapability.getTemperature(processedOutput) == 0,
+                        ore + " did not complete without added heat in Blueprint mode " + mode);
             }
-            ItemStack heated = output.copy();
-            FurnaceOutputHeat.apply(heated);
-            helper.assertTrue(HeatCapability.getTemperature(heated) > 0,
-                    ore + " output must receive its registered 90% metal heat");
         }
         for(String excluded : new String[]{"cinnabar", "cryolite", "graphite", "sulfur"})
             helper.assertTrue(optionalRecipe(helper, "tfie:arcfurnace/briquet/" + excluded) == null,
@@ -663,8 +615,8 @@ public final class FurnaceGameTests
             helper.assertTrue(processed.getInventory().getStackInSlot(0).isEmpty()
                             && processedOutput.is(item(expectedArcOutput(expected.path)).getItem())
                             && processedOutput.getCount() == expected.outputCount
-                            && HeatCapability.getTemperature(processedOutput) > 0,
-                    expected.path + " did not consume its exact inputs and commit its heated output");
+                            && HeatCapability.getTemperature(processedOutput) == 0,
+                    expected.path + " did not consume its exact inputs and commit its unheated output");
         }
         ModeAwareArcFurnaceRecipe steel = recipe(helper, "tfie:arcfurnace/steel",
                 ModeAwareArcFurnaceRecipe.class);
@@ -680,7 +632,7 @@ public final class FurnaceGameTests
                         .is(item("tfc:metal/ingot/steel").getItem())
                         && processedSteel.getInventory().getStackInSlot(22)
                         .is(item("immersiveengineering:slag").getItem()),
-                "Steel processing must commit its heated Ingot and dedicated Slag output");
+                "Steel processing must commit its Ingot and dedicated Slag output");
         ModeAwareArcFurnaceRecipe glass = recipe(helper, "tfie:arcfurnace/insulating_glass",
                 ModeAwareArcFurnaceRecipe.class);
         helper.assertTrue(glass.mode() == 0 && glass.input.getCount() == 2 && glass.additives.size() == 1
@@ -788,8 +740,8 @@ public final class FurnaceGameTests
                         item("tfc:metal/ingot/nickel")));
         ItemStack output = stainless.getInventory().getStackInSlot(16);
         helper.assertTrue(output.is(item("firmalife:metal/ingot/stainless_steel").getItem())
-                        && output.getCount() == 8 && HeatCapability.getTemperature(output) > 0,
-                "Stainless Steel must consume Steel 5, Chromium 2 and Nickel 1 for eight heated Ingots");
+                        && output.getCount() == 8 && HeatCapability.getTemperature(output) == 0,
+                "Stainless Steel must consume Steel 5, Chromium 2 and Nickel 1 for eight unheated Ingots");
         helper.succeed();
     }
 
@@ -1312,10 +1264,10 @@ public final class FurnaceGameTests
                         dirt.copy(), List.of(stick.copy()));
                 ItemStack standardOutput = standardProcess.getInventory().getStackInSlot(16);
                 helper.assertTrue(standardOutput.is(item("tfc:metal/ingot/copper").getItem())
-                                && HeatCapability.getTemperature(standardOutput) > 0
+                                && HeatCapability.getTemperature(standardOutput) == 0
                                 && standardProcess.getInventory().getStackInSlot(0).isEmpty()
                                 && standardProcess.getInventory().getStackInSlot(12).isEmpty(),
-                        "A saved IE-format process must complete with heated output and consume its inputs");
+                        "A saved IE-format process must complete with unheated output and consume its inputs");
                 Set<ResourceLocation> reloadedArcRecipes = ArcFurnaceRecipeLookup.recipes(helper.getLevel())
                         .stream().map(RecipeHolder::id).collect(Collectors.toSet());
                 Set<ResourceLocation> addedRecipes = new HashSet<>(reloadedArcRecipes);
@@ -1627,7 +1579,7 @@ public final class FurnaceGameTests
         return GameTestConfig.disabledMaterials();
     }
 
-    private static ItemStack assertArcCommitAndWaiting(GameTestHelper helper)
+    private static void assertArcCommitAndWaiting(GameTestHelper helper)
     {
         ArcFurnaceLogic logic = new ArcFurnaceLogic();
         TestInitialContext<ArcFurnaceLogic.State> initial = new TestInitialContext<>(helper.getLevel());
@@ -1679,14 +1631,13 @@ public final class FurnaceGameTests
         logic.tickServer(context);
         ItemStack output = state.getInventory().getStackInSlot(16);
         helper.assertTrue(output.is(item("tfc:metal/ingot/steel").getItem()) && output.getCount() == 1
-                        && HeatCapability.getTemperature(output) > 0
+                        && HeatCapability.getTemperature(output) == 0
                         && state.getInventory().getStackInSlot(22).is(item("immersiveengineering:slag").getItem())
                         && state.getInventory().getStackInSlot(22).getCount() == 1
                         && state.getInventory().getStackInSlot(0).isEmpty()
                         && state.getInventory().getStackInSlot(12).isEmpty()
                         && state.getInventory().getStackInSlot(1).is(ModItems.ARC_FURNACE_BLUEPRINT.get()),
-                "Arc Steel must commit its heated output and Slag exactly once without consuming the Blueprint");
-        return output;
+                "Arc Steel must commit its unheated output and Slag exactly once without consuming the Blueprint");
     }
 
     private static void assertBlastFurnaceProcessing(GameTestHelper helper, boolean improved, String ore)
@@ -1751,22 +1702,19 @@ public final class FurnaceGameTests
         ItemStack output = inventory.getStackInSlot(2);
         helper.assertTrue(inventory.getStackInSlot(0).isEmpty()
                         && output.is(item("tfc:raw_iron_bloom").getItem()) && output.getCount() == 1
-                        && Math.abs(HeatCapability.getTemperature(output) - 1381.5f) < 0.01f
+                        && HeatCapability.getTemperature(output) == 0
                         && inventory.getStackInSlot(3).isEmpty(),
-                label + " must commit one 1381.5 C Raw Iron Bloom without Slag: input="
+                label + " must commit one unheated Raw Iron Bloom without Slag: input="
                         + inventory.getStackInSlot(0) + ", output=" + output + ", temperature="
                         + HeatCapability.getTemperature(output) + ", slag=" + inventory.getStackInSlot(3));
         helper.assertTrue(input.insertItem(0, item("tfcm:ore_processing/briquet/" + ore), false).isEmpty(),
                 label + " must accept another Briquet through its input handler");
         tick.run();
         view.set(FurnaceHandler.StateView.CURRENT_PROCESS, 1);
-        ItemStack matchingOutput = item("tfc:raw_iron_bloom");
-        FurnaceOutputHeat.apply(matchingOutput);
-        inventory.setStackInSlot(2, matchingOutput);
         tick.run();
         helper.assertTrue(inventory.getStackInSlot(0).isEmpty()
                         && inventory.getStackInSlot(2).getCount() == 2,
-                label + " must merge output with the same Heat Component within the stack limit");
+                label + " must merge output with the previous unheated output within the stack limit");
     }
 
     private static void assertBloomRefiningInAnvils(GameTestHelper helper)
@@ -1827,10 +1775,10 @@ public final class FurnaceGameTests
         logic.tickServer(context);
         ItemStack output = state.getInventory().getStackInSlot(3);
         helper.assertTrue(output.is(item("tfc:metal/ingot/brass").getItem()) && output.getCount() == 10
-                        && HeatCapability.getTemperature(output) > 0
+                        && HeatCapability.getTemperature(output) == 0
                         && state.getInventory().getStackInSlot(0).isEmpty()
                         && state.getInventory().getStackInSlot(1).isEmpty(),
-                "Alloy Kiln must use ordinary furnace fuel and commit heated Brass once");
+                "Alloy Kiln must use ordinary furnace fuel and commit unheated Brass once");
 
         state.getInventory().setStackInSlot(0, itemWithCount("minecraft:glass", 2));
         state.getInventory().setStackInSlot(1, item("tfcm:metal/dust/wrought_iron"));
@@ -1865,9 +1813,8 @@ public final class FurnaceGameTests
         tick.run();
         ItemStack output = state.getInventory().getStackInSlot(3);
         helper.assertTrue(output.is(item("tfc:metal/ingot/brass").getItem()) && output.getCount() == 10
-                        && Math.abs(HeatCapability.getTemperature(output)
-                        - HeatCapability.getDefinition(output).forgingTemperature() / 0.6f * 0.9f) < 0.01f,
-                "A formed Alloy Kiln must commit one heated Brass batch exactly once");
+                        && HeatCapability.getTemperature(output) == 0,
+                "A formed Alloy Kiln must commit one unheated Brass batch exactly once");
     }
 
     private static ItemStack completeAlloyProcess(GameTestHelper helper, AlloyExpected row)
@@ -1923,20 +1870,11 @@ public final class FurnaceGameTests
                             && output.is(item(row.output).getItem()) && output.getCount() == row.outputCount
                             && recipe.time == 200,
                     row.path + " differs from the independent Alloy Kiln table");
-            FurnaceOutputHeat.apply(output);
-            helper.assertTrue(row.path.equals("insulating_glass")
-                            ? HeatCapability.getTemperature(output) == 0
-                            : HeatCapability.getTemperature(output) > 0,
-                    row.path + " has the wrong Alloy Kiln output heat: has=" + HeatCapability.has(output)
-                            + ", melting=" + FurnaceOutputHeat.meltingPoint(output)
-                            + ", temperature=" + HeatCapability.getTemperature(output));
             ItemStack processed = completeAlloyProcess(helper, row);
             helper.assertTrue(processed.is(item(row.output).getItem())
                             && processed.getCount() == row.outputCount
-                            && (row.path.equals("insulating_glass")
-                            ? HeatCapability.getTemperature(processed) == 0
-                            : HeatCapability.getTemperature(processed) > 0),
-                    row.path + " did not complete with the expected output and heat");
+                            && HeatCapability.getTemperature(processed) == 0,
+                    row.path + " did not complete with the expected unheated output");
         }
         for(String deleted : new String[]{"brass", "bronze", "constantan", "electrum", "invar",
                 "rose_gold", "manyullyn", "insulating_glass"})

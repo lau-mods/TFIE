@@ -34,6 +34,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.resources.Resource;
@@ -53,6 +54,8 @@ import net.minecraft.world.level.chunk.storage.ChunkSerializer;
 import net.minecraft.world.level.chunk.storage.RegionStorageInfo;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -97,6 +100,33 @@ public final class IGGameTests
 
     private IGGameTests()
     {
+    }
+
+    @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID)
+    public static void cryolite_washing_output(GameTestHelper helper) throws java.io.IOException
+    {
+        MinecraftServer server = helper.getLevel().getServer();
+        boolean ig = ModList.get().isLoaded(IGCatalog.MOD_ID);
+        String expected = ig ? "immersivegeology:powder_cryolite" : "minecraft:redstone";
+        var table = server.reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE,
+                ResourceLocation.parse("tfcm:ore_processing/dirty_dust/cryolite")));
+        var drops = table.getRandomItems(new LootParams.Builder(helper.getLevel()).create(LootContextParamSets.EMPTY));
+        int count = drops.stream().filter(stack -> stack.is(item(expected))).mapToInt(ItemStack::getCount).sum();
+        helper.assertTrue(count == 1 && (!ig || drops.stream().noneMatch(stack -> stack.is(item("minecraft:redstone")))),
+                "Panning and sluicing Cryolite must yield one " + expected);
+
+        for(String suffix : List.of("", "_without_byproduct"))
+        {
+            ResourceLocation recipe = ResourceLocation.parse(
+                    "tfcm:recipe/compat/create/splashing/dirty_dust/cryolite" + suffix + ".json");
+            try(var reader = server.getResourceManager().openAsReader(recipe))
+            {
+                JsonArray results = JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("results");
+                helper.assertTrue(results.get(0).getAsJsonObject().get("id").getAsString().equals(expected),
+                        recipe + " must yield " + expected);
+            }
+        }
+        helper.succeed();
     }
 
     @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID)

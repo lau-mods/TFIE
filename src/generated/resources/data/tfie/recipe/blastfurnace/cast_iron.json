@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfc:metal/ingot/cast_iron"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfc:raw_iron_bloom"
+        }
+      ],
+      "reason": "Cast Iron ingot is unavailable",
+      "recipe": "tfie:blastfurnace/cast_iron"
+    }
+  ],
+  "type": "immersiveengineering:blast_furnace",
+  "input": {
+    "item": "tfc:metal/ingot/cast_iron"
+  },
+  "result": {
+    "id": "tfc:raw_iron_bloom"
+  },
+  "time": 300
+}

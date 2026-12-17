@@ -258,6 +258,8 @@
     {"acId":"AC-F030-004","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"item_size_datapack_override"},
     {"acId":"AC-F032-001","report":"build/test-results/gametest/TEST-tfie-firmalife.xml","classname":"tfie:gametest/empty_platform","name":"ig_registration_boundary"},
     {"acId":"AC-F032-001","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_registration_boundary"},
+    {"acId":"AC-F032-002","report":"build/test-results/gametest/TEST-tfie-firmalife.xml","classname":"tfie:gametest/empty_platform","name":"cryolite_washing_output"},
+    {"acId":"AC-F032-002","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"cryolite_washing_output"},
     {"acId":"AC-F032-002","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_disabled_and_retained_recipes"},
     {"acId":"AC-F032-002","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_basic_arc_without_blueprint"},
     {"acId":"AC-F032-002","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_terminal_arc_and_stainless"},

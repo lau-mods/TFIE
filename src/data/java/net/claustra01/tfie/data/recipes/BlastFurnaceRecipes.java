@@ -19,6 +19,9 @@ import java.util.concurrent.CompletableFuture;
 
 public final class BlastFurnaceRecipes extends RecipeProvider
 {
+    private static final int BRIQUET_TIME = 1200;
+    private static final ResourceLocation BLOOM = ResourceLocation.parse("tfc:raw_iron_bloom");
+
     public BlastFurnaceRecipes(PackOutput output, CompletableFuture<HolderLookup.Provider> registries)
     {
         super(output, registries);
@@ -27,19 +30,21 @@ public final class BlastFurnaceRecipes extends RecipeProvider
     @Override
     protected void buildRecipes(RecipeOutput output)
     {
-        ResourceLocation bloom = ResourceLocation.parse("tfc:raw_iron_bloom");
         for(String ore : List.of("hematite", "magnetite", "limonite"))
-        {
-            ResourceLocation input = ResourceLocation.parse("tfcm:ore_processing/briquet/" + ore);
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(TFIE.MOD_ID,
-                    "blastfurnace/briquet/" + ore);
-            BlastFurnaceRecipe recipe = new BlastFurnaceRecipe(
-                    new TagOutput(new ItemStack(BuiltInRegistries.ITEM.get(bloom))),
-                    new IngredientWithSize(Ingredient.of(BuiltInRegistries.ITEM.get(input))),
-                    1200, TagOutput.EMPTY);
-            output.accept(id, recipe, null, TFIEConditions.recipe(id,
-                    "Blast Furnace briquet is unavailable", null, List.of(input, bloom),
-                    List.of(), null, ore));
-        }
+            bloom(output, "briquet/" + ore, "tfcm:ore_processing/briquet/" + ore, BRIQUET_TIME, ore);
+        bloom(output, "cast_iron", "tfc:metal/ingot/cast_iron", BRIQUET_TIME / 4, null);
+    }
+
+    private static void bloom(RecipeOutput output, String path, String inputId, int time, String ore)
+    {
+        ResourceLocation input = ResourceLocation.parse(inputId);
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(TFIE.MOD_ID, "blastfurnace/" + path);
+        BlastFurnaceRecipe recipe = new BlastFurnaceRecipe(
+                new TagOutput(new ItemStack(BuiltInRegistries.ITEM.get(BLOOM))),
+                new IngredientWithSize(Ingredient.of(BuiltInRegistries.ITEM.get(input))),
+                time, TagOutput.EMPTY);
+        output.accept(id, recipe, null, TFIEConditions.recipe(id,
+                ore == null ? "Cast Iron ingot is unavailable" : "Blast Furnace briquet is unavailable",
+                null, List.of(input, BLOOM), List.of(), null, ore));
     }
 }

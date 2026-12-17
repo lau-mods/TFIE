@@ -236,7 +236,8 @@ public final class IntegrationAcceptanceGameTests
                 .filter(ore -> !ore.equals("hematite") || !disabledMaterials())
                 .map(ore -> "blastfurnace/briquet/" + ore)
                 .collect(Collectors.toCollection(LinkedHashSet::new));
-        assertRecipeSet(helper, "blastfurnace/briquet/", blastExpected);
+        blastExpected.add("blastfurnace/cast_iron");
+        assertRecipeSet(helper, "blastfurnace/", blastExpected);
         assertRecipeSet(helper, "alloysmelter/", Set.of(
                 "alloysmelter/brass", "alloysmelter/bronze", "alloysmelter/constantan",
                 "alloysmelter/electrum", "alloysmelter/invar", "alloysmelter/andesite_alloy_from_zinc",

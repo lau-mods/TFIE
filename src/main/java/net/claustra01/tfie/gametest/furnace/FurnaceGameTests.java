@@ -227,9 +227,12 @@ public final class FurnaceGameTests
         for(String ore : new String[]{"hematite", "magnetite", "limonite"})
             if(optionalRecipe(helper, "tfie:blastfurnace/briquet/" + ore) != null)
             {
-                assertBlastFurnaceProcessing(helper, false, ore);
-                assertBlastFurnaceProcessing(helper, true, ore);
+                String input = "tfcm:ore_processing/briquet/" + ore;
+                assertBlastFurnaceProcessing(helper, false, input);
+                assertBlastFurnaceProcessing(helper, true, input);
             }
+        assertBlastFurnaceProcessing(helper, false, "tfc:metal/ingot/cast_iron");
+        assertBlastFurnaceProcessing(helper, true, "tfc:metal/ingot/cast_iron");
         assertAlloyKilnProcessing(helper);
         MetalPressRecipe press = recipe(helper, "tfie:metalpress/plate/copper", MetalPressRecipe.class);
         ItemStack pressed = press.getActualItemOutputs().getFirst();
@@ -289,14 +292,15 @@ public final class FurnaceGameTests
                 new BlockPos(8, 2, 1), new BlockPos(1, 1, 2), new BlockPos(1, 1, 1));
         runBlastFurnace(helper, blast.state().getInventory(), blast.state().getInventory(),
                 blast.state().getStateView(),
-                blast.helper()::tickServer, "magnetite", "formed Blast Furnace");
+                blast.helper()::tickServer, item("tfcm:ore_processing/briquet/magnetite"), "formed Blast Furnace");
         FormedMachine<AdvBlastFurnaceLogic.State> improved = form(helper,
                 new ImprovedBlastfurnaceMultiblock(), new BlockPos(12, 2, 1),
                 new BlockPos(1, 1, 2), new BlockPos(1, 1, 1));
         IItemHandler improvedInput = itemCapability(helper, improved.origin().offset(1, 3, 1));
         runBlastFurnace(helper, improved.state().getInventory(), improvedInput,
                 improved.state().getStateView(),
-                improved.helper()::tickServer, "limonite", "formed Improved Blast Furnace");
+                improved.helper()::tickServer, item("tfcm:ore_processing/briquet/limonite"),
+                "formed Improved Blast Furnace");
         FormedMachine<AlloySmelterLogic.State> kiln = form(helper, new AlloySmelterMultiblock(),
                 new BlockPos(17, 2, 1), new BlockPos(1, 1, 1), new BlockPos(0, 0, 1));
         runAlloyKiln(helper, kiln.state(), kiln.state().getInventory(), kiln.helper()::tickServer);
@@ -1529,6 +1533,12 @@ public final class FurnaceGameTests
                             && recipe.slag.get().isEmpty(),
                     ore + " must produce one Raw Iron Bloom without slag in 1200 ticks");
         }
+        BlastFurnaceRecipe castIron = recipe(helper, "tfie:blastfurnace/cast_iron", BlastFurnaceRecipe.class);
+        helper.assertTrue(castIron.input.getCount() == 1 && castIron.input.test(item("tfc:metal/ingot/cast_iron"))
+                        && castIron.time == 300 && castIron.output.get().getCount() == 1
+                        && castIron.output.get().is(item("tfc:raw_iron_bloom").getItem())
+                        && castIron.slag.get().isEmpty(),
+                "One Cast Iron ingot must produce one Raw Iron Bloom without slag in 300 ticks");
         helper.assertTrue(BlastFurnaceFuel.getBlastFuelTime(helper.getLevel(),
                         item("immersiveengineering:coal_coke")) == 1200,
                 "A single Coke must burn for 1200 ticks");
@@ -1640,7 +1650,7 @@ public final class FurnaceGameTests
                 "Arc Steel must commit its unheated output and Slag exactly once without consuming the Blueprint");
     }
 
-    private static void assertBlastFurnaceProcessing(GameTestHelper helper, boolean improved, String ore)
+    private static void assertBlastFurnaceProcessing(GameTestHelper helper, boolean improved, String inputId)
     {
         if(improved)
         {
@@ -1650,7 +1660,7 @@ public final class FurnaceGameTests
             TestMultiblockContext<AdvBlastFurnaceLogic.State> context = context(state, helper.getLevel(),
                     blockState("immersiveengineering:blast_furnace"));
             runBlastFurnace(helper, state.getInventory(), state.getInventory(), state.getStateView(),
-                    () -> logic.tickServer(context), ore, "Improved Blast Furnace");
+                    () -> logic.tickServer(context), item(inputId), "Improved Blast Furnace");
             BlockPos relative = new BlockPos(25, 2, 25);
             BlockPos absolute = helper.absolutePos(relative);
             BlockState preheaterState = BuiltInRegistries.BLOCK.get(
@@ -1674,7 +1684,7 @@ public final class FurnaceGameTests
             TestMultiblockContext<BlastFurnaceLogic.State> context = context(state, helper.getLevel(),
                     blockState("immersiveengineering:blast_furnace"));
             runBlastFurnace(helper, state.getInventory(), state.getInventory(), state.getStateView(),
-                    () -> logic.tickServer(context), ore, "Blast Furnace");
+                    () -> logic.tickServer(context), item(inputId), "Blast Furnace");
         }
     }
 
@@ -1682,11 +1692,11 @@ public final class FurnaceGameTests
                                         net.neoforged.neoforge.items.IItemHandlerModifiable inventory,
                                         IItemHandler input,
                                         net.minecraft.world.inventory.ContainerData view, Runnable tick,
-                                        String ore, String label)
+                                        ItemStack material, String label)
     {
-        helper.assertTrue(input.insertItem(0, item("tfcm:ore_processing/briquet/" + ore), false).isEmpty()
+        helper.assertTrue(input.insertItem(0, material.copy(), false).isEmpty()
                         && input.insertItem(1, item("immersiveengineering:coal_coke"), false).isEmpty(),
-                label + " must accept its Briquet and fuel through its exposed input handler");
+                label + " must accept its material and fuel through its exposed input handler");
         tick.run();
         tick.run();
         view.set(FurnaceHandler.StateView.CURRENT_PROCESS, 1);
@@ -1707,8 +1717,8 @@ public final class FurnaceGameTests
                 label + " must commit one unheated Raw Iron Bloom without Slag: input="
                         + inventory.getStackInSlot(0) + ", output=" + output + ", temperature="
                         + HeatCapability.getTemperature(output) + ", slag=" + inventory.getStackInSlot(3));
-        helper.assertTrue(input.insertItem(0, item("tfcm:ore_processing/briquet/" + ore), false).isEmpty(),
-                label + " must accept another Briquet through its input handler");
+        helper.assertTrue(input.insertItem(0, material.copy(), false).isEmpty(),
+                label + " must accept another input through its input handler");
         tick.run();
         view.set(FurnaceHandler.StateView.CURRENT_PROCESS, 1);
         tick.run();

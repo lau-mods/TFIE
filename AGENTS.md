@@ -19,6 +19,10 @@ export MCT_SKILL_TARGETS=none
 4. `"$TFIE_RUNTIME/pilot/node_modules/.bin/mct" client create tfie-a --version 1.21.1 --loader neoforge --account tfie_a --width 1280 --height 720 --java "$JAVA_HOME/bin/java"` で、CPU に合う Java 21 のクライアントを作る。loader の準備が途中で止まった場合は、同じ installer の `--installClient "$MCT_CACHE_DIR/client/runtime/1.21.1"` でキャッシュを完成させ、クライアントの作成を再実行する。`$MCT_HOME/clients/tfie-a/instance.json` の `launchArgs` で最大 heap を `3072m`、`env.JAVA_TOOL_OPTIONS` を `-Dneoforge.readTimeout=120`、`env.MCT_CLIENT_LANGUAGE` を `en_us` にする。MC Pilot は起動時にこの値で `options.txt` の `lang` を上書きするため、E2E のスクリーンショットは `en_us` 表示になる。
 5. `$TFIE_RUNTIME/server/mods/` と `$MCT_HOME/clients/tfie-a/minecraft/mods/` の両方に TFC 4.2.16、Immersive Engineering 12.4.2-194、TFCM 2.2.1、Patchouli 1.21.1-93-NEOFORGE の配布 JAR を置く。クライアントには MC Pilot の操作用 Mod も必要。
 
+## 高炉とCryoliteの検証
+
+通常・改良高炉では鉄Briquetの1,200ticksに対し、`tfie:blastfurnace/cast_iron`は鋳鉄インゴット1個からRaw Iron Bloom 1個を300ticksで生成する。IG導入時のみ組み込みデータパック`datapacks/ig_cryolite`でTFCMのCryolite洗浄の主産物を`immersivegeology:powder_cryolite`に変更する。IG有無の比較には`./gradlew runGameTestServerFirmalife runGameTestServerFirmalifeIg`を使う。
+
 ## 検証
 
 ```sh

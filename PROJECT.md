@@ -499,22 +499,22 @@ Expected Result:
 
 #### Description
 
-通常高炉と改良高炉を通常プレイで有効にし、鉄Briquet3系列からRaw Iron Bloomを製造する。単体CokeとCharcoalだけを燃料として採用する。TFIEが追加するWrought IronからSteelへの機械加工はArcの専用配合で扱い、両高炉には追加しない。
+通常高炉と改良高炉を通常プレイで有効にし、鉄Briquet3系列またはCast Iron IngotからRaw Iron Bloomを製造する。単体CokeとCharcoalだけを燃料として採用する。TFIEが追加するWrought IronからSteelへの機械加工はArcの専用配合で扱い、両高炉には追加しない。
 
 本Featureは詳細仕様第11章を担当する。該当章の全表行、本文の条件、例外および参照する共通要求を合否対象とする。次のACで取り上げる具体例だけへ実装範囲を縮小しない。
 
 #### Acceptance Criteria
 
-##### AC-F007-001: 鉄3系列のBloom製錬
+##### AC-F007-001: 鉄BriquetとCast Iron IngotのBloom製錬
 
 Preconditions:
-Hematite、Magnetite、LimoniteのBriquetを各1個用意し、通常高炉または改良高炉へ入れる。
+Hematite、Magnetite、LimoniteのBriquetとCast Iron Ingotを各1個用意し、通常高炉または改良高炉へ入れる。
 
 Action:
-各系列を許可燃料で1回加工する。
+各入力を許可燃料で1回加工する。
 
 Expected Result:
-各Briquet1個からtfc:raw_iron_bloom1個を生成し、Slag・Pig Ironを生成しない。基礎時間は1200ticks、金属量は100mBとなる。改良高炉の予熱器による通常加速と搬入出は維持する。 詳細仕様第11章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+各入力1個からtfc:raw_iron_bloom1個（100mB）を生成し、Slag・Pig Ironを生成しない。基礎時間はBriquetが1200ticks、Cast Iron Ingotが300ticksとなる。改良高炉の予熱器による通常加速と搬入出は維持する。 詳細仕様第11章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F007-002: 燃料と非対応製錬の拒否
 
@@ -525,7 +525,7 @@ Action:
 両高炉で燃料判定と製錬開始を試す。
 
 Expected Result:
-燃料はCoke1個1200ticks、Charcoal1個300ticksだけを認める。Blockその他燃料と金属Block一括経路を追加せず、鉄3系列以外の製錬やWrought IronからSteelへの処理を行わない。 詳細仕様第11章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+燃料はCoke1個1200ticks、Charcoal1個300ticksだけを認める。Blockその他燃料と金属Block一括経路を追加せず、上記4種以外の製錬やWrought IronからSteelへの処理を行わない。 詳細仕様第11章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F007-003: 通常高炉と改良高炉の形成
 
@@ -1862,13 +1862,13 @@ Expected Result:
 ##### AC-F027-003: 高炉とAlloy Kilnの置換範囲
 
 Preconditions:
-通常高炉、改良高炉、Alloy Kilnを形成し、鉄3Briquet、Iron Ingot/Block、単体Coke・Charcoalと各Block、Alloy Kilnの全採用入力を用意する。
+通常高炉、改良高炉、Alloy Kilnを形成し、鉄3Briquet、Cast Iron Ingot、Iron Ingot/Block、単体Coke・Charcoalと各Block、Alloy Kilnの全採用入力を用意する。
 
 Action:
 各高炉の製錬と燃料判定を実行し、Alloy KilnのBrass、Bronze、Constantan、Electrum、Invar、Andesite Alloy2経路、Insulating Glassを処理する。Rose GoldとManyullynの標準Alloy Kiln配合も照合する。
 
 Expected Result:
-高炉の標準Steel2件とBlock燃料2件は存在せず、単体Coke1,200ticks・Charcoal300ticksを維持する。鉄3BriquetはRaw Iron Bloomだけを出力し、Slagを出さない。Alloy Kilnの採用8配合は全て200ticksとなり、Rose Gold・Manyullynの代替を追加しない。Arcの採用Rose Goldまで削除しない。Blast Brick、Reinforced Blast Brick、Alloy Brickは採用クラフトで製作し、炉を形成する。検証方式: GameTest。
+高炉の標準Steel2件とBlock燃料2件は存在せず、単体Coke1,200ticks・Charcoal300ticksを維持する。鉄3BriquetとCast Iron IngotはRaw Iron Bloomだけを出力し、Slagを出さない。Alloy Kilnの採用8配合は全て200ticksとなり、Rose Gold・Manyullynの代替を追加しない。Arcの採用Rose Goldまで削除しない。Blast Brick、Reinforced Blast Brick、Alloy Brickは採用クラフトで製作し、炉を形成する。検証方式: GameTest。
 
 ##### AC-F027-004: 形状加工とクラフトの個別削除
 
@@ -2016,7 +2016,7 @@ Action:
 有効なレシピ集合を仕様の全表行から生成した期待集合と照合する。各表行の入力を実際のRecipe検索と機械処理へ与え、結果・数量・費用・時間・温度・mode条件を確認する。
 
 Expected Result:
-最大63金属のMetal Press4形状252件、Briquet33系列、Arc合金19件とSteel1件、高炉3件、Alloy Kiln合金7件とGlass1件、Head9種、Cloche29種、種子Squeezer23種、製材36樹種144件が一致する。ID違い・余分な対象・欠けた表行を総件数の一致で許容しない。金属・鉱石を無効化した別構成では該当集合だけを省略し、代替とmode詰め直しを行わない。検証方式: GameTest。
+最大63金属のMetal Press4形状252件、Briquet33系列、Arc合金19件とSteel1件、高炉4件、Alloy Kiln合金7件とGlass1件、Head9種、Cloche29種、種子Squeezer23種、製材36樹種144件が一致する。ID違い・余分な対象・欠けた表行を総件数の一致で許容しない。金属・鉱石を無効化した別構成では該当集合だけを省略し、代替とmode詰め直しを行わない。検証方式: GameTest。
 
 ##### AC-F029-004: Arcの競合・温度・出力待機の統合
 
@@ -2267,7 +2267,7 @@ IGは任意連携とする。IGなしでも既存の必須構成で起動し、I
 | IGが追加する、原鉱石・鉱石加工物からIngotを直接得る精錬 | 対象Recipe IDを特定して無効化する。対象には、IG Crushed OreからIngotへの直通精錬を含める。その他、TFIE本体機能で無効化しているレシピと同等のものは無効化する。 |
 | IGの化学処理後の中間生成物を用いる終端精錬 | 処理を維持し、TFIEが引き継ぐ経路の出力はTFC/TFCMの標準素材とする。同じ入力のIG元レシピは残さない。 |
 | IGの既存液体金属精錬とPig IronからSteelへの処理 | 処理経路を維持し、流体・金属量をF-031へ合わせる。 |
-| TFIEのBriquet製錬、既存高炉、TFCMの鉱石加工とTFC Heating | 本書の既存仕様を維持する。 |
+| TFIEのBriquet製錬、既存高炉、TFCMの鉱石加工とTFC Heating | TFCMのCryolite洗浄は下記の出力変更を適用し、他は既存仕様を維持する。 |
 
 上記の例外はIGの採用した後段レシピに限定する。IGの鉱石処理全体を名前空間または機械種別で一括削除しない。IGの金属製品を回収する静的Arcリサイクル`arc_smelting/recycle_*`と、構造物部材を金属へ戻す`arc_smelting/*_extraction`は、IE標準のArc Recyclingと同様に無効化する。TFC/TFCMの標準素材を二重に得る経路を残さない。
 
@@ -2323,7 +2323,7 @@ Action:
 各削除対象へ材料を投入し、対照としてIGの粉砕・選鉱・化学処理と液体を用いない終端精錬を実行する。液体精錬の実処理はF-031で検証する。Arc例外はBlueprint未装着と全8modeで照合する。
 
 Expected Result:
-直接鉱石精錬は開始せず、F-032担当のIGの維持対象は成立する。化学処理後のArc例外は未装着と全modeで処理し、IE標準の禁止経路やArc Recyclingを復活させない。TFIEのBriquet製錬、高炉、TFCM加工とHeatingを維持する。検証方式はGameTestとする。
+直接鉱石精錬は開始せず、F-032担当のIGの維持対象は成立する。化学処理後のArc例外は未装着と全modeで処理し、IE標準の禁止経路やArc Recyclingを復活させない。TFCMのCryolite Dirty Dustの洗浄では、IG導入時に限り主産物を`minecraft:redstone`1個から`immersivegeology:powder_cryolite`1個へ変更する。砂金採りと流し樋の共通ルートテーブル、およびCreateの洗浄レシピ（Spodumene副産物あり・なし）で有効条件と副産物の確率を維持する。その他のTFCM加工、Heating、TFIEのBriquet製錬と高炉を維持する。検証方式はGameTestとする。
 
 ##### AC-F032-003: 合金配合と候補の一意性
 
@@ -2759,7 +2759,7 @@ BriquetはTFCMの鉱石加工物であり、1個が回収金属100 mBに相当�
 | `mithril_matrix` | `tfcm:ore_processing/briquet/mithril_matrix` | `tfcm:metal/ingot/mithril` | 共通の有効条件を適用する。 |
 | `borax` | `tfcm:ore_processing/briquet/borax` | `tfcm:metal/ingot/boron` | 共通の有効条件を適用する。 |
 
-全33系列のうちHematite・Magnetite・LimoniteはCast Ironを出力する。Blast FurnaceとImproved Blast Furnaceでは同じ鉄3系列だけを受け入れ、Briquet 1個から `tfc:raw_iron_bloom` 1個を生成する。ArcのCast Iron出力と高炉のRaw Iron Bloom出力を区別する。
+全33系列のうちHematite・Magnetite・LimoniteはCast Ironを出力する。Blast FurnaceとImproved Blast FurnaceではBriquetのうち同じ鉄3系列だけを受け入れ、Briquet 1個から `tfc:raw_iron_bloom` 1個を生成する。ArcのCast Iron出力と高炉のRaw Iron Bloom出力を区別する。
 
 Cinnabar、Cryolite、Graphite、Sulfurには金属回収流体がなく、Briquetが存在しない。これらの系列にTFIEがBriquetや製錬レシピを新設しない。Boraxは非金属鉱石としての加工属性を持つが、回収金属Boronが定義されているため上表に含める。
 
@@ -2900,11 +2900,11 @@ IE標準のArc JSONには非消費Blueprint入力の概念がないため、通�
 
 ### 11. Blast FurnaceとImproved Blast Furnace
 
-両設備を通常プレイで製作・形成・運用する。受け入れる製錬材料は、Hematite、Magnetite、LimoniteのBriquetの3種類だけとする。各1個から`tfc:raw_iron_bloom`1個を生成し、SlagやPig Ironを出力しない。入力IDはBriquet全系列表に示す。正規Recipe IDは`tfie:blastfurnace/briquet/hematite`、`tfie:blastfurnace/briquet/magnetite`、`tfie:blastfurnace/briquet/limonite`とする。
+両設備を通常プレイで製作・形成・運用する。受け入れる製錬材料は、Hematite、Magnetite、LimoniteのBriquetとCast Iron Ingotの4種類とする。各1個から`tfc:raw_iron_bloom`1個を生成し、SlagやPig Ironを出力しない。Cast Iron Ingotの入力IDは`tfc:metal/ingot/cast_iron`、Recipe IDは`tfie:blastfurnace/cast_iron`とする。Briquetの入力IDはBriquet全系列表に示す。Briquetの正規Recipe IDは`tfie:blastfurnace/briquet/hematite`、`tfie:blastfurnace/briquet/magnetite`、`tfie:blastfurnace/briquet/limonite`とする。
 
 Raw Iron Bloomは1個100mB、基準融点1,535℃とする。Raw Iron BloomからRefined Iron Bloom、続いてWrought Iron Ingotへ至るTFC金床加工を維持する。BriquetをArcへ入れた場合のCast Iron出力と区別する。[Raw Iron Bloomの金属量と融点](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/generated/resources/data/tfc/recipe/heating/raw_iron_bloom.json)、[Refined Iron Bloom](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/generated/resources/data/tfc/recipe/anvil/refined_iron_bloom.json)、[Wrought Iron](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/generated/resources/data/tfc/recipe/anvil/metal/ingot/wrought_iron.json)
 
-基礎時間は1個当たり1,200ticksとする。Improved Blast Furnaceの予熱器による加速と、IEの通常の搬入出・進行規則を維持する。通常高炉の1,200ticksを改良高炉でも必ず同じ実経過時間とする制約は設けない。
+基礎時間はBriquetが1個当たり1,200ticks、Cast Iron Ingotがその1/4の300ticksとする。Improved Blast Furnaceの予熱器による加速と、IEの通常の搬入出・進行規則を維持する。通常高炉の1,200ticksを改良高炉でも必ず同じ実経過時間とする制約は設けない。
 
 | 許可する燃料 | 1個の燃焼ticks |
 |---|---:|
@@ -4174,7 +4174,7 @@ Dust23種の集合は、`aluminum`、`ardite`、`brass`、`bronze`、`cobalt`、
 | `immersiveengineering:blastfurnace/fuel_coke_block` | 削除する。 |
 | `immersiveengineering:blastfurnace/fuel_charcoal_block` | 削除する。 |
 
-高炉の製錬はHematite、Magnetite、LimoniteのBriquet 1個からRaw Iron Bloom 1個を得る1,200 ticksの3配合へ限定する。Slagを生成しない。CokeとCharcoalの燃料タグへBlockを追加してBlock燃料の禁止を迂回しない。IE標準の基準ファイルには、この6件以外の高炉加工・燃料IDは存在しない。[高炉レシピ集合](https://github.com/BluSunrize/ImmersiveEngineering/tree/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/blastfurnace)、[Coke燃料](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/blastfurnace/fuel_coke.json)、[Charcoal燃料](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/blastfurnace/fuel_charcoal.json)
+高炉の製錬は第11章の4配合に限定する。Slagを生成しない。CokeとCharcoalの燃料タグへBlockを追加してBlock燃料の禁止を迂回しない。IE標準の基準ファイルには、この6件以外の高炉加工・燃料IDは存在しない。[高炉レシピ集合](https://github.com/BluSunrize/ImmersiveEngineering/tree/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/blastfurnace)、[Coke燃料](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/blastfurnace/fuel_coke.json)、[Charcoal燃料](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/blastfurnace/fuel_charcoal.json)
 
 高炉とAlloy Kilnを有効にするため、旧TFIEが行っていた `immersiveengineering:crafting/blastbrick`、`immersiveengineering:crafting/blastbrick_reinforced`、`immersiveengineering:crafting/alloybrick` の無効化を継承しない。これらの建材は本書の採用した製作条件に従って有効にする。
 
@@ -4315,7 +4315,7 @@ IE ManualとTFC Field Guideには、本書の対象素材、形成構造、製�
 | Arcの鉱石製錬 | Briquetだけを標準入力とし、F-032のIG終端精錬例外を適用する。鉄3系列はCast Ironを出力する。原鉱石・Raw Ore・Dust等の標準処理とArc Recyclingを無効化する。 |
 | Arcの合金とSteel | 固定8modeの非消費Blueprintを主入力へ置く。主入力と添加材の割当を維持したまま競合を解消する。Wrought IronからSteelへの専用配合を用いる。 |
 | 炉の出力 | 金属は常温で生成する。Componentが異なるスタックは合流しない。容量不足時に生成物を失わず、待機中の追加消費を行わない。 |
-| 高炉とAlloy Kiln | 建材の通常クラフト、形成、通常プレイでの運用を有効にする。高炉は鉄BriquetからRaw Iron Bloomだけを出力し、Alloy Kilnは指定7合金レシピとInsulating Glassを扱う。 |
+| 高炉とAlloy Kiln | 建材の通常クラフト、形成、通常プレイでの運用を有効にする。高炉は鉄BriquetまたはCast Iron IngotからRaw Iron Bloomだけを出力し、Alloy Kilnは指定7合金レシピとInsulating Glassを扱う。 |
 | ドリルヘッド | Invar、Titanium、Netherite、Tungsten Steelの4種を追加する。Iron Headの修理材をWrought Ironへ限定する。 |
 | 一般クラフト | 指定するIron入力をWrought Ironへ限定し、IE Crafting TableをTreated Lumberで製作する。Components Blueprint・Fluorescent Tubeの標準材料は維持し、TFC Bucketの追加経路を設けない。 |
 | Coke Oven | 1原料につきCoke1個とCreosote500mB、最大16原料・6,000ticksという比率を維持する。IE 194の非空出力欄の容量計算を実残容量へ修正する。 |
@@ -4344,7 +4344,7 @@ FirmaLifeの採用6件は、3.0.16の直前の更新で追加された機能だ�
 | 基本構成 | TFC・IE・TFCM・Patchouliを備えたMinecraft 1.21.1で、クライアントと専用サーバーが起動する。Required不足は該当依存を明示して起動を拒否する。 |
 | Optional構成 | FirmaLifeとAdvanced TFC Tech Unofficialを個別に導入・除外した場合、対応する連携だけが切り替わる。AFCとOverdimsの未導入でも起動し、導入した木材だけが追加される。 |
 | TFCM設定 | 金属または鉱石を無効化した場合、該当入力・出力を参照する全レシピを読み込まず、理由をログへ記録する。代替レシピとmodeの詰め直しを行わない。 |
-| レシピの件数と対象 | 最大63金属の4形状、Briquet33系列、Arc合金19件とSteel1件、高炉3件、Alloy Kiln合金7件、Head9種、Cloche29種、種子Squeezer23種、製材36樹種の対象集合が各表と一致する。 |
+| レシピの件数と対象 | 最大63金属の4形状、Briquet33系列、Arc合金19件とSteel1件、高炉4件、Alloy Kiln合金7件、Head9種、Cloche29種、種子Squeezer23種、製材36樹種の対象集合が各表と一致する。 |
 | 削除 | 台帳の対象レシピが通常一覧、JEI、機械処理、再読込後に残らない。Arc Recyclingの動的生成も再出現しない。 |
 | データ上書き | 上位データパックによる数量・FE・時間・条件の変更を再読込後の新規処理へ反映する。変更されたArcの開始済み処理は、本書の待機規則で保持する。 |
 
@@ -4363,7 +4363,7 @@ FirmaLifeの採用6件は、3.0.16の直前の更新で追加された機能だ�
 | 炉の出力待機 | 主出力と副産物がすべて収まるまで待機する。出力の一部消失、二重消費、追加FE、副産物の再抽選を生じさせない。Sawmillには段階別排出を適用する。 |
 | Arcの保存 | チャンク再読込とサーバー再起動の前後でmode、進捗、予約、入力、出力、温度、待機状態が一致する。 |
 | Coke Oven | 空出力・原料16個からCoke16個とCreosote8,000mBを6,000ticksで得る。Coke60個の欄には最大4個だけを追加する。液体残量500mB未満では開始しない。 |
-| 高炉 | 鉄Briquet3系列以外を製錬しない。単体CokeとCharcoalだけを燃料とし、Raw Iron Bloomだけを出力する。 |
+| 高炉 | 鉄Briquet3系列とCast Iron Ingotだけを製錬する。単体CokeとCharcoalだけを燃料とし、Raw Iron Bloomだけを出力する。 |
 | 金属量 | TFIEのMetal Pressと採用する合金配合が本書の金属量を保ち、100mBのPlated Blockを900mBとして圧縮・解体しない。TFCM既存のNugget例外をTFIEへ拡張しない。 |
 
 #### 栽培、加工、表示

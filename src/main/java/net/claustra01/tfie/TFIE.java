@@ -17,6 +17,12 @@ import net.claustra01.tfie.util.ModClocheRenderFunctions;
 import net.dries007.tfc.common.blockentities.TFCBlockEntities;
 import net.minecraft.gametest.framework.GlobalTestReporter;
 import net.minecraft.gametest.framework.JUnitLikeTestReporter;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.fml.common.Mod;
@@ -54,6 +60,8 @@ public final class TFIE
         ModClocheRenderFunctions.register();
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, DrillheadRepair::onAnvilUpdate);
         NeoForge.EVENT_BUS.addListener(TFIE::applyIgConfigDefaults);
+        if(ModList.get().isLoaded("immersivegeology"))
+            modEventBus.addListener(TFIE::addCryolitePack);
         modEventBus.addListener(this::registerRecipes);
         modEventBus.addListener(this::setup);
         modEventBus.addListener(this::registerCapabilities);
@@ -73,6 +81,13 @@ public final class TFIE
                 throw new IllegalStateException("Unable to create the GameTest report", exception);
             }
         }
+    }
+
+    private static void addCryolitePack(AddPackFindersEvent event)
+    {
+        // A failed condition on a same-ID override would hide TFCM's original when IG is absent.
+        event.addPackFinders(ResourceLocation.fromNamespaceAndPath(MOD_ID, "datapacks/ig_cryolite"),
+                PackType.SERVER_DATA, Component.literal("TFIE Cryolite"), PackSource.BUILT_IN, true, Pack.Position.TOP);
     }
 
     private static void applyIgConfigDefaults(ServerAboutToStartEvent event)

@@ -118,7 +118,7 @@ public final class RecipeLedgerGameTests
         assertNoArcRecycling(helper);
 
         for(String control : List.of(
-                "tfie:arcfurnace/briquet/native_copper", "tfie:arcfurnace/steel",
+                "tfie:arcfurnace/pellet/native_copper", "tfie:arcfurnace/steel",
                 "tfie:arcfurnace/insulating_glass", "tfie:arcfurnace/alloy/rose_gold"))
             helper.assertTrue(helper.getLevel().getRecipeManager().byKey(id(control)).isPresent(),
                     "The adopted Arc control must remain: " + control);
@@ -163,12 +163,12 @@ public final class RecipeLedgerGameTests
                     && GameTestConfig.disabledMaterials())
             {
                 helper.assertTrue(helper.getLevel().getRecipeManager()
-                                .byKey(id("tfie:blastfurnace/briquet/hematite")).isEmpty(),
+                                .byKey(id("tfie:blastfurnace/pellet/hematite")).isEmpty(),
                         "A disabled Hematite series must omit its Blast Furnace replacement");
                 continue;
             }
             BlastFurnaceRecipe recipe = BlastFurnaceRecipe.findRecipe(helper.getLevel(),
-                    item("tfcm:ore_processing/briquet/" + ore), null);
+                    item("tfcm:ore_processing/pellet/" + ore), null);
             helper.assertTrue(recipe != null && recipe.time == 1200
                             && recipe.output.get().is(itemType("tfc:raw_iron_bloom"))
                             && recipe.slag.get().isEmpty(),
@@ -600,8 +600,8 @@ public final class RecipeLedgerGameTests
             helper.assertTrue(helper.getLevel().getRecipeManager()
                             .byKey(id("tfie:metalpress/" + shape + "/titanium")).isEmpty(),
                     "Disabled Titanium must omit its TFIE " + shape + " replacement");
-        for(String recipe : List.of("tfie:arcfurnace/briquet/hematite", "tfie:arcfurnace/briquet/rutile",
-                "tfie:blastfurnace/briquet/hematite", "tfie:anvil/drillhead_titanium"))
+        for(String recipe : List.of("tfie:arcfurnace/pellet/hematite", "tfie:arcfurnace/pellet/rutile",
+                "tfie:blastfurnace/pellet/hematite", "tfie:anvil/drillhead_titanium"))
             helper.assertTrue(helper.getLevel().getRecipeManager().byKey(id(recipe)).isEmpty(),
                     "Disabled material replacement remains loaded: " + recipe);
         for(String shape : List.of("plate", "rod", "wire"))
@@ -616,13 +616,13 @@ public final class RecipeLedgerGameTests
                         "Disabled Titanium must not be machine-processable as " + shape);
         for(String ore : List.of("hematite", "rutile"))
         {
-            ItemStack briquet = optionalItem("tfcm:ore_processing/briquet/" + ore);
-            if(!briquet.isEmpty())
-                helper.assertTrue(ArcFurnaceRecipe.findRecipe(helper.getLevel(), briquet,
+            ItemStack pellet = optionalItem("tfcm:ore_processing/pellet/" + ore);
+            if(!pellet.isEmpty())
+                helper.assertTrue(ArcFurnaceRecipe.findRecipe(helper.getLevel(), pellet,
                                 NonNullList.create()) == null,
                         "Disabled ore or output metal must not be processable in the Arc: " + ore);
         }
-        ItemStack hematite = optionalItem("tfcm:ore_processing/briquet/hematite");
+        ItemStack hematite = optionalItem("tfcm:ore_processing/pellet/hematite");
         if(!hematite.isEmpty())
             helper.assertTrue(BlastFurnaceRecipe.findRecipe(helper.getLevel(), hematite, null) == null,
                     "Disabled Hematite must not be processable in the Blast Furnace");

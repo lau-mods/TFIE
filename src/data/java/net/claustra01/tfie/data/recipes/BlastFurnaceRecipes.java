@@ -19,7 +19,7 @@ import java.util.concurrent.CompletableFuture;
 
 public final class BlastFurnaceRecipes extends RecipeProvider
 {
-    private static final int BRIQUET_TIME = 1200;
+    private static final int PELLET_TIME = 1200;
     private static final ResourceLocation BLOOM = ResourceLocation.parse("tfc:raw_iron_bloom");
 
     public BlastFurnaceRecipes(PackOutput output, CompletableFuture<HolderLookup.Provider> registries)
@@ -31,8 +31,8 @@ public final class BlastFurnaceRecipes extends RecipeProvider
     protected void buildRecipes(RecipeOutput output)
     {
         for(String ore : List.of("hematite", "magnetite", "limonite"))
-            bloom(output, "briquet/" + ore, "tfcm:ore_processing/briquet/" + ore, BRIQUET_TIME, ore);
-        bloom(output, "cast_iron", "tfc:metal/ingot/cast_iron", BRIQUET_TIME / 4, null);
+            bloom(output, "pellet/" + ore, "tfcm:ore_processing/pellet/" + ore, PELLET_TIME, ore);
+        bloom(output, "cast_iron", "tfc:metal/ingot/cast_iron", PELLET_TIME / 4, null);
     }
 
     private static void bloom(RecipeOutput output, String path, String inputId, int time, String ore)
@@ -44,7 +44,7 @@ public final class BlastFurnaceRecipes extends RecipeProvider
                 new IngredientWithSize(Ingredient.of(BuiltInRegistries.ITEM.get(input))),
                 time, TagOutput.EMPTY);
         output.accept(id, recipe, null, TFIEConditions.recipe(id,
-                ore == null ? "Cast Iron ingot is unavailable" : "Blast Furnace briquet is unavailable",
+                ore == null ? "Cast Iron ingot is unavailable" : "Blast Furnace pellet is unavailable",
                 null, List.of(input, BLOOM), List.of(), null, ore));
     }
 }

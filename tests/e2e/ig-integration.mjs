@@ -15,10 +15,10 @@ await scenario(async ({ clients }) => {
     // TFIE-owned Arc display in that configuration.
     await captureJeiRecipes(client, [
       [0, 'tfc:metal/ingot/brass'],
-      [1, 'tfcm:ore_processing/briquet/native_copper'],
+      [1, 'tfcm:ore_processing/pellet/native_copper'],
     ], [
       { slot: 0, key: 'r', tab: 2, acId: 'AC-F032-009', label: 'ig-absent-tfie-owned-brass-arc-recipe' },
-      { slot: 1, key: 'u', tab: 2, acId: 'AC-F032-009', label: 'ig-absent-tfie-owned-briquet-basic-processing' },
+      { slot: 1, key: 'u', tab: 2, acId: 'AC-F032-009', label: 'ig-absent-tfie-owned-pellet-basic-processing' },
     ]);
     return;
   }

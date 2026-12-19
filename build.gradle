@@ -247,7 +247,16 @@ dependencies {
     implementation("blusunrize.immersiveengineering:ImmersiveEngineering:1.21.1-12.4.2-194")
     implementation("blusunrize.immersiveengineering:ImmersiveEngineering:1.21.1-12.4.2-194:datagen")
     compileOnly("malte0811:DualCodecs:0.1.2")
-    implementation("curse.maven:tfc-metallum-overhaul-1460805:9712557") { transitive = false }
+    // Until 2.6.7 is published, standalone builds can compile against the older API.
+    // Only the new runtime has 100 mB pellets.
+    def tfcmJar = file(providers.gradleProperty('tfcmJar').getOrElse("../tfcm/build/libs/tfcm-${tfcm_version}.jar"))
+    if (tfcmJar.isFile()) {
+        implementation files(tfcmJar)
+    } else {
+        compileOnly("curse.maven:tfc-metallum-overhaul-1460805:9712557") { transitive = false }
+    }
+    runtimeOnly "maven.modrinth:TdN6LxjM:2BJCZeon" // Lychee
+    runtimeOnly "maven.modrinth:ufdDoWPd:YOY80nwg" // Kiwi
     implementation("vazkii.patchouli:Patchouli:1.21.1-93-NEOFORGE")
 
     compileOnly("curse.maven:firmalife-453394:9399547") { transitive = false }
@@ -271,6 +280,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             minecraft_version      : minecraft_version,
             minecraft_version_range: minecraft_version_range,
             neo_version            : neo_version,
+            tfcm_version           : tfcm_version,
             loader_version_range   : loader_version_range,
             mod_id                 : mod_id,
             mod_name               : mod_name,
@@ -311,7 +321,7 @@ def requiredDependencyLaunches = [
         runServerMissingImmersiveEngineering: [modId: 'immersiveengineering',
                                                 filePattern: '^ImmersiveEngineering-.*\\.jar$'],
         runServerMissingTfcm                  : [modId: 'tfcm',
-                                                filePattern: '^tfc-metallum-overhaul-.*\\.jar$'],
+                                                filePattern: '^tfcm-.*\\.jar$'],
         runServerMissingPatchouli             : [modId: 'patchouli', filePattern: '^Patchouli-.*\\.jar$'],
 ]
 

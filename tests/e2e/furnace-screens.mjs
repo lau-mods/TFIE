@@ -125,7 +125,7 @@ await scenario(async ({ clients }) => {
   await captureJeiRecipes(client, [
     [0, 'tfc:metal/ingot/brass'],
     [1, 'tfc:metal/ingot/steel'],
-    [2, 'tfcm:ore_processing/briquet/native_copper'],
+    [2, 'tfcm:ore_processing/pellet/native_copper'],
     [3, 'immersiveengineering:insulating_glass'],
     [4, 'tfc:raw_iron_bloom'],
     [5, 'tfcm:metal/ingot/andesite_alloy'],
@@ -134,7 +134,7 @@ await scenario(async ({ clients }) => {
       label: 'arc-brass-mode-blueprint-catalyst' },
     { slot: 1, key: 'r', tab: 1, acId: 'AC-F006-013', label: 'arc-steel-mode-blueprint-catalyst' },
     { slot: 2, key: 'u', tab: 2, acId: 'AC-F006-013',
-      label: 'arc-briquet-without-blueprint' },
+      label: 'arc-pellet-without-blueprint' },
     { slot: 3, key: 'r', tab: 2, acId: 'AC-F006-013',
       label: 'arc-basic-glass-without-blueprint' },
     { slot: 4, key: 'r', tab: 0, acId: 'AC-F007-005', label: 'raw-iron-bloom-blast-furnace-recipe' },

@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:ore_processing/pellet/sphalerite"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfc:metal/ingot/zinc"
+        },
+        {
+          "type": "tfcm:ore_enabled",
+          "ore": "sphalerite"
+        }
+      ],
+      "reason": "Crude Bloomery materials are unavailable",
+      "recipe": "tfie:bloomery/pellet/sphalerite"
+    }
+  ],
+  "type": "immersivegeology:bloomery",
+  "input": {
+    "item": "tfcm:ore_processing/pellet/sphalerite"
+  },
+  "result": {
+    "id": "tfc:metal/ingot/zinc"
+  },
+  "time": 400
+}

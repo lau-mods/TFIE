@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/ostrum"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/plate/ostrum"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "ostrum"
+        }
+      ],
+      "reason": "plate shape for ostrum is unavailable",
+      "recipe": "tfie:metalpress/plate/ostrum"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "tag": "c:ingots/ostrum"
+  },
+  "mold": "immersiveengineering:mold_plate",
+  "result": {
+    "id": "tfcm:metal/plate/ostrum"
+  }
+}

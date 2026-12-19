@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/desh"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/rod/desh"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "desh"
+        }
+      ],
+      "reason": "rod shape for desh is unavailable",
+      "recipe": "tfie:metalpress/rod/desh"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "tag": "c:ingots/desh"
+  },
+  "mold": "immersiveengineering:mold_rod",
+  "result": {
+    "count": 2,
+    "id": "tfcm:metal/rod/desh"
+  }
+}

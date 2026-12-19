@@ -41,13 +41,13 @@ import java.util.stream.Collectors;
 public final class IntegrationAcceptanceGameTests
 {
     private static final String TEMPLATE = "gametest/empty_platform";
-    private static final List<String> BRIQUETS = List.of(
+    private static final List<String> PELLETS = List.of(
             "native_copper", "native_gold", "hematite", "native_silver", "cassiterite",
             "bismuthinite", "garnierite", "malachite", "magnetite", "limonite", "sphalerite",
             "tetrahedrite", "galena", "magnesite", "bauxite", "uraninite", "chromite", "rutile",
             "zircon", "cobaltite", "stibnite", "native_platinum", "wolframite", "pyrolusite",
             "monazite", "thorianite", "native_iridium", "native_osmium", "spodumene", "carobbiite",
-            "native_naquadah", "mithril_matrix", "borax");
+            "native_naquadah", "mithril_matrix", "borax", "desh", "ostrum", "calorite");
     private static final List<ArcRoute> ARC_ROUTES = List.of(
             arc("bismuth_bronze", 3, "tfc:metal/ingot/copper", 3,
                     ingredient("tfc:metal/ingot/zinc", 1), ingredient("tfc:metal/ingot/bismuth", 1)),
@@ -214,13 +214,13 @@ public final class IntegrationAcceptanceGameTests
                 pressExpected.add("metalpress/" + shape + "/" + metal.id());
         assertRecipeSet(helper, "metalpress/", pressExpected);
 
-        Set<String> briquetExpected = BRIQUETS.stream().filter(ore ->
+        Set<String> pelletExpected = PELLETS.stream().filter(ore ->
                         !(ore.equals("chromite") && !ModList.get().isLoaded("firmalife"))
                                 && !(ore.equals("hematite") && disabledMaterials())
                                 && !(ore.equals("rutile") && disabledMaterials()))
-                .map(ore -> "arcfurnace/briquet/" + ore)
+                .map(ore -> "arcfurnace/pellet/" + ore)
                 .collect(Collectors.toCollection(LinkedHashSet::new));
-        assertRecipeSet(helper, "arcfurnace/briquet/", briquetExpected);
+        assertRecipeSet(helper, "arcfurnace/pellet/", pelletExpected);
 
         Set<String> alloyExpected = ARC_ROUTES.stream()
                 .filter(route -> !route.path().equals("steel"))
@@ -234,7 +234,7 @@ public final class IntegrationAcceptanceGameTests
 
         Set<String> blastExpected = Set.of("hematite", "magnetite", "limonite").stream()
                 .filter(ore -> !ore.equals("hematite") || !disabledMaterials())
-                .map(ore -> "blastfurnace/briquet/" + ore)
+                .map(ore -> "blastfurnace/pellet/" + ore)
                 .collect(Collectors.toCollection(LinkedHashSet::new));
         blastExpected.add("blastfurnace/cast_iron");
         assertRecipeSet(helper, "blastfurnace/", blastExpected);
@@ -265,14 +265,14 @@ public final class IntegrationAcceptanceGameTests
             woodExpected.addAll(sawmillPaths(OVERDIMS_WOODS));
         assertRecipeSet(helper, "sawmill/", woodExpected);
         if("all".equals(System.getProperty("tfie.gametest.expectedMod")))
-            helper.assertTrue(pressExpected.size() == 252 && briquetExpected.size() == 33
+            helper.assertTrue(pressExpected.size() == 252 && pelletExpected.size() == 36
                             && alloyExpected.size() == 19 && woodExpected.size() == 144,
-                    "The all-mod configuration must reach the 252/33/19/144 maxima");
+                    "The all-mod configuration must reach the 252/36/19/144 maxima");
         if(disabledMaterials())
         {
             helper.assertTrue(pressExpected.stream().noneMatch(path -> path.endsWith("/titanium"))
-                            && !briquetExpected.contains("arcfurnace/briquet/hematite")
-                            && !briquetExpected.contains("arcfurnace/briquet/rutile"),
+                            && !pelletExpected.contains("arcfurnace/pellet/hematite")
+                            && !pelletExpected.contains("arcfurnace/pellet/rutile"),
                     "Disabled metal and ore rows must be omitted without replacement");
         }
         helper.succeed();
@@ -327,16 +327,16 @@ public final class IntegrationAcceptanceGameTests
         assertSelected(helper, copper, additives("tfc:metal/ingot/nickel", "tfc:metal/ingot/zinc"),
                 inventory, "tfie:arcfurnace/alloy/constantan");
 
-        ItemStack briquet = disabledMaterials()
-                ? item("tfcm:ore_processing/briquet/magnetite")
-                : item("tfcm:ore_processing/briquet/hematite");
+        ItemStack pellet = disabledMaterials()
+                ? item("tfcm:ore_processing/pellet/magnetite")
+                : item("tfcm:ore_processing/pellet/hematite");
         for(int mode = 0; mode <= 8; mode++)
         {
             ItemStackHandler basicInventory = mode == 0 ? new ItemStackHandler(26) : arcInventory(mode);
-            RecipeHolder<ArcFurnaceRecipe> selected = ArcFurnaceRecipeSelection.find(helper.getLevel(), briquet,
+            RecipeHolder<ArcFurnaceRecipe> selected = ArcFurnaceRecipeSelection.find(helper.getLevel(), pellet,
                     NonNullList.withSize(4, ItemStack.EMPTY), basicInventory);
-            helper.assertTrue(selected != null && selected.id().getPath().startsWith("arcfurnace/briquet/"),
-                    "Briquet processing must work without a Blueprint and in mode " + mode);
+            helper.assertTrue(selected != null && selected.id().getPath().startsWith("arcfurnace/pellet/"),
+                    "Pellet processing must work without a Blueprint and in mode " + mode);
 
             RecipeHolder<ArcFurnaceRecipe> glass = ArcFurnaceRecipeSelection.find(helper.getLevel(),
                     itemWithCount("minecraft:glass", 2),

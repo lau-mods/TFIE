@@ -68,7 +68,7 @@ await scenario(async ({ clients }) => {
     [2, 'tfie:arc_furnace_blueprint[tfie:arc_furnace_mode=8]'],
     [3, 'tfc:metal/ingot/brass'],
     [4, 'tfc:metal/ingot/bismuth_bronze'],
-    [5, 'tfcm:ore_processing/briquet/magnetite'],
+    [5, 'tfcm:ore_processing/pellet/magnetite'],
     [6, 'tfc:metal/ingot/cast_iron'],
     [7, 'immersiveengineering:insulating_glass'],
   ]) command(client, `item replace entity @s hotbar.${slot} with ${item}`);

@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/calorite"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/plate/calorite"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "calorite"
+        }
+      ],
+      "reason": "plate shape for calorite is unavailable",
+      "recipe": "tfie:metalpress/plate/calorite"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "tag": "c:ingots/calorite"
+  },
+  "mold": "immersiveengineering:mold_plate",
+  "result": {
+    "id": "tfcm:metal/plate/calorite"
+  }
+}

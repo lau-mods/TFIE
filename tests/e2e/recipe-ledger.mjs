@@ -20,7 +20,7 @@ await scenario(async ({ clients }) => {
       label: 'hematite-without-ie-crusher-use-after-reload' },
     { slot: 2, key: 'u', tab: 2, acId: 'AC-F027-006',
       label: 'steel-plate-without-arc-recycling-after-reload' },
-    { slot: 3, key: 'u', tab: 2, acId: 'AC-F027-006', label: 'adopted-briquet-arc-remains' },
+    { slot: 3, key: 'u', tab: 2, acId: 'AC-F027-006', label: 'adopted-pellet-arc-remains' },
   ];
   if (disabledMaterials) {
     captures.push({ slot: 1, key: 'u', tab: 2, acId: 'AC-F027-006',
@@ -30,6 +30,6 @@ await scenario(async ({ clients }) => {
     [0, 'minecraft:white_wool'],
     [1, 'tfc:ore/normal_hematite/granite'],
     [2, 'immersiveengineering:plate_steel'],
-    [3, 'tfcm:ore_processing/briquet/native_copper'],
+    [3, 'tfcm:ore_processing/pellet/native_copper'],
   ], captures);
 });

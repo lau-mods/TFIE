@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/ostrum"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/wire/ostrum"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "ostrum"
+        }
+      ],
+      "reason": "wire shape for ostrum is unavailable",
+      "recipe": "tfie:metalpress/wire/ostrum"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "tag": "c:ingots/ostrum"
+  },
+  "mold": "immersiveengineering:mold_wire",
+  "result": {
+    "count": 4,
+    "id": "tfcm:metal/wire/ostrum"
+  }
+}

@@ -45,7 +45,7 @@ side="BOTH"
 [[dependencies.${mod_id}]]
 modId="tfcm"
 type="required"
-versionRange="[2.2.1,)"
+versionRange="[${tfcm_version},)"
 ordering="AFTER"
 side="BOTH"
 

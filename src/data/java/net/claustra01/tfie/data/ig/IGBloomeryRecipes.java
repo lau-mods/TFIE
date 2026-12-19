@@ -27,34 +27,34 @@ public final class IGBloomeryRecipes extends RecipeProvider
     @Override
     protected void buildRecipes(RecipeOutput output)
     {
-        briquet(output, "native_copper", "copper", 200);
-        briquet(output, "malachite", "copper", 200);
-        briquet(output, "tetrahedrite", "copper", 200);
-        briquet(output, "cassiterite", "tin", 400);
-        briquet(output, "sphalerite", "zinc", 400);
-        briquet(output, "garnierite", "nickel", 400);
-        briquet(output, "native_gold", "gold", 200);
-        briquet(output, "native_silver", "silver", 200);
-        briquet(output, "bismuthinite", "bismuth", 200);
-        briquet(output, "galena", Metal.LEAD, 200);
-        briquet(output, "stibnite", Metal.ANTIMONY, 400);
+        pellet(output, "native_copper", "copper", 200);
+        pellet(output, "malachite", "copper", 200);
+        pellet(output, "tetrahedrite", "copper", 200);
+        pellet(output, "cassiterite", "tin", 400);
+        pellet(output, "sphalerite", "zinc", 400);
+        pellet(output, "garnierite", "nickel", 400);
+        pellet(output, "native_gold", "gold", 200);
+        pellet(output, "native_silver", "silver", 200);
+        pellet(output, "bismuthinite", "bismuth", 200);
+        pellet(output, "galena", Metal.LEAD, 200);
+        pellet(output, "stibnite", Metal.ANTIMONY, 400);
     }
 
-    private static void briquet(RecipeOutput output, String ore, String metal, int time)
+    private static void pellet(RecipeOutput output, String ore, String metal, int time)
     {
-        briquet(output, ore, ResourceLocation.fromNamespaceAndPath("tfc", "metal/ingot/" + metal), List.of(), time);
+        pellet(output, ore, ResourceLocation.fromNamespaceAndPath("tfc", "metal/ingot/" + metal), List.of(), time);
     }
 
-    private static void briquet(RecipeOutput output, String ore, Metal metal, int time)
+    private static void pellet(RecipeOutput output, String ore, Metal metal, int time)
     {
-        briquet(output, ore, ResourceLocation.fromNamespaceAndPath("tfcm", "metal/ingot/" + metal.id()),
+        pellet(output, ore, ResourceLocation.fromNamespaceAndPath("tfcm", "metal/ingot/" + metal.id()),
                 List.of(metal), time);
     }
 
-    private static void briquet(RecipeOutput output, String ore, ResourceLocation result, List<Metal> metals, int time)
+    private static void pellet(RecipeOutput output, String ore, ResourceLocation result, List<Metal> metals, int time)
     {
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(TFIE.MOD_ID, "bloomery/briquet/" + ore);
-        ResourceLocation input = ResourceLocation.fromNamespaceAndPath("tfcm", "ore_processing/briquet/" + ore);
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(TFIE.MOD_ID, "bloomery/pellet/" + ore);
+        ResourceLocation input = ResourceLocation.fromNamespaceAndPath("tfcm", "ore_processing/pellet/" + ore);
         BloomeryRecipe recipe = new BloomeryRecipe(
                 new IngredientWithSize(Ingredient.of(BuiltInRegistries.ITEM.get(input)), 1),
                 new TagOutput(BuiltInRegistries.ITEM.get(result)), time);

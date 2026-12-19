@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/ferroboron"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/wire/ferroboron"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "ferroboron"
+        }
+      ],
+      "reason": "wire shape for ferroboron is unavailable",
+      "recipe": "tfie:metalpress/wire/ferroboron"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "tag": "c:ingots/ferroboron"
+  },
+  "mold": "immersiveengineering:mold_wire",
+  "result": {
+    "count": 4,
+    "id": "tfcm:metal/wire/ferroboron"
+  }
+}

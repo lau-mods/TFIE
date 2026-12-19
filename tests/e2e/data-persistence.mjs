@@ -67,7 +67,7 @@ await scenario(async ({ clients }) => {
 
   for (const [slot, id, count] of [
     [0, 'tfc:metal/ingot/copper', 9],
-    [2, 'tfcm:ore_processing/briquet/magnetite', 1],
+    [2, 'tfcm:ore_processing/pellet/magnetite', 1],
     [12, 'tfc:metal/ingot/zinc', 1],
     [23, 'immersiveengineering:graphite_electrode', 1],
     [24, 'immersiveengineering:graphite_electrode', 1],
@@ -77,7 +77,7 @@ await scenario(async ({ clients }) => {
         + `componentNBT[1].inventory.Items append value {Slot:${slot},id:"${id}",count:${count}}`);
   }
 
-  // Full output slots force the completed Briquet process to retain its reservation and waiting state.
+  // Full output slots force the completed Pellet process to retain its reservation and waiting state.
   for (let slot = 16; slot <= 21; slot++) {
     await mct(client, 'chat', 'command', `data modify block ${arcMaster.join(' ')} `
         + `componentNBT[1].inventory.Items append value {Slot:${slot},id:"minecraft:cobblestone",count:32}`);
@@ -94,20 +94,20 @@ await scenario(async ({ clients }) => {
   command(client, `fill ${energyStart.join(' ')} ${energyEnd.join(' ')} immersiveengineering:capacitor_creative`);
 
   const hasBothProcesses = value => value.includes('tfie:arcfurnace/alloy/brass')
-      && value.includes('tfie:arcfurnace/briquet/magnetite')
+      && value.includes('tfie:arcfurnace/pellet/magnetite')
       && value.includes('process_processTick');
   const running = await waitFor(() => blockData(arcMaster), hasBothProcesses, 15_000);
   if (!hasBothProcesses(running)) throw new Error(`Arc did not start both server processes: ${running}`);
-  screenshot(client, 'AC-F028-003', 'server-selected-alloy-and-briquet-processes');
+  screenshot(client, 'AC-F028-003', 'server-selected-alloy-and-pellet-processes');
   await mct(client, 'input', 'key', 'press', 'escape');
 
   await sleep(7_000);
   command(client, `fill ${energyStart.join(' ')} ${energyEnd.join(' ')} minecraft:air`);
   const beforeReconnect = await waitFor(() => blockData(arcMaster),
       state => state.includes('energy: 0'), 15_000);
-  for (const expected of ['tfie:arcfurnace/alloy/brass', 'tfie:arcfurnace/briquet/magnetite',
+  for (const expected of ['tfie:arcfurnace/alloy/brass', 'tfie:arcfurnace/pellet/magnetite',
     'tfie:arc_furnace_blueprint', 'mode=1|', 'tfc:metal/ingot/copper',
-    'tfc:metal/ingot/zinc', 'tfcm:ore_processing/briquet/magnetite', 'process_inputAmounts']) {
+    'tfc:metal/ingot/zinc', 'tfcm:ore_processing/pellet/magnetite', 'process_inputAmounts']) {
     if (!beforeReconnect.includes(expected)) {
       throw new Error(`Arc server state before reconnect lacks ${expected}: ${beforeReconnect}`);
     }
@@ -122,7 +122,7 @@ await scenario(async ({ clients }) => {
     throw new Error(`Arc recipes or progress changed without FE across reconnect: before=${beforeReconnect} after=${afterReconnect}`);
   }
 
-  // Releasing one output slot commits the waiting Briquet process once.
+  // Releasing one output slot commits the waiting Pellet process once.
   const outputPath = 'componentNBT[1].inventory.Items[{Slot:21}]';
   await mct(client, 'chat', 'command', `data remove block ${arcMaster.join(' ')} `
       + outputPath);

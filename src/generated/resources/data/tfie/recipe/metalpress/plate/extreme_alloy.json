@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/extreme_alloy"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/plate/extreme_alloy"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "extreme_alloy"
+        }
+      ],
+      "reason": "plate shape for extreme_alloy is unavailable",
+      "recipe": "tfie:metalpress/plate/extreme_alloy"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "tag": "c:ingots/extreme_alloy"
+  },
+  "mold": "immersiveengineering:mold_plate",
+  "result": {
+    "id": "tfcm:metal/plate/extreme_alloy"
+  }
+}

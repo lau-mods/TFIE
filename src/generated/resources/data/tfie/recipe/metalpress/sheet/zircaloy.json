@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/zircaloy"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/sheet/zircaloy"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "zircaloy"
+        }
+      ],
+      "reason": "sheet shape for zircaloy is unavailable",
+      "recipe": "tfie:metalpress/sheet/zircaloy"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "basePredicate": {
+      "tag": "c:ingots/zircaloy"
+    },
+    "count": 2
+  },
+  "mold": "tfie:mold_sheet",
+  "result": {
+    "id": "tfcm:metal/sheet/zircaloy"
+  }
+}

@@ -98,7 +98,7 @@ public final class RegistryGameTests
         Map<String, String> minimumVersions = Map.of(
                 "tfc", "[4.2.16,)",
                 "immersiveengineering", "[12.4.2-194,)",
-                "tfcm", "[2.2.1,)",
+                "tfcm", "[2.6.7,)",
                 "patchouli", "[1.21.1-93,)",
                 "firmalife", "[3.0.16,)",
                 "advancedtfctech", "[3.3,)",
@@ -319,11 +319,11 @@ public final class RegistryGameTests
                 helper.assertTrue(helper.getLevel().getRecipeManager().byKey(
                                 ResourceLocation.parse("tfie:metalpress/plate/titanium")).isEmpty()
                                 && helper.getLevel().getRecipeManager().byKey(
-                                ResourceLocation.parse("tfie:arcfurnace/briquet/hematite")).isEmpty(),
+                                ResourceLocation.parse("tfie:arcfurnace/pellet/hematite")).isEmpty(),
                         "Disabled TFCM materials must omit only their recipes");
                 helper.assertTrue(log.toString().contains("tfie:metalpress/plate/titanium")
                                 && log.toString().contains("plate shape for titanium is unavailable")
-                                && log.toString().contains("tfie:arcfurnace/briquet/hematite")
+                                && log.toString().contains("tfie:arcfurnace/pellet/hematite")
                                 && log.toString().contains("Arc Furnace materials are unavailable"),
                         "Reload logging must use the shipped disabled-metal and disabled-ore reasons");
             }

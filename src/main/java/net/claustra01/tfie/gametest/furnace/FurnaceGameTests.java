@@ -125,40 +125,43 @@ public final class FurnaceGameTests
     private static final String TEMPLATE = "gametest/empty_platform";
     private static final BlockPos ARC_RESTART_ORIGIN = new BlockPos(1024, 96, 1024);
 
-    private static final List<BriquetExpected> BRIQUETS = List.of(
-            briquet("native_copper", "tfc:metal/ingot/copper"),
-            briquet("native_gold", "tfc:metal/ingot/gold"),
-            briquet("hematite", "tfc:metal/ingot/cast_iron"),
-            briquet("native_silver", "tfc:metal/ingot/silver"),
-            briquet("cassiterite", "tfc:metal/ingot/tin"),
-            briquet("bismuthinite", "tfc:metal/ingot/bismuth"),
-            briquet("garnierite", "tfc:metal/ingot/nickel"),
-            briquet("malachite", "tfc:metal/ingot/copper"),
-            briquet("magnetite", "tfc:metal/ingot/cast_iron"),
-            briquet("limonite", "tfc:metal/ingot/cast_iron"),
-            briquet("sphalerite", "tfc:metal/ingot/zinc"),
-            briquet("tetrahedrite", "tfc:metal/ingot/copper"),
-            briquet("galena", "tfcm:metal/ingot/lead"),
-            briquet("magnesite", "tfcm:metal/ingot/magnesium"),
-            briquet("bauxite", "tfcm:metal/ingot/aluminum"),
-            briquet("uraninite", "tfcm:metal/ingot/uranium"),
-            briquet("chromite", "firmalife:metal/ingot/chromium"),
-            briquet("rutile", "tfcm:metal/ingot/titanium"),
-            briquet("zircon", "tfcm:metal/ingot/zirconium"),
-            briquet("cobaltite", "tfcm:metal/ingot/cobalt"),
-            briquet("stibnite", "tfcm:metal/ingot/antimony"),
-            briquet("native_platinum", "tfcm:metal/ingot/platinum"),
-            briquet("wolframite", "tfcm:metal/ingot/tungsten"),
-            briquet("pyrolusite", "tfcm:metal/ingot/manganese"),
-            briquet("monazite", "tfcm:metal/ingot/neodymium"),
-            briquet("thorianite", "tfcm:metal/ingot/thorium"),
-            briquet("native_iridium", "tfcm:metal/ingot/iridium"),
-            briquet("native_osmium", "tfcm:metal/ingot/osmium"),
-            briquet("spodumene", "tfcm:metal/ingot/lithium"),
-            briquet("carobbiite", "tfcm:metal/ingot/beryllium"),
-            briquet("native_naquadah", "tfcm:metal/ingot/naquadah"),
-            briquet("mithril_matrix", "tfcm:metal/ingot/mithril"),
-            briquet("borax", "tfcm:metal/ingot/boron"));
+    private static final List<PelletExpected> PELLETS = List.of(
+            pellet("native_copper", "tfc:metal/ingot/copper"),
+            pellet("native_gold", "tfc:metal/ingot/gold"),
+            pellet("hematite", "tfc:metal/ingot/cast_iron"),
+            pellet("native_silver", "tfc:metal/ingot/silver"),
+            pellet("cassiterite", "tfc:metal/ingot/tin"),
+            pellet("bismuthinite", "tfc:metal/ingot/bismuth"),
+            pellet("garnierite", "tfc:metal/ingot/nickel"),
+            pellet("malachite", "tfc:metal/ingot/copper"),
+            pellet("magnetite", "tfc:metal/ingot/cast_iron"),
+            pellet("limonite", "tfc:metal/ingot/cast_iron"),
+            pellet("sphalerite", "tfc:metal/ingot/zinc"),
+            pellet("tetrahedrite", "tfc:metal/ingot/copper"),
+            pellet("galena", "tfcm:metal/ingot/lead"),
+            pellet("magnesite", "tfcm:metal/ingot/magnesium"),
+            pellet("bauxite", "tfcm:metal/ingot/aluminum"),
+            pellet("uraninite", "tfcm:metal/ingot/uranium"),
+            pellet("chromite", "firmalife:metal/ingot/chromium"),
+            pellet("rutile", "tfcm:metal/ingot/titanium"),
+            pellet("zircon", "tfcm:metal/ingot/zirconium"),
+            pellet("cobaltite", "tfcm:metal/ingot/cobalt"),
+            pellet("stibnite", "tfcm:metal/ingot/antimony"),
+            pellet("native_platinum", "tfcm:metal/ingot/platinum"),
+            pellet("wolframite", "tfcm:metal/ingot/tungsten"),
+            pellet("pyrolusite", "tfcm:metal/ingot/manganese"),
+            pellet("monazite", "tfcm:metal/ingot/neodymium"),
+            pellet("thorianite", "tfcm:metal/ingot/thorium"),
+            pellet("native_iridium", "tfcm:metal/ingot/iridium"),
+            pellet("native_osmium", "tfcm:metal/ingot/osmium"),
+            pellet("spodumene", "tfcm:metal/ingot/lithium"),
+            pellet("carobbiite", "tfcm:metal/ingot/beryllium"),
+            pellet("native_naquadah", "tfcm:metal/ingot/naquadah"),
+            pellet("mithril_matrix", "tfcm:metal/ingot/mithril"),
+            pellet("borax", "tfcm:metal/ingot/boron"),
+            pellet("desh", "tfcm:metal/ingot/desh"),
+            pellet("ostrum", "tfcm:metal/ingot/ostrum"),
+            pellet("calorite", "tfcm:metal/ingot/calorite"));
 
     private static final List<ArcExpected> ARC_ALLOYS = List.of(
             arc("bismuth_bronze", 3, "copper", 3, 5, 128000, 250),
@@ -225,9 +228,9 @@ public final class FurnaceGameTests
 
         assertArcCommitAndWaiting(helper);
         for(String ore : new String[]{"hematite", "magnetite", "limonite"})
-            if(optionalRecipe(helper, "tfie:blastfurnace/briquet/" + ore) != null)
+            if(optionalRecipe(helper, "tfie:blastfurnace/pellet/" + ore) != null)
             {
-                String input = "tfcm:ore_processing/briquet/" + ore;
+                String input = "tfcm:ore_processing/pellet/" + ore;
                 assertBlastFurnaceProcessing(helper, false, input);
                 assertBlastFurnaceProcessing(helper, true, input);
             }
@@ -249,10 +252,10 @@ public final class FurnaceGameTests
                 new BlockPos(1, 2, 1), new BlockPos(2, 0, 4), new BlockPos(2, 1, 2));
         ArcFurnaceLogic.State arcState = arc.state();
         IItemHandler arcInput = itemCapability(helper, arc.origin().offset(1, 3, 2));
-        ItemStack briquet = item("tfcm:ore_processing/briquet/magnetite");
-        helper.assertTrue(arcInput.insertItem(0, briquet.copy(), false).isEmpty()
-                        && arcState.getInventory().getStackInSlot(0).is(briquet.getItem()),
-                "A formed Arc must receive its Briquet through the machine input capability");
+        ItemStack pellet = item("tfcm:ore_processing/pellet/magnetite");
+        helper.assertTrue(arcInput.insertItem(0, pellet.copy(), false).isEmpty()
+                        && arcState.getInventory().getStackInSlot(0).is(pellet.getItem()),
+                "A formed Arc must receive its Pellet through the machine input capability");
         helper.assertTrue(arcInput.insertItem(1, ModItems.ARC_FURNACE_BLUEPRINT.toStack(), false)
                         .is(ModItems.ARC_FURNACE_BLUEPRINT.get()),
                 "The formed Arc input capability must reject automatic Blueprint insertion");
@@ -262,7 +265,7 @@ public final class FurnaceGameTests
             arcState.getInventory().setStackInSlot(slot, item("immersiveengineering:graphite_electrode"));
         arcState.getEnergy().receiveEnergy(ArcFurnaceLogic.ENERGY_CAPACITY, false);
         ArcFurnaceProcess arcProcess = new ArcFurnaceProcess(
-                arcRecipeHolder(helper, "tfie:arcfurnace/briquet/magnetite"), 7L, 0, 12, 13, 14, 15);
+                arcRecipeHolder(helper, "tfie:arcfurnace/pellet/magnetite"), 7L, 0, 12, 13, 14, 15);
         arcProcess.setInputAmounts(1, 0, 0, 0, 0);
         arcProcess.processTick = arcProcess.getMaxTicks(helper.getLevel()) - 1;
         CompoundTag arcSave = new CompoundTag();
@@ -292,14 +295,14 @@ public final class FurnaceGameTests
                 new BlockPos(8, 2, 1), new BlockPos(1, 1, 2), new BlockPos(1, 1, 1));
         runBlastFurnace(helper, blast.state().getInventory(), blast.state().getInventory(),
                 blast.state().getStateView(),
-                blast.helper()::tickServer, item("tfcm:ore_processing/briquet/magnetite"), "formed Blast Furnace");
+                blast.helper()::tickServer, item("tfcm:ore_processing/pellet/magnetite"), "formed Blast Furnace");
         FormedMachine<AdvBlastFurnaceLogic.State> improved = form(helper,
                 new ImprovedBlastfurnaceMultiblock(), new BlockPos(12, 2, 1),
                 new BlockPos(1, 1, 2), new BlockPos(1, 1, 1));
         IItemHandler improvedInput = itemCapability(helper, improved.origin().offset(1, 3, 1));
         runBlastFurnace(helper, improved.state().getInventory(), improvedInput,
                 improved.state().getStateView(),
-                improved.helper()::tickServer, item("tfcm:ore_processing/briquet/limonite"),
+                improved.helper()::tickServer, item("tfcm:ore_processing/pellet/limonite"),
                 "formed Improved Blast Furnace");
         FormedMachine<AlloySmelterLogic.State> kiln = form(helper, new AlloySmelterMultiblock(),
                 new BlockPos(17, 2, 1), new BlockPos(1, 1, 1), new BlockPos(0, 0, 1));
@@ -494,17 +497,17 @@ public final class FurnaceGameTests
     }
 
     @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID)
-    public static void arc_briquet_recipe_table(GameTestHelper helper)
+    public static void arc_pellet_recipe_table(GameTestHelper helper)
     {
         boolean disabledMaterials = isDisabledMaterialsRun();
-        for(BriquetExpected expected : BRIQUETS)
+        for(PelletExpected expected : PELLETS)
         {
             String ore = expected.ore;
-            Recipe<?> value = optionalRecipe(helper, "tfie:arcfurnace/briquet/" + ore);
+            Recipe<?> value = optionalRecipe(helper, "tfie:arcfurnace/pellet/" + ore);
             if(disabledMaterials && (ore.equals("hematite") || ore.equals("rutile")))
             {
                 helper.assertTrue(value == null,
-                        "A Briquet with a disabled ore or output metal must not have an Arc recipe: " + ore);
+                        "A Pellet with a disabled ore or output metal must not have an Arc recipe: " + ore);
                 continue;
             }
             if(ore.equals("chromite") && !ModList.get().isLoaded("firmalife"))
@@ -513,14 +516,14 @@ public final class FurnaceGameTests
                 continue;
             }
             ModeAwareArcFurnaceRecipe recipe = cast(helper, value, ModeAwareArcFurnaceRecipe.class, ore);
-            ItemStack input = item("tfcm:ore_processing/briquet/" + ore);
+            ItemStack input = item("tfcm:ore_processing/pellet/" + ore);
             ItemStack output = recipe.getBaseOutputs().getFirst();
             helper.assertTrue(recipe.mode() == 0 && recipe.getTotalProcessEnergy() == 51200
                             && recipe.getTotalProcessTime() == 100 && recipe.input.getCount() == 1
                             && recipe.additives.isEmpty() && recipe.slag.get().isEmpty()
                             && recipe.input.test(input) && output.is(item(expected.output).getItem())
                             && output.getCount() == 1,
-                    ore + " must be a one-Briquet basic Arc process with no additives or slag");
+                    ore + " must be a one-Pellet basic Arc process with no additives or slag");
             for(int mode = 0; mode <= 8; mode++)
             {
                 ItemStackHandler inventory = new ItemStackHandler(26);
@@ -533,7 +536,7 @@ public final class FurnaceGameTests
                 }
                 RecipeHolder<ArcFurnaceRecipe> selected = ArcFurnaceRecipeSelection.find(helper.getLevel(), input,
                         NonNullList.withSize(4, ItemStack.EMPTY), inventory);
-                helper.assertTrue(selected != null && selected.id().equals(id("tfie:arcfurnace/briquet/" + ore)),
+                helper.assertTrue(selected != null && selected.id().equals(id("tfie:arcfurnace/pellet/" + ore)),
                         ore + " did not start in Blueprint mode " + mode);
                 ArcFurnaceLogic.State processed = completeArcProcess(helper, selected, mode, input.copy(), List.of());
                 ItemStack processedOutput = processed.getInventory().getStackInSlot(16);
@@ -545,8 +548,8 @@ public final class FurnaceGameTests
             }
         }
         for(String excluded : new String[]{"cinnabar", "cryolite", "graphite", "sulfur"})
-            helper.assertTrue(optionalRecipe(helper, "tfie:arcfurnace/briquet/" + excluded) == null,
-                    excluded + " must not gain a Briquet Arc recipe");
+            helper.assertTrue(optionalRecipe(helper, "tfie:arcfurnace/pellet/" + excluded) == null,
+                    excluded + " must not gain a Pellet Arc recipe");
         for(String metal : new String[]{"aluminum", "ardite", "cobalt", "copper", "gold", "iron", "lead",
                 "nickel", "osmium", "platinum", "silver", "tin", "tungsten", "uranium", "zinc"})
             for(String prefix : new String[]{"ore_", "raw_ore_", "raw_block_"})
@@ -560,9 +563,9 @@ public final class FurnaceGameTests
             assertMissing(helper, "immersiveengineering:arcfurnace/alloy_" + alloy);
         for(String fixed : new String[]{"netherite_scrap", "steel", "insulating_glass"})
             assertMissing(helper, "immersiveengineering:arcfurnace/" + fixed);
-        for(BriquetExpected expected : BRIQUETS)
+        for(PelletExpected expected : PELLETS)
         {
-            for(String stage : new String[]{"powder", "pellet", "chunks", "dirty_dust", "rocky_chunks"})
+            for(String stage : new String[]{"powder", "chunks", "dirty_dust", "rocky_chunks"})
                 assertNoArcRecipeIfRegistered(helper, "tfcm:ore_processing/" + stage + "/" + expected.ore);
             for(String grade : new String[]{"small", "poor", "normal", "rich"})
             {
@@ -896,12 +899,12 @@ public final class FurnaceGameTests
     public static void arc_basic_processing_and_persistence_contract(GameTestHelper helper)
     {
         String ore = isDisabledMaterialsRun() ? "magnetite" : "hematite";
-        RecipeHolder<ArcFurnaceRecipe> briquetHolder = arcRecipeHolder(helper,
-                "tfie:arcfurnace/briquet/" + ore);
-        ModeAwareArcFurnaceRecipe briquet = cast(helper, briquetHolder.value(),
-                ModeAwareArcFurnaceRecipe.class, briquetHolder.id().toString());
+        RecipeHolder<ArcFurnaceRecipe> pelletHolder = arcRecipeHolder(helper,
+                "tfie:arcfurnace/pellet/" + ore);
+        ModeAwareArcFurnaceRecipe pellet = cast(helper, pelletHolder.value(),
+                ModeAwareArcFurnaceRecipe.class, pelletHolder.id().toString());
         ItemStackHandler inventory = new ItemStackHandler(26);
-        ItemStack input = item("tfcm:ore_processing/briquet/" + ore);
+        ItemStack input = item("tfcm:ore_processing/pellet/" + ore);
         inventory.setStackInSlot(0, input);
         NonNullList<ItemStack> additives = NonNullList.withSize(4, ItemStack.EMPTY);
         for(int mode = 0; mode <= 8; mode++)
@@ -916,18 +919,18 @@ public final class FurnaceGameTests
             }
             RecipeHolder<ArcFurnaceRecipe> selected = ArcFurnaceRecipeSelection.find(helper.getLevel(), input,
                     additives, inventory);
-            helper.assertTrue(selected != null && selected.value() == briquet,
-                    "Briquet processing must remain available without a Blueprint and in every mode");
+            helper.assertTrue(selected != null && selected.value() == pellet,
+                    "Pellet processing must remain available without a Blueprint and in every mode");
         }
         ItemStack saved = inventory.getStackInSlot(1).copy();
         helper.assertTrue(saved.get(ModDataComponents.ARC_FURNACE_MODE) == 8 && saved.getCount() == 1,
                 "Blueprint mode and count must survive inventory copying and machine persistence");
 
-        ArcFurnaceProcess process = new ArcFurnaceProcess(briquetHolder, 42L, 0, 12, 13, 14, 15);
+        ArcFurnaceProcess process = new ArcFurnaceProcess(pelletHolder, 42L, 0, 12, 13, 14, 15);
         process.processTick = 37;
         process.setInputAmounts(1, 0, 0, 0, 0);
         CompoundTag savedProcess = new CompoundTag();
-        savedProcess.putString("recipe", briquetHolder.id().toString());
+        savedProcess.putString("recipe", pelletHolder.id().toString());
         savedProcess.putInt("process_processTick", process.processTick);
         process.writeExtraDataToNBT(savedProcess, helper.getLevel().registryAccess());
         helper.assertTrue(!savedProcess.getString("tfie_recipe_snapshot").isEmpty()
@@ -1187,7 +1190,7 @@ public final class FurnaceGameTests
                 RecipeLedgerGameTests.assertReloadedLedger(helper);
                 RecipeLedgerGameTests.assertNamespaceControl(helper);
                 ModeAwareArcFurnaceRecipe changed = recipe(helper,
-                        "tfie:arcfurnace/briquet/magnetite", ModeAwareArcFurnaceRecipe.class);
+                        "tfie:arcfurnace/pellet/magnetite", ModeAwareArcFurnaceRecipe.class);
                 helper.assertTrue(changed.getTotalProcessTime() == 101
                                 && changed.getTotalProcessEnergy() == 51201
                                 && changed.getBaseOutputs().getFirst().getCount() == 2,
@@ -1313,7 +1316,7 @@ public final class FurnaceGameTests
                     {
                         RecipeLedgerGameTests.assertReloadedLedger(helper);
                         RecipeLedgerGameTests.assertNamespaceControl(helper);
-                        helper.assertTrue(optionalRecipe(helper, "tfie:arcfurnace/briquet/magnetite") == null,
+                        helper.assertTrue(optionalRecipe(helper, "tfie:arcfurnace/pellet/magnetite") == null,
                                 "The datapack must actually remove the running process recipe");
                         reloaded.helper().tickServer();
                         helper.assertTrue(reloadedRunning.processTick == runningReloadProgress
@@ -1519,15 +1522,15 @@ public final class FurnaceGameTests
         {
             if(ore.equals("hematite") && disabledMaterials)
             {
-                helper.assertTrue(optionalRecipe(helper, "tfie:blastfurnace/briquet/hematite") == null,
+                helper.assertTrue(optionalRecipe(helper, "tfie:blastfurnace/pellet/hematite") == null,
                         "Disabled Hematite must not have a Blast Furnace recipe");
                 continue;
             }
-            BlastFurnaceRecipe recipe = recipe(helper, "tfie:blastfurnace/briquet/" + ore,
+            BlastFurnaceRecipe recipe = recipe(helper, "tfie:blastfurnace/pellet/" + ore,
                     BlastFurnaceRecipe.class);
             ItemStack output = recipe.output.get();
             helper.assertTrue(recipe.input.getCount() == 1
-                            && recipe.input.test(item("tfcm:ore_processing/briquet/" + ore))
+                            && recipe.input.test(item("tfcm:ore_processing/pellet/" + ore))
                             && recipe.time == 1200
                             && output.is(item("tfc:raw_iron_bloom").getItem()) && output.getCount() == 1
                             && recipe.slag.get().isEmpty(),
@@ -1554,7 +1557,7 @@ public final class FurnaceGameTests
             helper.assertTrue(optionalRecipe(helper, "immersiveengineering:blastfurnace/" + deleted) == null,
                     "Deleted Blast Furnace recipe remains: " + deleted);
         for(String rejected : new String[]{"tfc:metal/ingot/wrought_iron",
-                "tfcm:ore_processing/briquet/native_copper"})
+                "tfcm:ore_processing/pellet/native_copper"})
             helper.assertTrue(BlastFurnaceRecipe.findRecipe(helper.getLevel(), item(rejected), null) == null,
                     rejected + " must not start a Blast Furnace recipe");
         helper.assertTrue(helper.getLevel().getRecipeManager().getRecipes().stream()
@@ -1913,9 +1916,9 @@ public final class FurnaceGameTests
         return processes;
     }
 
-    private static BriquetExpected briquet(String ore, String output)
+    private static PelletExpected pellet(String ore, String output)
     {
-        return new BriquetExpected(ore, output);
+        return new PelletExpected(ore, output);
     }
 
     private static String expectedArcOutput(String path)
@@ -1998,7 +2001,7 @@ public final class FurnaceGameTests
         inventory.setStackInSlot(0, input);
         helper.assertTrue(ArcFurnaceRecipeSelection.find(helper.getLevel(), input,
                         NonNullList.withSize(4, ItemStack.EMPTY), inventory) == null,
-                "Forbidden non-Briquet input can start an Arc process: " + itemId);
+                "Forbidden non-Pellet input can start an Arc process: " + itemId);
     }
 
     private static String expectedArcPath(String main, int mode)
@@ -2214,7 +2217,7 @@ public final class FurnaceGameTests
     {
         try
         {
-            Files.createDirectories(pack.resolve("data/tfie/recipe/arcfurnace/briquet"));
+            Files.createDirectories(pack.resolve("data/tfie/recipe/arcfurnace/pellet"));
             Files.createDirectories(pack.resolve("data/tfie/recipe/arcfurnace/alloy"));
             Files.createDirectories(pack.resolve("data/tfie/recipe/alloysmelter"));
             Files.createDirectories(pack.resolve("data/example/recipe/arcfurnace"));
@@ -2223,10 +2226,10 @@ public final class FurnaceGameTests
             Files.writeString(pack.resolve("pack.mcmeta"),
                     "{\"pack\":{\"pack_format\":48,\"description\":\"TFIE GameTest Arc reload\"}}",
                     StandardCharsets.UTF_8);
-            Files.writeString(pack.resolve("data/tfie/recipe/arcfurnace/briquet/magnetite.json"), disabled
+            Files.writeString(pack.resolve("data/tfie/recipe/arcfurnace/pellet/magnetite.json"), disabled
                             ? "{\"neoforge:conditions\":[{\"type\":\"neoforge:false\"}],\"type\":\"tfie:empty\"}"
                             : "{\"type\":\"tfie:arc_furnace\",\"additives\":[],\"energy\":51201,"
-                            + "\"input\":{\"item\":\"tfcm:ore_processing/briquet/magnetite\"},"
+                            + "\"input\":{\"item\":\"tfcm:ore_processing/pellet/magnetite\"},"
                             + "\"results\":[{\"count\":2,\"id\":\"tfc:metal/ingot/cast_iron\"}],\"time\":101}",
                     StandardCharsets.UTF_8);
             Files.writeString(pack.resolve("data/tfie/recipe/arcfurnace/alloy/brass.json"),
@@ -2560,7 +2563,7 @@ public final class FurnaceGameTests
     {
     }
 
-    private record BriquetExpected(String ore, String output)
+    private record PelletExpected(String ore, String output)
     {
     }
 

@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/super_alloy"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/sheet/super_alloy"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "super_alloy"
+        }
+      ],
+      "reason": "sheet shape for super_alloy is unavailable",
+      "recipe": "tfie:metalpress/sheet/super_alloy"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "basePredicate": {
+      "tag": "c:ingots/super_alloy"
+    },
+    "count": 2
+  },
+  "mold": "tfie:mold_sheet",
+  "result": {
+    "id": "tfcm:metal/sheet/super_alloy"
+  }
+}

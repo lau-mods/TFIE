@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/high_carbon"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/wire/high_carbon"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "high_carbon"
+        }
+      ],
+      "reason": "wire shape for high_carbon is unavailable",
+      "recipe": "tfie:metalpress/wire/high_carbon"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "tag": "c:ingots/high_carbon"
+  },
+  "mold": "immersiveengineering:mold_wire",
+  "result": {
+    "count": 4,
+    "id": "tfcm:metal/wire/high_carbon"
+  }
+}

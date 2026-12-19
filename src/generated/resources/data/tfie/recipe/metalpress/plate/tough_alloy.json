@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/tough_alloy"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/plate/tough_alloy"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "tough_alloy"
+        }
+      ],
+      "reason": "plate shape for tough_alloy is unavailable",
+      "recipe": "tfie:metalpress/plate/tough_alloy"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "tag": "c:ingots/tough_alloy"
+  },
+  "mold": "immersiveengineering:mold_plate",
+  "result": {
+    "id": "tfcm:metal/plate/tough_alloy"
+  }
+}

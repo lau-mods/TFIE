@@ -924,7 +924,7 @@ public final class IGGameTests
                                 firstInTag("c:ingots/titanium"), helper.getLevel()) == null,
                         "Disabled Titanium must not fall back to the IG " + shape + " route");
             helper.assertTrue(helper.getLevel().getRecipeManager()
-                            .byKey(ResourceLocation.parse("tfie:arcfurnace/briquet/hematite")).isEmpty(),
+                            .byKey(ResourceLocation.parse("tfie:arcfurnace/pellet/hematite")).isEmpty(),
                     "Disabled Hematite must stay omitted after reload");
         }
     }

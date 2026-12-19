@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:ore_processing/pellet/cobaltite"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/cobalt"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "cobalt"
+        },
+        {
+          "type": "tfcm:ore_enabled",
+          "ore": "cobaltite"
+        }
+      ],
+      "reason": "Arc Furnace materials are unavailable",
+      "recipe": "tfie:arcfurnace/pellet/cobaltite"
+    }
+  ],
+  "type": "tfie:arc_furnace",
+  "additives": [],
+  "energy": 51200,
+  "input": {
+    "item": "tfcm:ore_processing/pellet/cobaltite"
+  },
+  "results": [
+    {
+      "id": "tfcm:metal/ingot/cobalt"
+    }
+  ],
+  "time": 100
+}

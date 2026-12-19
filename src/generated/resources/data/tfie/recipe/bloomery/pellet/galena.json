@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "immersivegeology"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:ore_processing/pellet/galena"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/lead"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "lead"
+        },
+        {
+          "type": "tfcm:ore_enabled",
+          "ore": "galena"
+        }
+      ],
+      "reason": "Crude Bloomery materials are unavailable",
+      "recipe": "tfie:bloomery/pellet/galena"
+    }
+  ],
+  "type": "immersivegeology:bloomery",
+  "input": {
+    "item": "tfcm:ore_processing/pellet/galena"
+  },
+  "result": {
+    "id": "tfcm:metal/ingot/lead"
+  },
+  "time": 200
+}

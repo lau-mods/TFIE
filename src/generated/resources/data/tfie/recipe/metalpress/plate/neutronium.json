@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/neutronium"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/plate/neutronium"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "neutronium"
+        }
+      ],
+      "reason": "plate shape for neutronium is unavailable",
+      "recipe": "tfie:metalpress/plate/neutronium"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "tag": "c:ingots/neutronium"
+  },
+  "mold": "immersiveengineering:mold_plate",
+  "result": {
+    "id": "tfcm:metal/plate/neutronium"
+  }
+}

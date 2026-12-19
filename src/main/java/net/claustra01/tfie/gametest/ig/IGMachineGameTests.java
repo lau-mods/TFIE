@@ -67,7 +67,7 @@ public final class IGMachineGameTests
     }
 
     @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID)
-    public static void ig_bloomery_briquet_recipes(GameTestHelper helper)
+    public static void ig_bloomery_pellet_recipes(GameTestHelper helper)
     {
         List<BloomeryBatch> batches = List.of(
                 new BloomeryBatch("native_copper", "tfc:metal/ingot/copper", 200),
@@ -95,12 +95,12 @@ public final class IGMachineGameTests
         IItemHandlerModifiable inventory = machine.state().getInventory(0);
         for(BloomeryBatch batch : batches)
         {
-            ItemStack input = item("tfcm:ore_processing/briquet/" + batch.ore());
+            ItemStack input = item("tfcm:ore_processing/pellet/" + batch.ore());
             BloomeryRecipe recipe = BloomeryRecipe.findRecipe(level, input);
             helper.assertTrue(recipe != null && level.getRecipeManager().byKey(bloomeryRecipeId(batch.ore()))
                             .orElseThrow().value() == recipe && recipe.time == batch.time()
                             && recipe.input.getCount() == 1,
-                    "Crude Bloomery must select the one-Briquet recipe for " + batch.ore());
+                    "Crude Bloomery must select the one-Pellet recipe for " + batch.ore());
             helper.assertTrue(inventory.insertItem(0, input, false).isEmpty(),
                     "Crude Bloomery must accept " + batch.ore());
             inventory.insertItem(1, item("immersiveengineering:coal_coke"), false);
@@ -118,7 +118,7 @@ public final class IGMachineGameTests
 
     private static ResourceLocation bloomeryRecipeId(String ore)
     {
-        return ResourceLocation.fromNamespaceAndPath(TFIE.MOD_ID, "bloomery/briquet/" + ore);
+        return ResourceLocation.fromNamespaceAndPath(TFIE.MOD_ID, "bloomery/pellet/" + ore);
     }
 
     @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID, timeoutTicks = 400)

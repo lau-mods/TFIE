@@ -28,44 +28,47 @@ import java.util.concurrent.CompletableFuture;
 
 public final class ArcFurnaceRecipes extends RecipeProvider
 {
-    private record Briquet(String ore, String output, String metal, boolean firmalife)
+    private record Pellet(String ore, String output, String metal, boolean firmalife)
     {
     }
 
-    private static final List<Briquet> BRIQUETS = List.of(
-            new Briquet("native_copper", "tfc:metal/ingot/copper", null, false),
-            new Briquet("native_gold", "tfc:metal/ingot/gold", null, false),
-            new Briquet("hematite", "tfc:metal/ingot/cast_iron", null, false),
-            new Briquet("native_silver", "tfc:metal/ingot/silver", null, false),
-            new Briquet("cassiterite", "tfc:metal/ingot/tin", null, false),
-            new Briquet("bismuthinite", "tfc:metal/ingot/bismuth", null, false),
-            new Briquet("garnierite", "tfc:metal/ingot/nickel", null, false),
-            new Briquet("malachite", "tfc:metal/ingot/copper", null, false),
-            new Briquet("magnetite", "tfc:metal/ingot/cast_iron", null, false),
-            new Briquet("limonite", "tfc:metal/ingot/cast_iron", null, false),
-            new Briquet("sphalerite", "tfc:metal/ingot/zinc", null, false),
-            new Briquet("tetrahedrite", "tfc:metal/ingot/copper", null, false),
-            new Briquet("galena", "tfcm:metal/ingot/lead", "lead", false),
-            new Briquet("magnesite", "tfcm:metal/ingot/magnesium", "magnesium", false),
-            new Briquet("bauxite", "tfcm:metal/ingot/aluminum", "aluminum", false),
-            new Briquet("uraninite", "tfcm:metal/ingot/uranium", "uranium", false),
-            new Briquet("chromite", "firmalife:metal/ingot/chromium", null, true),
-            new Briquet("rutile", "tfcm:metal/ingot/titanium", "titanium", false),
-            new Briquet("zircon", "tfcm:metal/ingot/zirconium", "zirconium", false),
-            new Briquet("cobaltite", "tfcm:metal/ingot/cobalt", "cobalt", false),
-            new Briquet("stibnite", "tfcm:metal/ingot/antimony", "antimony", false),
-            new Briquet("native_platinum", "tfcm:metal/ingot/platinum", "platinum", false),
-            new Briquet("wolframite", "tfcm:metal/ingot/tungsten", "tungsten", false),
-            new Briquet("pyrolusite", "tfcm:metal/ingot/manganese", "manganese", false),
-            new Briquet("monazite", "tfcm:metal/ingot/neodymium", "neodymium", false),
-            new Briquet("thorianite", "tfcm:metal/ingot/thorium", "thorium", false),
-            new Briquet("native_iridium", "tfcm:metal/ingot/iridium", "iridium", false),
-            new Briquet("native_osmium", "tfcm:metal/ingot/osmium", "osmium", false),
-            new Briquet("spodumene", "tfcm:metal/ingot/lithium", "lithium", false),
-            new Briquet("carobbiite", "tfcm:metal/ingot/beryllium", "beryllium", false),
-            new Briquet("native_naquadah", "tfcm:metal/ingot/naquadah", "naquadah", false),
-            new Briquet("mithril_matrix", "tfcm:metal/ingot/mithril", "mithril", false),
-            new Briquet("borax", "tfcm:metal/ingot/boron", "boron", false));
+    private static final List<Pellet> PELLETS = List.of(
+            new Pellet("native_copper", "tfc:metal/ingot/copper", null, false),
+            new Pellet("native_gold", "tfc:metal/ingot/gold", null, false),
+            new Pellet("hematite", "tfc:metal/ingot/cast_iron", null, false),
+            new Pellet("native_silver", "tfc:metal/ingot/silver", null, false),
+            new Pellet("cassiterite", "tfc:metal/ingot/tin", null, false),
+            new Pellet("bismuthinite", "tfc:metal/ingot/bismuth", null, false),
+            new Pellet("garnierite", "tfc:metal/ingot/nickel", null, false),
+            new Pellet("malachite", "tfc:metal/ingot/copper", null, false),
+            new Pellet("magnetite", "tfc:metal/ingot/cast_iron", null, false),
+            new Pellet("limonite", "tfc:metal/ingot/cast_iron", null, false),
+            new Pellet("sphalerite", "tfc:metal/ingot/zinc", null, false),
+            new Pellet("tetrahedrite", "tfc:metal/ingot/copper", null, false),
+            new Pellet("galena", "tfcm:metal/ingot/lead", "lead", false),
+            new Pellet("magnesite", "tfcm:metal/ingot/magnesium", "magnesium", false),
+            new Pellet("bauxite", "tfcm:metal/ingot/aluminum", "aluminum", false),
+            new Pellet("uraninite", "tfcm:metal/ingot/uranium", "uranium", false),
+            new Pellet("chromite", "firmalife:metal/ingot/chromium", null, true),
+            new Pellet("rutile", "tfcm:metal/ingot/titanium", "titanium", false),
+            new Pellet("zircon", "tfcm:metal/ingot/zirconium", "zirconium", false),
+            new Pellet("cobaltite", "tfcm:metal/ingot/cobalt", "cobalt", false),
+            new Pellet("stibnite", "tfcm:metal/ingot/antimony", "antimony", false),
+            new Pellet("native_platinum", "tfcm:metal/ingot/platinum", "platinum", false),
+            new Pellet("wolframite", "tfcm:metal/ingot/tungsten", "tungsten", false),
+            new Pellet("pyrolusite", "tfcm:metal/ingot/manganese", "manganese", false),
+            new Pellet("monazite", "tfcm:metal/ingot/neodymium", "neodymium", false),
+            new Pellet("thorianite", "tfcm:metal/ingot/thorium", "thorium", false),
+            new Pellet("native_iridium", "tfcm:metal/ingot/iridium", "iridium", false),
+            new Pellet("native_osmium", "tfcm:metal/ingot/osmium", "osmium", false),
+            new Pellet("spodumene", "tfcm:metal/ingot/lithium", "lithium", false),
+            new Pellet("carobbiite", "tfcm:metal/ingot/beryllium", "beryllium", false),
+            new Pellet("native_naquadah", "tfcm:metal/ingot/naquadah", "naquadah", false),
+            new Pellet("mithril_matrix", "tfcm:metal/ingot/mithril", "mithril", false),
+            new Pellet("borax", "tfcm:metal/ingot/boron", "boron", false),
+            new Pellet("desh", "tfcm:metal/ingot/desh", "desh", false),
+            new Pellet("ostrum", "tfcm:metal/ingot/ostrum", "ostrum", false),
+            new Pellet("calorite", "tfcm:metal/ingot/calorite", "calorite", false));
 
     public ArcFurnaceRecipes(PackOutput output, CompletableFuture<HolderLookup.Provider> registries)
     {
@@ -75,11 +78,11 @@ public final class ArcFurnaceRecipes extends RecipeProvider
     @Override
     protected void buildRecipes(RecipeOutput output)
     {
-        for(Briquet row : BRIQUETS)
+        for(Pellet row : PELLETS)
         {
-            ResourceLocation input = id("tfcm:ore_processing/briquet/" + row.ore);
+            ResourceLocation input = id("tfcm:ore_processing/pellet/" + row.ore);
             ResourceLocation result = id(row.output);
-            ResourceLocation recipeId = id("tfie:arcfurnace/briquet/" + row.ore);
+            ResourceLocation recipeId = id("tfie:arcfurnace/pellet/" + row.ore);
             add(output, recipeId, 0, input(input, 1), List.of(), result, 1,
                     TagOutput.EMPTY, 51200, 100, row.firmalife ? "firmalife" : null,
                     List.of(input, result), metals(row.metal), row.ore);

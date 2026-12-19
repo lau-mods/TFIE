@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:ore_processing/pellet/desh"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/desh"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "desh"
+        },
+        {
+          "type": "tfcm:ore_enabled",
+          "ore": "desh"
+        }
+      ],
+      "reason": "Arc Furnace materials are unavailable",
+      "recipe": "tfie:arcfurnace/pellet/desh"
+    }
+  ],
+  "type": "tfie:arc_furnace",
+  "additives": [],
+  "energy": 51200,
+  "input": {
+    "item": "tfcm:ore_processing/pellet/desh"
+  },
+  "results": [
+    {
+      "id": "tfcm:metal/ingot/desh"
+    }
+  ],
+  "time": 100
+}

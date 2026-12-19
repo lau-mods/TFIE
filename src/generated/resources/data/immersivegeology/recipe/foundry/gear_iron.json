@@ -3,11 +3,11 @@
   "energy": 1152,
   "input": {
     "amount": 400,
-    "fluid": "tfc:metal/cast_iron"
+    "fluid": "tfc:metal/wrought_iron"
   },
   "mold": "immersivegeology:mold_gear_graphite",
   "result": {
-    "id": "tfcm:metal/gear/cast_iron",
+    "id": "tfcm:metal/gear/wrought_iron",
     "count": 1
   },
   "time": 3,
@@ -23,11 +23,11 @@
         },
         {
           "type": "neoforge:item_exists",
-          "item": "tfcm:metal/gear/cast_iron"
+          "item": "tfcm:metal/gear/wrought_iron"
         },
         {
           "type": "tfie:fluid_exists",
-          "fluid": "tfc:metal/cast_iron"
+          "fluid": "tfc:metal/wrought_iron"
         }
       ]
     }

@@ -44,7 +44,7 @@ public final class IGMetalMapping
     public static Target target(String igMetal)
     {
         if(igMetal.equals("iron"))
-            return new Target("cast_iron", Namespace.TFC);
+            return new Target("wrought_iron", Namespace.TFC);
         if(igMetal.equals("pig_iron"))
             return new Target("pig_iron", Namespace.TFC);
         return TARGETS.get(igMetal);

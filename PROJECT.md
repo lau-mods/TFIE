@@ -2132,11 +2132,11 @@ IGの既存液体金属精錬とFoundry鋳造を、TFC・TFCM・FirmaLifeの既�
 | TFC既存金属の液体 | 対応する既存の`tfc:metal/<metal>`を使用する。 |
 | TFCM追加金属の液体 | 対応する既存の`tfcm:metal/<metal>`を使用する。 |
 | Chromium・Stainless Steel | 対応する既存の`firmalife:metal/<metal>`を使用する。 |
-| 通常のMolten Iron | `tfc:metal/cast_iron`へ対応させる。 |
+| 通常のMolten Iron | `tfc:metal/wrought_iron`へ対応させる。 |
 | Molten Pig Iron | `tfc:metal/pig_iron`へ対応させる。 |
 | 合金材料として指定するWrought Iron | `tfc:metal/wrought_iron`を使用し、通常のMolten Ironとは区別する。 |
 
-対応金属の液体精錬では、Ingot1個相当を表す基準液量を100mBへ変更する。Pig Ironも同じ基準を用いる。実際の出力量は、この基準量とIG既存の処理数量・歩留まりによって定まる。ただしRich Melt（高いcoke比を選ぶ還元レジーム）のPig Iron出力は端数を残さず、100mBのIngot1個分へ揃える。Rich Meltの選択条件と、通常MeltのCast Iron／Rich MeltのPig Ironという区別は維持する。歩留まり、温度条件、燃料・Flux条件、処理時間、電力、機械容量は、F-032で変更する合金配合を除きIGの定義を維持する。液体の生成側と消費側へ同じ対応を適用する。
+対応金属の液体精錬では、Ingot1個相当を表す基準液量を100mBへ変更する。Pig Ironも同じ基準を用いる。実際の出力量は、この基準量とIG既存の処理数量・歩留まりによって定まる。ただしRich Melt（高いcoke比を選ぶ還元レジーム）のPig Iron出力は端数を残さず、100mBのIngot1個分へ揃える。Rich Meltの選択条件と、通常MeltのWrought Iron／Rich MeltのPig Ironという区別は維持する。歩留まり、温度条件、燃料・Flux条件、処理時間、電力、機械容量は、F-032で変更する合金配合を除きIGの定義を維持する。液体の生成側と消費側へ同じ対応を適用する。
 
 IGのPig IronからSteelへの液体精錬を維持し、入力を`tfc:metal/pig_iron`、出力を`tfc:metal/steel`へ変更する。入出力の基準液量を100mB体系へ合わせ、IG固有の精錬条件を維持する。この処理へTFIEのWrought IronとCoke Dustによる固体製鋼レシピを移植しない。
 
@@ -2150,7 +2150,7 @@ IGのPig IronからSteelへの液体精錬を維持し、入力を`tfc:metal/pig
 | Wire | 100mB | 4 |
 | Gear | 400mB | 1 |
 
-通常のIron鋳造はCast Ironの実在する形状を出力する。Pig IronはIngot専用とし、`tfc:metal/pig_iron`100mBから`tfc:metal/ingot/pig_iron`1個を生成する。IGが通常Ironを結果材として生成するPig Iron用Plate・Rod・Wire・Gearの鋳造レシピは無効化する。
+通常のIron鋳造はWrought Ironの実在する形状を出力する。Pig IronはIngot専用とし、`tfc:metal/pig_iron`100mBから`tfc:metal/ingot/pig_iron`1個を生成する。IGが通常Ironを結果材として生成するPig Iron用Plate・Rod・Wire・Gearの鋳造レシピは無効化する。
 
 IGのNuggetおよびStorage Blockの鋳造は、対応金属の有無にかかわらず無効化する。この禁止は鋳造レシピに限定し、Nugget・Storage Blockの登録や、対象外の保管用変換まで削除しない。TFCMのNugget10mBと既存9対1変換は変更しない。Plated Blockの100mBをIG Storage Blockの鋳造量へ流用せず、Plated Block鋳造も追加しない。
 
@@ -2208,7 +2208,7 @@ Action:
 各流体の受理先、Pig IronのIngot鋳造、Pig IronからSteelへの精錬、合金のWrought Iron入力を照合する。
 
 Expected Result:
-通常IronはCast Ironへ、Pig IronはPig Ironへ対応する。Pig Iron100mBからTFC Pig Iron Ingot1個を生成し、Pig Ironから通常Iron部材を鋳造しない。Pig IronからSteelへの精錬は維持される。Wrought Iron指定の合金入力へCast Ironを混入させない。検証方式はGameTestとする。
+通常IronはWrought Ironへ、Pig IronはPig Ironへ対応する。Pig Iron100mBからTFC Pig Iron Ingot1個を生成し、Pig Ironから通常Iron部材を鋳造しない。Pig IronからSteelへの精錬は維持される。Wrought Iron指定の合金入力へCast Ironを混入させない。検証方式はGameTestとする。
 
 ##### AC-F031-005: 禁止する鋳造と条件不成立
 
@@ -2291,7 +2291,7 @@ Stainless SteelはTFIEの既存固定配合表にないため、[FirmaLife v3.0.
 
 Metal Pressは、TFIEが担当する金属・形状と重複するIGレシピを無効化する。重複は金属、入力用途、金型、出力形状で判定し、出力数が異なるものも競合に含める。TFIEのIngot1個からPlate1個、Ingot2個からSheet1個、Ingot1個からRod2個、Ingot1個からWire4個という数量と、2,400FE・60ticksを維持する。重複レシピの出力はTFC/TFCMの標準素材とし、IG側の同名アイテム出力を残さない。IE側のGear用Metal Pressレシピも、TFIE対応金属では出力を`tfcm:metal/gear/M`へ置換する。IronのGear経路は無効化し、Ardite・ManyullynなどTFIE非対応金属のGearと非重複加工は維持する。
 
-IGのマルチブロックに含まれる構造用金属Storage Blockは、対応するTFC/TFCMのPlated Blockへ差し替える。対応する既存金属がFirmaLifeに属する場合は、その既存Plated Blockを使用する。構造用の通常IronはWrought Ironへ対応させ、溶融IronのCast Iron対応を構造へ一律適用しない。IG独自金属で対応するPlated Blockがないものと、Engineering Block・Sheetmetal・Scaffolding等の固有部材は維持する。
+IGのマルチブロックに含まれる構造用金属Storage Blockは、対応するTFC/TFCMのPlated Blockへ差し替える。対応する既存金属がFirmaLifeに属する場合は、その既存Plated Blockを使用する。構造用の通常IronもWrought Ironへ対応させる。IG独自金属で対応するPlated Blockがないものと、Engineering Block・Sheetmetal・Scaffolding等の固有部材は維持する。
 
 対象構造、置換前Block ID、置換後Block IDを対応表として管理する。寸法、座標、形成起点、マスター位置、回転・鏡映、方向を持つBlockStateを維持し、形成判定、材料表示、解体復元で同じ構成材を使用する。置換箇所は指定Block IDの一致を要求し、共通storage blockタグによる別ブロックへの代用を認めない。形成済み状態の保存・再開は既存の機械処理に従う。
 

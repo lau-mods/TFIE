@@ -6,7 +6,7 @@
   "max_yield": 0.9,
   "melt": {
     "amount": 100,
-    "id": "tfc:metal/cast_iron"
+    "id": "tfc:metal/wrought_iron"
   },
   "min_yield": 0.2,
   "ore": {
@@ -30,7 +30,7 @@
         },
         {
           "type": "tfie:fluid_exists",
-          "fluid": "tfc:metal/cast_iron"
+          "fluid": "tfc:metal/wrought_iron"
         },
         {
           "type": "tfie:fluid_exists",

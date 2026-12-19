@@ -79,7 +79,7 @@ public final class IGMetallurgyGameTests
             Map.entry("copper", "tfc:metal/copper"),
             Map.entry("gold", "tfc:metal/gold"),
             Map.entry("hastelloy", "tfcm:metal/hastelloy"),
-            Map.entry("iron", "tfc:metal/cast_iron"),
+            Map.entry("iron", "tfc:metal/wrought_iron"),
             Map.entry("lead", "tfcm:metal/lead"),
             Map.entry("magnesium", "tfcm:metal/magnesium"),
             Map.entry("manganese", "tfcm:metal/manganese"),
@@ -631,9 +631,9 @@ public final class IGMetallurgyGameTests
         Object hematite = bulkRecipe(helper, IGMachineGameTests.firstInTag("c:crushed_ore/hematite"));
         helper.assertTrue(hematite != null, "The hematite liquid smelting recipe must load");
         helper.assertTrue(fluidOf(hematite, "meltPerUnit").is(
-                        fluid("tfc:metal/cast_iron").getFluid())
+                        fluid("tfc:metal/wrought_iron").getFluid())
                         && fluidOf(hematite, "meltPerUnit").getAmount() == 100,
-                "Hematite must melt to 100 mB tfc:metal/cast_iron");
+                "Hematite must melt to 100 mB tfc:metal/wrought_iron");
         helper.assertTrue(fluidOf(hematite, "richMelt").is(fluid("tfc:metal/pig_iron").getFluid())
                         && fluidOf(hematite, "richMelt").getAmount() == 100,
                 "The rich hematite regime must melt to the 100 mB Pig Iron amount");
@@ -699,7 +699,7 @@ public final class IGMetallurgyGameTests
         Object hematite = bulkRecipe(helper, IGMachineGameTests.firstInTag("c:crushed_ore/hematite"));
 
         // Rich regime: 8 ore with 10 coke reaches the 1.25 rich ratio, so the same recipe melts
-        // to Pig Iron instead of Cast Iron.
+        // to Pig Iron instead of Wrought Iron.
         inventory.setStackInSlot(0, stack("c:crushed_ore/hematite", 8));
         inventory.setStackInSlot(1, cokeStack(10));
         inventory.setStackInSlot(2, stack("c:metal_oxide/calcium", 2));
@@ -809,10 +809,12 @@ public final class IGMetallurgyGameTests
             return;
         }
         ResourceLocation ingot = ResourceLocation.parse("immersivegeology:mold_ingot_graphite");
-        Object iron = foundryRecipe(helper, fluid("tfc:metal/cast_iron", 100), item(ingot));
-        helper.assertTrue(iron != null && outputOf(iron).is(item("tfc:metal/ingot/cast_iron").getItem())
+        Object iron = foundryRecipe(helper, fluid("tfc:metal/wrought_iron", 100), item(ingot));
+        helper.assertTrue(iron != null && outputOf(iron).is(item("tfc:metal/ingot/wrought_iron").getItem())
                         && outputOf(iron).getCount() == 1,
-                "Ordinary molten iron must cast the Cast Iron ingot");
+                "Ordinary molten iron must cast the Wrought Iron ingot");
+        helper.assertTrue(foundryRecipe(helper, fluid("tfc:metal/cast_iron", 100), item(ingot)) == null,
+                "Ordinary iron casting must not accept Cast Iron");
         Object pig = foundryRecipe(helper, fluid("tfc:metal/pig_iron", 100), item(ingot));
         helper.assertTrue(pig != null && outputOf(pig).is(item("tfc:metal/ingot/pig_iron").getItem())
                         && outputOf(pig).getCount() == 1,

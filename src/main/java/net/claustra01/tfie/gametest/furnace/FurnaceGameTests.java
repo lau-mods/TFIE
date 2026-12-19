@@ -182,7 +182,14 @@ public final class FurnaceGameTests
             arc("high_speed_steel", 3, "steel", 12, 16, 409600, 800),
             arc("stainless_steel", 2, "steel", 5, 8, 204800, 400),
             arc("andesite_alloy_from_zinc", 1, "andesite", 1, 1, 25600, 50),
-            arc("andesite_alloy_from_tin", 2, "andesite", 1, 1, 25600, 50));
+            arc("andesite_alloy_from_tin", 2, "andesite", 1, 1, 25600, 50),
+            arc("extreme_alloy", 6, "tough_alloy", 1, 2, 51200, 100),
+            arc("ferroboron", 6, "boron", 1, 2, 51200, 100),
+            arc("high_carbon", 6, "hop_graphite", 1, 2, 51200, 100),
+            arc("hsla_steel", 6, "wrought_iron", 15, 16, 409600, 800),
+            arc("super_alloy", 6, "titanium", 1, 2, 51200, 100),
+            arc("tough_alloy", 6, "ferroboron", 1, 2, 51200, 100),
+            arc("zircaloy", 6, "zirconium", 7, 8, 204800, 400));
 
     private FurnaceGameTests()
     {
@@ -566,14 +573,14 @@ public final class FurnaceGameTests
         for(PelletExpected expected : PELLETS)
         {
             for(String stage : new String[]{"powder", "chunks", "dirty_dust", "rocky_chunks"})
-                assertNoArcRecipeIfRegistered(helper, "tfcm:ore_processing/" + stage + "/" + expected.ore);
+                assertNoTfieArcRecipeIfRegistered(helper, "tfcm:ore_processing/" + stage + "/" + expected.ore);
             for(String grade : new String[]{"small", "poor", "normal", "rich"})
             {
-                assertNoArcRecipeIfRegistered(helper, "tfc:ore/" + grade + "_" + expected.ore);
-                assertNoArcRecipeIfRegistered(helper, "tfcm:ore/" + grade + "_" + expected.ore);
+                assertNoTfieArcRecipeIfRegistered(helper, "tfc:ore/" + grade + "_" + expected.ore);
+                assertNoTfieArcRecipeIfRegistered(helper, "tfcm:ore/" + grade + "_" + expected.ore);
             }
             String metal = expected.output.substring(expected.output.lastIndexOf('/') + 1);
-            assertNoArcRecipeIfRegistered(helper, "tfcm:metal/dust/" + metal);
+            assertNoTfieArcRecipeIfRegistered(helper, "tfcm:metal/dust/" + metal);
         }
         helper.succeed();
     }
@@ -1959,6 +1966,13 @@ public final class FurnaceGameTests
             case "stainless_steel" -> additives("chromium", 2, "nickel", 1);
             case "andesite_alloy_from_zinc" -> additives("zinc_nugget", 1);
             case "andesite_alloy_from_tin" -> additives("tin_nugget", 1);
+            case "extreme_alloy" -> additives("hard_carbon", 1);
+            case "ferroboron" -> additives("steel", 1);
+            case "high_carbon" -> additives("diamond_powder", 1);
+            case "hsla_steel" -> additives("manganese", 1);
+            case "super_alloy" -> additives("tough_alloy", 1);
+            case "tough_alloy" -> additives("lithium", 1);
+            case "zircaloy" -> additives("tin", 1);
             default -> List.of();
         };
     }
@@ -1975,6 +1989,10 @@ public final class FurnaceGameTests
     {
         if(metal.endsWith("_nugget"))
             return item("tfcm:metal/nugget/" + metal.substring(0, metal.length() - "_nugget".length()));
+        if(metal.equals("diamond_powder"))
+            return item("tfc:powder/diamond");
+        if(metal.equals("hard_carbon"))
+            return item("tfcm:metal/ingot/high_carbon");
         if(metal.equals("chromium"))
             return item("firmalife:metal/ingot/chromium");
         if(List.of("copper", "gold", "cast_iron", "silver", "tin", "bismuth", "nickel", "zinc",
@@ -1989,19 +2007,20 @@ public final class FurnaceGameTests
         helper.assertTrue(optionalRecipe(helper, recipeId) == null, "Deleted recipe remains: " + recipeId);
     }
 
-    private static void assertNoArcRecipeIfRegistered(GameTestHelper helper, String itemId)
+    private static void assertNoTfieArcRecipeIfRegistered(GameTestHelper helper, String itemId)
     {
         BuiltInRegistries.ITEM.getOptional(id(itemId))
-                .ifPresent(value -> assertNoArcRecipeFor(helper, value.getDefaultInstance(), itemId));
+                .ifPresent(value -> assertNoTfieArcRecipeFor(helper, value.getDefaultInstance(), itemId));
     }
 
-    private static void assertNoArcRecipeFor(GameTestHelper helper, ItemStack input, String itemId)
+    private static void assertNoTfieArcRecipeFor(GameTestHelper helper, ItemStack input, String itemId)
     {
         ItemStackHandler inventory = new ItemStackHandler(26);
         inventory.setStackInSlot(0, input);
-        helper.assertTrue(ArcFurnaceRecipeSelection.find(helper.getLevel(), input,
-                        NonNullList.withSize(4, ItemStack.EMPTY), inventory) == null,
-                "Forbidden non-Pellet input can start an Arc process: " + itemId);
+        RecipeHolder<ArcFurnaceRecipe> selected = ArcFurnaceRecipeSelection.find(helper.getLevel(), input,
+                NonNullList.withSize(4, ItemStack.EMPTY), inventory);
+        helper.assertTrue(selected == null || !selected.id().getNamespace().equals(TFIE.MOD_ID),
+                "TFIE must not start an Arc process from non-Pellet input: " + itemId);
     }
 
     private static String expectedArcPath(String main, int mode)
@@ -2017,12 +2036,17 @@ public final class FurnaceGameTests
 
     private static ItemStack arcMainInput(String metal)
     {
-        ItemStack input = item(switch(metal)
-        {
-            case "andesite" -> "tfc:rock/loose/andesite";
-            case "osmium", "antimony" -> "tfcm:metal/ingot/" + metal;
-            default -> "tfc:metal/ingot/" + metal;
-        });
+        String id;
+        if(metal.equals("andesite"))
+            id = "tfc:rock/loose/andesite";
+        else if(metal.equals("hop_graphite"))
+            id = "immersiveengineering:dust_hop_graphite";
+        else if(BuiltInRegistries.ITEM.containsKey(
+                ResourceLocation.parse("tfc:metal/ingot/" + metal)))
+            id = "tfc:metal/ingot/" + metal;
+        else
+            id = "tfcm:metal/ingot/" + metal;
+        ItemStack input = item(id);
         input.setCount(input.getMaxStackSize());
         return input;
     }

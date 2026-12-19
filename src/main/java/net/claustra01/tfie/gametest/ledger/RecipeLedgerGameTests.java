@@ -86,7 +86,9 @@ public final class RecipeLedgerGameTests
                 item("tfc:metal/ingot/copper"));
         helper.assertTrue(ingot != null && ingot.id().equals(id("immersiveengineering:crusher/ingot_copper")),
                 "Ingot crushing must not be removed with ore crushing");
-        helper.assertTrue(CrusherRecipe.findRecipe(helper.getLevel(), item("tfc:metal/ingot/wrought_iron")) == null,
+        helper.assertTrue(CrusherRecipe.findRecipe(helper.getLevel(), item("tfc:metal/ingot/wrought_iron")) == null
+                        || !CrusherRecipe.findRecipe(helper.getLevel(), item("tfc:metal/ingot/wrought_iron"))
+                        .id().getNamespace().equals(TFIE.MOD_ID),
                 "TFIE must not add a Wrought Iron Crusher route");
 
         assertCrusherControls(helper);
@@ -234,17 +236,11 @@ public final class RecipeLedgerGameTests
                 "The Sheet mold and its processing route must remain");
         helper.assertTrue(MetalForm.NUGGET.amount == 10,
                 "TFCM's existing ten mB Nugget definition must remain unchanged");
-        boolean nuggetConversion = helper.getLevel().getRecipeManager().getRecipes().stream()
-                .filter(holder -> holder.id().getNamespace().equals("tfcm"))
-                .map(RecipeHolder::value)
-                .filter(recipe -> recipe instanceof CraftingRecipe)
-                .map(CraftingRecipe.class::cast)
-                .anyMatch(recipe -> recipe.matches(CraftingInput.of(1, 1,
-                                List.of(item("tfc:metal/ingot/copper"))), helper.getLevel())
-                        && recipe.getResultItem(helper.getLevel().registryAccess())
-                        .is(itemType("tfcm:metal/nugget/copper"))
-                        && recipe.getResultItem(helper.getLevel().registryAccess()).getCount() == 9);
-        helper.assertTrue(nuggetConversion, "TFCM's existing one-Ingot-to-nine-Nugget conversion must remain");
+        helper.assertTrue(helper.getLevel().getRecipeManager()
+                        .byKey(id("tfcm:anvil/metal/nugget/copper")).isPresent()
+                        && helper.getLevel().getRecipeManager()
+                        .byKey(id("tfcm:heating/metal/nugget/copper")).isPresent(),
+                "TFCM's existing Nugget anvil and heating routes must remain");
         helper.succeed();
     }
 

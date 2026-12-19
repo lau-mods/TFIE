@@ -74,7 +74,7 @@ public final class MetalGameTests
         helper.assertTrue(metals.size() == 19 + enabledTfcm + firmalife,
                 "The metal set must be exactly the TFC, enabled TFCM and installed FirmaLife metals");
         if(!GameTestConfig.disabledMaterials())
-            helper.assertTrue(enabledTfcm == 42, "Every TFCM metal must be available by default");
+            helper.assertTrue(enabledTfcm == 54, "Every TFCM shaped metal must be available by default");
 
         Set<String> expected = new HashSet<>();
         for(ExpectedMetals.Entry entry : metals)

@@ -39,7 +39,9 @@ public final class ExpectedMetals
             "solder", "tungsten_steel", "netherite", "dawnstone", "andesite_alloy", "draconium",
             "awakened_draconium", "boron", "thorium", "magnesium", "beryllium", "zirconium",
             "manganese", "molybdenum", "neodymium", "vanadium", "hastelloy", "high_speed_steel",
-            "signalum", "lumium", "enderium");
+            "signalum", "lumium", "enderium", "desh", "ostrum", "calorite", "etrium", "ferroboron",
+            "tough_alloy", "zircaloy", "hsla_steel", "super_alloy", "neutronium", "extreme_alloy",
+            "high_carbon");
 
     public static final List<String> FIRMALIFE = List.of("chromium", "stainless_steel");
 

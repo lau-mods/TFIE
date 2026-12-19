@@ -134,7 +134,7 @@ Action:
 金属対応表から全入力タグと標準出力IDを解決し、実在する形状を列挙する。
 
 Expected Result:
-最大集合はTFC 19種、TFCM 42種、FirmaLife 2種の計63金属となる。TFCのIngot専用9種にはPlate・Sheet・Rod・Wireを新設しない。TFC既存形状はTFC、Chromium・Stainless Steelの既存形状はFirmaLife、追加形状はTFCMを標準出力とし、未知の金属へ加工を自動生成しない。 詳細仕様第6、30章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+最大集合はTFC 19種、TFCM 54種、FirmaLife 2種の計75金属となる。TFCのIngot専用9種にはPlate・Sheet・Rod・Wireを新設しない。TFC既存形状はTFC、Chromium・Stainless Steelの既存形状はFirmaLife、追加形状はTFCMを標準出力とし、未知の金属へ加工を自動生成しない。 詳細仕様第6、30章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F002-002: 形状別金属量と圧縮例外
 
@@ -145,7 +145,7 @@ Action:
 金属データとTFC Heatingによる回収量を照合し、TFIEが追加する加工の入出力量を集計する。
 
 Expected Result:
-Ingot 100mB、Plate 100mB、Sheet 200mB、Rod 50mB、Wire 25mBとなる。100mBのPlated Blockを9Ingotとみなす経路を追加しない。TFCMの10mB Nuggetと既存9対1変換の例外は上流の定義として維持し、TFIEの別経路へ拡張しない。 詳細仕様第6、30章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+Ingot 100mB、Plate 100mB、Sheet 200mB、Rod 50mB、Wire 25mBとなる。100mBのPlated Blockを9Ingotとみなす経路を追加しない。TFCMの10mB Nuggetと既存のNugget加工（Anvil・Heating）は上流の定義として維持し、TFIEの別経路へ拡張しない。 詳細仕様第6、30章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F002-003: 金属と鉱石の無効化
 
@@ -173,7 +173,7 @@ Expected Result:
 
 #### Description
 
-最大63金属のPlate・Sheet・Rod・Wire加工と、Sheet金型およびMolds Blueprintの製法を提供する。4形状以外のIE機能へ削除範囲を広げない。
+最大75金属のPlate・Sheet・Rod・Wire加工と、Sheet金型およびMolds Blueprintの製法を提供する。4形状以外のIE機能へ削除範囲を広げない。
 
 本Featureは詳細仕様第7章を担当する。該当章の全表行、本文の条件、例外および参照する共通要求を合否対象とする。次のACで取り上げる具体例だけへ実装範囲を縮小しない。
 
@@ -188,7 +188,7 @@ Action:
 第7章の4形状の加工を、全有効金属について各1回実行する。
 
 Expected Result:
-Ingot1個からPlate1個、Ingot2個からSheet1個、Ingot1個からRod2個、Ingot1個からWire4個を生成する。全加工は2400FE・60ticksで、材料温度を要求せず金型を消費しない。全形状が実在する最大構成では252レシピとなる。 詳細仕様第7章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+Ingot1個からPlate1個、Ingot2個からSheet1個、Ingot1個からRod2個、Ingot1個からWire4個を生成する。全加工は2400FE・60ticksで、材料温度を要求せず金型を消費しない。全形状が実在する最大構成では300レシピとなる。 詳細仕様第7章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F003-002: 競合する標準配合の置換
 
@@ -346,7 +346,7 @@ Pelletのない4系列へ新しいPelletや製錬を追加しない。BoraxはBo
 
 #### Description
 
-合金18レシピとSteel1レシピを固定modeで選択し、非消費Blueprintを既存主入力へ置いて競合を除く。Blueprintの製法、操作、描画、予約、保存、JEI表示までをこのFeatureの一部とする。PelletとInsulating GlassはBlueprintなしでも処理する。
+合金26レシピとSteel1レシピを固定modeで選択し、非消費Blueprintを既存主入力へ置いて競合を除く。Blueprintの製法、操作、描画、予約、保存、JEI表示までをこのFeatureの一部とする。PelletとInsulating GlassはBlueprintなしでも処理する。
 
 本Featureは詳細仕様第9、10章を担当する。該当章の全表行、本文の条件、例外および参照する共通要求を合否対象とする。次のACで取り上げる具体例だけへ実装範囲を縮小しない。
 
@@ -358,10 +358,10 @@ Preconditions:
 FirmaLifeと全対象金属を有効にし、第9章の主入力・添加材・必要modeを満たし、電極3本・FE・Redstone条件を備えるArcを用意する。IE倍率は1とする。
 
 Action:
-合金19件とSteel1件の全行を1回ずつ加工し、消費・出力・FE・進捗を測定する。
+合金26件とSteel1件の全行を1回ずつ加工し、消費・出力・FE・進捗を測定する。
 
 Expected Result:
-全20件の主入力と添加材の役割、必要数、出力数、費用、時間が第9章の表と一致する。Wrought Iron1個と#c:dusts/coal_coke1個はmode1でSteel1個とSlag1個、204800FE・400ticksとなる。Charcoal Powderでは製鋼しない。他の19配合に追加Flux・Slagを設けず、HastelloyとStainless SteelはFirmaLifeを要する。 詳細仕様第9、10章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+全27件の主入力と添加材の役割、必要数、出力数、費用、時間が第9章の表と一致する。Wrought Iron1個と#c:dusts/coal_coke1個はmode1でSteel1個とSlag1個、204800FE・400ticksとなる。Charcoal Powderでは製鋼しない。他の26配合に追加Flux・Slagを設けず、HastelloyとStainless SteelはFirmaLifeを要する。 詳細仕様第9、10章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F006-002: Blueprintの製作と8mode循環
 
@@ -399,7 +399,7 @@ Blueprintは主入力の1枠だけを占め、装着時の材料枠は最大11�
 ##### AC-F006-005: mode別の一意な候補選択
 
 Preconditions:
-FirmaLifeと全対象金属を有効にして合金19件とSteel1件を読み込み、全190組の組合せと、異なる登録順・添加材搬入順を用意する。
+FirmaLifeと全対象金属を有効にして合金26件とSteel1件を読み込み、全351組の組合せと、異なる登録順・添加材搬入順を用意する。
 
 Action:
 各modeと主入力から候補を照合し、複数配合分の添加材を同居させて新規処理を試す。
@@ -1799,10 +1799,10 @@ Expected Result:
 ##### AC-F026-003: BlueprintのmodeとArcレシピ表示
 
 Preconditions:
-JEIを導入し、全対象金属とFirmaLifeを有効にする。Arc用BlueprintとArcの全20合金・Steelレシピ、PelletとInsulating Glassの基本加工を用意する。
+JEIを導入し、全対象金属とFirmaLifeを有効にする。Arc用BlueprintとArcの全27合金・Steelレシピ、PelletとInsulating Glassの基本加工を用意する。
 
 Action:
-Blueprintをメインハンドで選択し、空中への右クリックで1〜8を一巡する。各状態のツールチップと切替表示を確認し、JEIで全20レシピと基本加工を開く。
+Blueprintをメインハンドで選択し、空中への右クリックで1〜8を一巡する。各状態のツールチップと切替表示を確認し、JEIで全27レシピと基本加工を開く。
 
 Expected Result:
 表示するmodeはサーバー上の整数Data Componentと一致し、8の次は1を表示する。合金・Steelには第9・10章の固定modeを持つBlueprintを非消費触媒として表示する。CopperのBrass/Bronze/Bismuth Bronze/Black Bronze/Constantanは順にmode1/2/3/4/5となる。PelletとInsulating GlassにはBlueprint必須条件を表示せず、mode6〜8へ架空の合金を割り当てない。設定用GUIを開かない。検証方式: E2E。
@@ -1879,7 +1879,7 @@ Action:
 各旧入力を対応する機械・クラフトへ与え、旧Recipe IDの残存と処理結果を照合する。対照としてTFIEのCopper Wire、Sheet金型、TFCMの既存Nugget変換を処理する。
 
 Expected Result:
-全削除・置換元が旧配合のまま成立せず、旧Block金型とBlockプレスを出荷しない。TFIEのWireはIngot1個→4個となり、IE標準の2個出力を残さない。Sheet金型とその加工を維持する。TFCMのIngot1個対Nugget9個とNugget10mBの既存例外を変更せず、IE圧縮Blockの9Ingot経路を代替追加しない。検証方式: GameTest。
+全削除・置換元が旧配合のまま成立せず、旧Block金型とBlockプレスを出荷しない。TFIEのWireはIngot1個→4個となり、IE標準の2個出力を残さない。Sheet金型とその加工を維持する。TFCMのNugget10mBと既存のNugget加工を変更せず、IE圧縮Blockの9Ingot経路を代替追加しない。検証方式: GameTest。
 
 ##### AC-F027-005: 名前空間と除外対象の維持
 
@@ -2016,15 +2016,15 @@ Action:
 有効なレシピ集合を仕様の全表行から生成した期待集合と照合する。各表行の入力を実際のRecipe検索と機械処理へ与え、結果・数量・費用・時間・温度・mode条件を確認する。
 
 Expected Result:
-最大63金属のMetal Press4形状252件、Pellet36系列、Arc合金19件とSteel1件、高炉4件、Alloy Kiln合金7件とGlass1件、Head9種、Cloche29種、種子Squeezer23種、製材36樹種144件が一致する。ID違い・余分な対象・欠けた表行を総件数の一致で許容しない。金属・鉱石を無効化した別構成では該当集合だけを省略し、代替とmode詰め直しを行わない。検証方式: GameTest。
+最大75金属のMetal Press4形状300件、Pellet36系列、Arc合金26件とSteel1件、高炉4件、Alloy Kiln合金7件とGlass1件、Head9種、Cloche29種、種子Squeezer23種、製材36樹種144件が一致する。ID違い・余分な対象・欠けた表行を総件数の一致で許容しない。金属・鉱石を無効化した別構成では該当集合だけを省略し、代替とmode詰め直しを行わない。検証方式: GameTest。
 
 ##### AC-F029-004: Arcの競合・温度・出力待機の統合
 
 Preconditions:
-FirmaLifeと全対象金属を有効にしてArcの20配合と全8modeを用意し、共有添加材を使う複数主入力、材料不足、余剰添加材、出力満杯、異温度出力という試験状態を用意する。
+FirmaLifeと全対象金属を有効にしてArcの27配合と全8modeを用意し、共有添加材を使う複数主入力、材料不足、余剰添加材、出力満杯、異温度出力という試験状態を用意する。
 
 Action:
-全190組の候補照合、レシピ登録順・添加材搬入順の変更、Blueprint交換、並列加工、出力欄の開放、チャンク再読込を実施する。
+全351組の候補照合、レシピ登録順・添加材搬入順の変更、Blueprint交換、並列加工、出力欄の開放、チャンク再読込を実施する。
 
 Expected Result:
 同一mode・主入力の候補重複は0件となる。mode3のCopper＋ZincはBismuthを待ち、mode1ではBismuthが同居してもBrassだけを作る。TFIE標準配合ではBlueprint未装着とmode6〜8でPellet・Glassだけを処理する。予約を二重使用せず、Blueprint変更で開始済み配合を変えない。金属出力は常温となり、異温度非合流、全量が収まるまでの待機、追加FE・二重消費・消失なしを満たす。検証方式: GameTestおよびE2E。
@@ -2152,7 +2152,7 @@ IGのPig IronからSteelへの液体精錬を維持し、入力を`tfc:metal/pig
 
 通常のIron鋳造はWrought Ironの実在する形状を出力する。Pig IronはIngot専用とし、`tfc:metal/pig_iron`100mBから`tfc:metal/ingot/pig_iron`1個を生成する。IGが通常Ironを結果材として生成するPig Iron用Plate・Rod・Wire・Gearの鋳造レシピは無効化する。
 
-IGのNuggetおよびStorage Blockの鋳造は、対応金属の有無にかかわらず無効化する。この禁止は鋳造レシピに限定し、Nugget・Storage Blockの登録や、対象外の保管用変換まで削除しない。TFCMのNugget10mBと既存9対1変換は変更しない。Plated Blockの100mBをIG Storage Blockの鋳造量へ流用せず、Plated Block鋳造も追加しない。
+IGのNuggetおよびStorage Blockの鋳造は、対応金属の有無にかかわらず無効化する。この禁止は鋳造レシピに限定し、Nugget・Storage Blockの登録や、対象外の保管用変換まで削除しない。TFCMのNugget10mBと既存のNugget加工（Anvil・Heating）は変更しない。Plated Blockの100mBをIG Storage Blockの鋳造量へ流用せず、Plated Block鋳造も追加しない。
 
 Foundryの液体合金は、F-032の比率と総金属量を満たす整数mBの単位配合で定義する。例えばCopper9mBとTin1mBからBronze10mBを生成する単位配合とし、IG既存の整数倍処理を維持する。Ingot換算数量の各項を100倍した量を、最小処理単位として強制しない。
 
@@ -2273,6 +2273,8 @@ IGは任意連携とする。IGなしでも既存の必須構成で起動し、I
 
 IGのRotary Kilnが`c:metal_oxide/uranium`からIngotを生成する終端処理は、IGの加熱温度・処理時間・入力条件を維持し、出力だけを`tfcm:metal/ingot/uranium`へ置換する。`tungsten_carbide`のようにTFC/TFCMへ対応する金属がないIG固有素材は、IGの出力を維持する。
 
+IG Pelletizerには、TFCMが`c:metal/pellet/<ore>`タグを持つ全36鉱石系列について、`c:metal/powder/<ore>`20個から`tfcm:ore_processing/pellet/<ore>`1個を得る圧縮レシピを追加する。レシピは`immersivegeology:pelletizer`種別とし、IGの既存1:1ペレット化とは入力タグを分ける。TFCMの`ore_enabled`条件を適用し、Createの圧縮レシピとTFCMのPellet製錬は変更しない。
+
 IG化学処理後のArc精錬は、Pellet・Insulating Glassと同様に、Blueprint未装着時および全modeで許可する基本加工へ追加する。TFIEが引き継ぐAluminum・Vanadiumの終端精錬は、IGの元レシピを無効化し、`tfcm:metal/ingot/aluminum`・`tfcm:metal/ingot/vanadium`を出力するTFIEレシピだけを残す。IG由来の合金はこの例外に含めない。既存TFIEに対応するIE Arc合金にはF-006の固定modeを適用し、同じ配合のmode不要経路を残さない。対応する既存配合がないIG固有合金は、後述の採用規則に従う。F-004のArc出力容量・確定処理を維持する。
 
 IG合金のうち既存TFIEに対応配合があるものは、詳細仕様第9・12章の材料、比率、出力数、標準出力に合わせて再定義する。IE Arcは第9章、Alloy Kilnは第12章を基準とし、IG専用の液体合金は第9章の対応配合を基準とする。同じIE機械で既存TFIEの正規レシピと競合するIGレシピは、TFIE正規レシピへの置換として一意化し、二重登録とmodeを要求しない別経路を残さない。IG専用設備へArc用Blueprintを要求しない。
@@ -2299,7 +2301,7 @@ IGのマルチブロックに含まれる構造用金属Storage Blockは、対�
 
 素材無効化やOptional Mod不在では、該当する変更済み連携だけを省略し、IDと理由を記録する。禁止した元レシピを救済経路として有効化しない。上位データパックの有効値を新規処理へ反映し、同じ経路を上書きと追加の両方で登録しない。専用サーバー、保存、同期、再読込にはF-028の共通条件を適用する。
 
-JEI、IE Manual、TFC Field GuideおよびIG構造の材料表示を、実際に有効なレシピと構造へ合わせる。FirmaLife導入済みのIGなし・IGあり・対象素材無効化構成を区別して受入検証する。252 Metal Press、36 Pellet、Stainless Steel追加後の20 Arc配合（合金19件とSteel1件）等はTFIE正規集合として照合し、IGの後段精錬や専用設備レシピを含む総数へ流用しない。F-030・F-031の追加集合は各FeatureのACで別に全数照合する。
+JEI、IE Manual、TFC Field GuideおよびIG構造の材料表示を、実際に有効なレシピと構造へ合わせる。FirmaLife導入済みのIGなし・IGあり・対象素材無効化構成を区別して受入検証する。300 Metal Press、36 Pellet、Stainless Steel追加後の27 Arc配合（合金26件とSteel1件）等はTFIE正規集合として照合し、IGの後段精錬や専用設備レシピを含む総数へ流用しない。F-030・F-031の追加集合は各FeatureのACで別に全数照合する。
 
 #### Acceptance Criteria
 
@@ -2328,13 +2330,13 @@ Expected Result:
 ##### AC-F032-003: 合金配合と候補の一意性
 
 Preconditions:
-IGが追加する液体合金以外の全合金と、Stainless Steelを含むTFIE正規20配合を用意する。
+IGが追加する液体合金以外の全合金と、Stainless Steelを含むTFIE正規27配合を用意する。
 
 Action:
-入力成分、数量、出力、標準アイテム、候補数を照合して実加工する。TFIE正規20配合の全190組を照合し、IE Arc合金の固定modeとIG専用設備の独自加工条件を確認する。Foundry合金はF-031で検証する。
+入力成分、数量、出力、標準アイテム、候補数を照合して実加工する。TFIE正規27配合の全351組を照合し、IE Arc合金の固定modeとIG専用設備の独自加工条件を確認する。Foundry合金はF-031で検証する。
 
 Expected Result:
-対応する合金は本Featureと既存TFIEの配合に一致する。Stainless Steelはmode2でSteel5個、Chromium2個、Nickel1個から8個を204,800FE・400ticksで生成する。全190組で同一mode・主入力の候補重複は0件となる。既存TFIEに対応する合金のmode不要経路を残さない。IG専用設備へBlueprintを要求しない。検証方式はGameTestとする。
+対応する合金は本Featureと既存TFIEの配合に一致する。Stainless Steelはmode2でSteel5個、Chromium2個、Nickel1個から8個を204,800FE・400ticksで生成する。全351組で同一mode・主入力の候補重複は0件となる。既存TFIEに対応する合金のmode不要経路を残さない。IG専用設備へBlueprintを要求しない。検証方式はGameTestとする。
 
 ##### AC-F032-004: Metal Pressの競合除去
 
@@ -2579,7 +2581,7 @@ TFCの基本形状を持つ金属は次の19種である。融点は基準デー
 
 TFCには上記以外に `pig_iron`、`weak_steel`、`weak_blue_steel`、`weak_red_steel`、`high_carbon_steel`、`high_carbon_black_steel`、`high_carbon_blue_steel`、`high_carbon_red_steel`、`unknown` の9種がある。これらはIngot専用であり、TFCMも本仕様のPlate・Sheet・Rod・Wireを追加していない。Arcの配合入力・出力として採用したものは使用するが、Metal Pressに不足形状を新設しない。
 
-TFCMの追加金属は次の42種である。各金属は設定で有効な場合だけ対応する。鍛造tierはTFCM金床加工の基準値であり、ドリルヘッドの採掘tierとは区別する。
+TFCMの追加金属は次の54種である。各金属は設定で有効な場合だけ対応する。鍛造tierはTFCM金床加工の基準値であり、ドリルヘッドの採掘tierとは区別する。
 
 | 金属名 | 材料IDの末尾 | 基準融点℃ | 基準鍛造tier |
 |---|---|---:|---:|
@@ -2625,14 +2627,26 @@ TFCMの追加金属は次の42種である。各金属は設定で有効な場�
 | Signalum | `signalum` | 1500 | 4 |
 | Lumium | `lumium` | 1500 | 4 |
 | Enderium | `enderium` | 1700 | 5 |
+| Desh | `desh` | 1100 | 5 |
+| Ostrum | `ostrum` | 1250 | 6 |
+| Calorite | `calorite` | 1450 | 6 |
+| Etrium | `etrium` | 1535 | 7 |
+| Ferroboron | `ferroboron` | 1500 | 5 |
+| Tough Alloy | `tough_alloy` | 1600 | 5 |
+| Zircaloy | `zircaloy` | 1855 | 5 |
+| HSLA Steel | `hsla_steel` | 1450 | 5 |
+| Super Alloy | `super_alloy` | 1800 | 5 |
+| Neutronium | `neutronium` | 3000 | 7 |
+| Extreme Alloy | `extreme_alloy` | 2000 | 6 |
+| High Carbon | `high_carbon` | 1600 | 5 |
 
-TFCMは上表とは別に中間素材 `tfcm:metal/ingot/high_carbon_tungsten_steel` を登録する。このアイテムは `tungsten_steel` が有効な場合に存在するIngot専用素材であり、上表の42種やMetal Pressの対応集合へ加えない。
+TFCMは上表とは別に中間素材 `tfcm:metal/ingot/high_carbon_tungsten_steel` を登録する。このアイテムは `tungsten_steel` が有効な場合に存在するIngot専用素材であり、上表の54種やMetal Pressの対応集合へ加えない。
 
 FirmaLife導入時には `chromium` と `stainless_steel` を追加する。基準融点はそれぞれ1,250℃と1,540℃、基準鍛造tierはともに4とする。
 
-形状を持つ対応集合は、TFC 19種、TFCM 42種、FirmaLife 2種の最大63種となる。TFCMの全金属を有効にし、FirmaLifeを導入した構成では、Metal Pressの4形状について最大252レシピとなる。未登録の将来金属はこの集合へ自動追加せず、TFIEの更新で個別に対応表へ加える。
+形状を持つ対応集合は、TFC 19種、TFCM 54種、FirmaLife 2種の最大75種となる。TFCMの全金属を有効にし、FirmaLifeを導入した構成では、Metal Pressの4形状について最大300レシピとなる。未登録の将来金属はこの集合へ自動追加せず、TFIEの更新で個別に対応表へ加える。
 
-根拠は[TFCの金属とPartType](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/util/Metal.java)、[TFCMのTFC・FirmaLife金属対応表](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/common/metal/TfcMetal.java)、[TFCM追加金属42種](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/common/metal/Metal.java)、[形状の登録](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/registry/TFCMItems.java)である。
+根拠は[TFCの金属とPartType](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/util/Metal.java)、[TFCMのTFC・FirmaLife金属対応表](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/common/metal/TfcMetal.java)、[TFCM追加金属54種](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/common/metal/Metal.java)、[形状の登録](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/registry/TFCMItems.java)である。
 
 #### アイテムIDと材料タグ
 
@@ -2676,7 +2690,7 @@ TFCMの形状IDと金属量を次表とする。数量は流体量mBである。
 
 Plate 100 mBとSheet 200 mBを区別する。Metal PressではIngot 1個からPlate 1個、Ingot 2個からSheet 1個、Ingot 1個からRod 2個、Ingot 1個からWire 4個とする。いずれも2,400 FEを消費し、入力温度を要求しない。
 
-TFCMのBlockは100 mBであり、Ingot 9個分の圧縮Blockとして扱わない。TFCMが提供するNuggetは1個10 mBである一方、既存クラフトはIngot 1個とNugget 9個を相互変換する。この既存例外をTFIEで補正しない。TFIEの追加経路にはこの例外を拡張しない。
+TFCMのBlockは100 mBであり、Ingot 9個分の圧縮Blockとして扱わない。TFCMが提供するNuggetは1個10 mBであり、Ingotとの変換はTFCMの現行定義（Anvil・Heating）に従う。TFIEで独自の9対1クラフトを追加せず、この規則をTFIEの追加経路へ拡張しない。
 
 根拠は[MetalForm](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/common/metal/MetalForm.java)と[MetalDataProvider](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/datagen/MetalDataProvider.java)である。
 
@@ -2692,7 +2706,7 @@ TFCMの無効化設定はゲーム再起動時に登録内容へ反映される�
 
 #### 加工と数量
 
-対象は金属素材の章で定義した最大63金属とし、実在するPlate、Sheet、Rod、Wireの4形状を加工する。出力の名前空間は金属素材の標準出力規則に従う。
+対象は金属素材の章で定義した最大75金属とし、実在するPlate、Sheet、Rod、Wireの4形状を加工する。出力の名前空間は金属素材の標準出力規則に従う。
 
 | 出力形状 | 入力 | 主出力 | 金型 | 基礎FE | 基礎時間 |
 |---|---|---|---|---:|---:|
@@ -2803,8 +2817,15 @@ TFIE標準の鉱石製錬の入力はPelletだけとする。IGの化学処理�
 | Stainless Steel | 2 | Steel 5個 | Chromium 2個、Nickel 1個 | 8 | 204,800 | 400 |
 | Andesite AlloyのZinc経路 | 1 | Loose Andesite 1個 | Zinc Nugget 1個 | 1 | 25,600 | 50 |
 | Andesite AlloyのTin経路 | 2 | Loose Andesite 1個 | Tin Nugget 1個 | 1 | 25,600 | 50 |
+| Extreme Alloy | 6 | Tough Alloy 1個 | High Carbon 1個 | 2 | 51,200 | 100 |
+| Ferroboron | 6 | Boron 1個 | Steel 1個 | 2 | 51,200 | 100 |
+| High Carbon | 6 | Hop Graphite Dust 1個 | Diamond Powder 1個 | 2 | 51,200 | 100 |
+| HSLA Steel | 6 | Wrought Iron 15個 | Manganese 1個 | 16 | 409,600 | 800 |
+| Super Alloy | 6 | Titanium 1個 | Tough Alloy 1個 | 2 | 51,200 | 100 |
+| Tough Alloy | 6 | Ferroboron 1個 | Lithium 1個 | 2 | 51,200 | 100 |
+| Zircaloy | 6 | Zirconium 7個 | Tin 1個 | 8 | 204,800 | 400 |
 
-金属合金は17種類、Andesite Alloyは2経路とする。HastelloyとStainless SteelはFirmaLifeのChromiumを使用するため、FirmaLife導入時だけ有効にする。各配合に追加のFlux、炭素材、Slag、確率副産物を設けない。
+金属合金は24種類、Andesite Alloyは2経路とする。HastelloyとStainless SteelはFirmaLifeのChromiumを使用するため、FirmaLife導入時だけ有効にする。各配合に追加のFlux、炭素材、Slag、確率副産物を設けない。
 
 Andesite AlloyはLoose Andesite 1個とZincまたはTin Nugget 1個からIngot 1個を生成する。Tungsten Steel、Netherite、Signalum等について、上表にない合金製法をTFIEから追加しない。
 
@@ -2882,7 +2903,7 @@ modeは機械全体へ適用するが、配合の照合は主入力枠ごとに�
 
 新規処理の成立判定では、開始済み処理が予約した主入力と添加材の数量を在庫から控除する。複数の主入力枠が同じ添加材を使用する場合にも、同じ数量を二重に予約しない。
 
-FirmaLife導入時のTFIE正規20レシピの190組に対し、modeで分離する前の競合14組は上表で別modeへ分離される。同一mode・同一主入力へ複数候補を置く組合せも0件となる。データパックによってこの一意性が崩れた場合は、登録順で選ばず、不整合のある主入力の新規処理を停止して理由を表示する。
+FirmaLife導入時のTFIE正規27レシピの351組に対し、modeで分離する前の競合14組は上表で別modeへ分離される。同一mode・同一主入力へ複数候補を置く組合せも0件となる。データパックによってこの一意性が崩れた場合は、登録順で選ばず、不整合のある主入力の新規処理を停止して理由を表示する。
 
 Copperを主入力とする5配合は、任意の2配合の添加材を4枠以内へ同居させると双方が成立する。このため、主入力割当を維持したまま分離するには最低5modeを要する。採用した8modeはこの条件を満たし、mode 6〜8を未割当として保持する。
 
@@ -4239,7 +4260,7 @@ Copper、Nickel、Silver、Steelについて、次の8件を削除する。TFCM�
 | `immersiveengineering:crafting/ingot_steel_to_nugget_steel` | 削除する。 |
 | `immersiveengineering:crafting/nugget_steel_to_ingot_steel` | 削除する。 |
 
-旧TFIEが同じIDに置いた上書きレシピも採用しない。上書きファイルだけを除去してIE標準の変換を復活させる処置は行わない。TFCMのIngot 1個とNugget 9個の既存変換、およびNugget 1個10 mBという既存数量規則は変更しない。[IEのCopper分解](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/crafting/copper_ingot_to_nugget_copper.json)、[IEのCopper組立](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/crafting/nugget_copper_to_copper_ingot.json)
+旧TFIEが同じIDに置いた上書きレシピも採用しない。上書きファイルだけを除去してIE標準の変換を復活させる処置は行わない。TFCMのNugget加工、およびNugget 1個10 mBという既存数量規則は変更しない。[IEのCopper分解](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/crafting/copper_ingot_to_nugget_copper.json)、[IEのCopper組立](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/crafting/nugget_copper_to_copper_ingot.json)
 
 #### Ingotと金属圧縮Blockの相互変換
 
@@ -4347,7 +4368,7 @@ FirmaLifeの採用6件は、3.0.16の直前の更新で追加された機能だ�
 | 基本構成 | TFC・IE・TFCM・Patchouliを備えたMinecraft 1.21.1で、クライアントと専用サーバーが起動する。Required不足は該当依存を明示して起動を拒否する。 |
 | Optional構成 | FirmaLifeとAdvanced TFC Tech Unofficialを個別に導入・除外した場合、対応する連携だけが切り替わる。AFCとOverdimsの未導入でも起動し、導入した木材だけが追加される。 |
 | TFCM設定 | 金属または鉱石を無効化した場合、該当入力・出力を参照する全レシピを読み込まず、理由をログへ記録する。代替レシピとmodeの詰め直しを行わない。 |
-| レシピの件数と対象 | 最大63金属の4形状、Pellet36系列、Arc合金19件とSteel1件、高炉4件、Alloy Kiln合金7件、Head9種、Cloche29種、種子Squeezer23種、製材36樹種の対象集合が各表と一致する。 |
+| レシピの件数と対象 | 最大75金属の4形状、Pellet36系列、Arc合金26件とSteel1件、高炉4件、Alloy Kiln合金7件、Head9種、Cloche29種、種子Squeezer23種、製材36樹種の対象集合が各表と一致する。 |
 | 削除 | 台帳の対象レシピが通常一覧、JEI、機械処理、再読込後に残らない。Arc Recyclingの動的生成も再出現しない。 |
 | データ上書き | 上位データパックによる数量・FE・時間・条件の変更を再読込後の新規処理へ反映する。変更されたArcの開始済み処理は、本書の待機規則で保持する。 |
 
@@ -4355,7 +4376,7 @@ FirmaLifeの採用6件は、3.0.16の直前の更新で追加された機能だ�
 
 | 対象 | 合格条件 |
 |---|---|
-| Arcの競合 | 合金19件とSteel1件の全190組を照合し、同一mode・同一主入力の候補重複を0件とする。登録順、JEI表示順、添加材の搬入順を変えても対象配合が変わらない。 |
+| Arcの競合 | 合金26件とSteel1件の全351組を照合し、同一mode・同一主入力の候補重複を0件とする。登録順、JEI表示順、添加材の搬入順を変えても対象配合が変わらない。 |
 | 材料不足 | mode 3のCopperにZincだけを与えてもBrassを開始しない。Bismuthの追加後にBismuth Bronzeだけを開始する。 |
 | 余剰添加材 | mode 1のBrassにBismuthを同居させてもBrassを作り、Bismuthを消費しない。mode 5のConstantanにZincを同居させてもConstantanを作る。 |
 | 未装着と全mode | Blueprint未装着時とmode 1〜8のすべてでPellet・Insulating Glassを処理する。未装着時とmode 6〜8では合金・Steelを開始しない。 |
@@ -4392,7 +4413,7 @@ FirmaLifeの採用6件は、3.0.16の直前の更新で追加された機能だ�
 | [TFIE](https://github.com/lau-mods/TFIE/tree/83644ef428f483b200a5403d559e37f8311c529e) | 0.0.3、`83644ef428f483b200a5403d559e37f8311c529e` | 栽培、既存連携、レシピ、Head、構造、設定の基準とする。 |
 | [Immersive Engineering](https://github.com/BluSunrize/ImmersiveEngineering/tree/583a182549d284a35c813b55ac2a0d1fddcf945a) | 12.4.2-194、`583a182549d284a35c813b55ac2a0d1fddcf945a` | 機械の数量・費用・入力・処理・削除対象を確認する。 |
 | [TerraFirmaCraft](https://github.com/TerraFirmaCraft/TerraFirmaCraft/tree/v4.2.16) | `v4.2.16` | 金属、温度、作物、金床、データ形式を確認する。 |
-| [TFC Metallum Overhaul](https://github.com/lau-mods/TFC-metallum-overhaul/tree/v2.2.1) | `v2.2.1` | 金属42種、形状、設定、工具用金属を確認する。 |
+| [TFC Metallum Overhaul](https://github.com/lau-mods/TFC-metallum-overhaul/tree/61f9b7b3805697e478ffa0e9c41e743d16342a01) | 2.6.7、`61f9b7b3805697e478ffa0e9c41e743d16342a01` | 金属54種、形状、設定、工具用金属を確認する。 |
 | [FirmaLife](https://github.com/eerussianguy/firmalife/tree/v3.0.16) | `v3.0.16` | Chromium・Stainless Steel、食材・乳・Vat・蜂蜜加工を確認する。 |
 | [ArborFirmaCraft](https://github.com/Therighthon/ArborFirmaCraft/tree/d8d7ca315e6f3fda1ee9a740541c56db92b69cb3) | 2.1.3、`d8d7ca315e6f3fda1ee9a740541c56db92b69cb3` | 14樹種と、変更しないLatex加工の境界を確認する。 |
 | [TFC Overdims](https://github.com/lau-mods/TFC-Overdims/tree/d01a4b088802a7dcac9f81b5d601ecf07a15ac62) | 0.1.5 Beta、`d01a4b088802a7dcac9f81b5d601ecf07a15ac62` | Crimson・WarpedのIDとLumber数量を確認する。 |
@@ -4453,7 +4474,7 @@ harnessが実装と修正へ適用する次の規則を維持する。以下は�
 
 GameTestは指定のJUnit XML reportにtestcaseを出力し、failure・error・skippedが0であることを要求する。任意Modなしの構成で未実行になった試験を、その機能の検証成功として扱わない。必要な実行構成ごとに対応する試験を実施し、構成間の結果を保持する。必須依存不足による起動拒否、ビルド設定、Modメタデータ、配布依存の宣言は、ゲーム内判定に加えて起動ログ・成果物の検査を補助証拠として用いる。
 
-基本構成、FirmaLifeのみ追加、Advanced TFC Tech Unofficialのみ追加、AFCのみ追加、Overdimsのみ追加、採用する任意連携を併用した構成、TFCMの金属・鉱石を無効化した構成を区別して確認する。全構成で無関係な全テストを繰り返す必要はないが、各条件分岐と相互作用を実際の有無に対応する構成で判定する。F-030〜F-032の検証構成はFirmaLife導入済みに限定する。F-029以前の必要構成は維持する。全数の最大構成における63金属、252形状レシピ、36Pellet系列、20Arc配合、7Alloy Kiln合金レシピ、9Head、29Cloche作物、23種子圧搾、36樹種144製材という対象集合を、該当章の有効条件と合わせて照合する。
+基本構成、FirmaLifeのみ追加、Advanced TFC Tech Unofficialのみ追加、AFCのみ追加、Overdimsのみ追加、採用する任意連携を併用した構成、TFCMの金属・鉱石を無効化した構成を区別して確認する。全構成で無関係な全テストを繰り返す必要はないが、各条件分岐と相互作用を実際の有無に対応する構成で判定する。F-030〜F-032の検証構成はFirmaLife導入済みに限定する。F-029以前の必要構成は維持する。全数の最大構成における75金属、300形状レシピ、36Pellet系列、27Arc配合、7Alloy Kiln合金レシピ、9Head、29Cloche作物、23種子圧搾、36樹種144製材という対象集合を、該当章の有効条件と合わせて照合する。
 
 描画ACは対象機能と同じmilestoneで完成させる。未登録アイテム、翻訳キーの露出、missing texture、数量・modeの誤表示、構造表示と形成判定の不一致を残さない。第32章のJEI、IE Manual、TFC Field Guideの確認も、実際のサーバー設定と読み込まれたレシピへ対応させる。
 

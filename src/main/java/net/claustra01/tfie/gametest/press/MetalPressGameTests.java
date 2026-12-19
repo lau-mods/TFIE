@@ -92,8 +92,8 @@ public final class MetalPressGameTests
         helper.assertTrue(checked == metals.size() * 4,
                 "Every available metal must provide all four shapes");
         if(!GameTestConfig.disabledMaterials())
-            helper.assertTrue(checked == (net.neoforged.fml.ModList.get().isLoaded("firmalife") ? 252 : 244),
-                    "The full metal set must yield 252 recipes, found " + checked);
+            helper.assertTrue(checked == (net.neoforged.fml.ModList.get().isLoaded("firmalife") ? 300 : 292),
+                    "The full metal set must yield 300 recipes, found " + checked);
         helper.succeed();
     }
 

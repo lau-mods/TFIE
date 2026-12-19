@@ -390,10 +390,11 @@ public final class IGGameTests
         List<RecipeHolder<?>> alloys = helper.getLevel().getRecipeManager().getRecipes().stream()
                 .filter(holder -> holder.id().getNamespace().equals(TFIE.MOD_ID)
                         && holder.id().getPath().startsWith("arcfurnace/alloy/")).toList();
-        helper.assertTrue(alloys.size() == 19, "The TFIE alloy set must contain nineteen recipes");
+        helper.assertTrue(alloys.size() == 26, "The TFIE alloy set must contain twenty-six recipes, found "
+                + alloys.size() + ": " + alloys.stream().map(holder -> holder.id().toString()).toList());
         helper.assertTrue(helper.getLevel().getRecipeManager()
                         .byKey(ResourceLocation.parse("tfie:arcfurnace/steel")).isPresent(),
-                "The TFIE Arc set must add Steel for twenty total recipes");
+                "The TFIE Arc set must add Steel for twenty-seven total recipes");
 
         Set<String> keys = new HashSet<>();
         for(RecipeHolder<?> holder : alloys)
@@ -410,8 +411,8 @@ public final class IGGameTests
         helper.assertTrue(keys.add(steelRecipe.mode() + "|"
                         + BuiltInRegistries.ITEM.getKey(steelRecipe.input.getMatchingStacks()[0].getItem())),
                 "The Steel recipe must not duplicate a mode and main input");
-        helper.assertTrue(keys.size() == 20 && 20 * 19 / 2 == 190,
-                "The twenty TFIE Arc recipes must cover 190 pairwise combinations without duplicates");
+        helper.assertTrue(keys.size() == 27 && 27 * 26 / 2 == 351,
+                "The twenty-seven TFIE Arc recipes must cover 351 pairwise combinations without duplicates");
 
         ModeAwareArcFurnaceRecipe stainless = (ModeAwareArcFurnaceRecipe)helper.getLevel()
                 .getRecipeManager().byKey(ResourceLocation.parse(

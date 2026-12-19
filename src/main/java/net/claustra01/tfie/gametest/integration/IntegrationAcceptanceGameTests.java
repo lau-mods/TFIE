@@ -87,6 +87,20 @@ public final class IntegrationAcceptanceGameTests
                     ingredient("tfcm:metal/nugget/zinc", 1)),
             arc("andesite_alloy_from_tin", 2, "tfc:rock/loose/andesite", 1,
                     ingredient("tfcm:metal/nugget/tin", 1)),
+            arc("extreme_alloy", 6, "tfcm:metal/ingot/tough_alloy", 1,
+                    ingredient("tfcm:metal/ingot/high_carbon", 1)),
+            arc("ferroboron", 6, "tfcm:metal/ingot/boron", 1,
+                    ingredient("tfc:metal/ingot/steel", 1)),
+            arc("high_carbon", 6, "immersiveengineering:dust_hop_graphite", 1,
+                    ingredient("tfc:powder/diamond", 1)),
+            arc("hsla_steel", 6, "tfc:metal/ingot/wrought_iron", 15,
+                    ingredient("tfcm:metal/ingot/manganese", 1)),
+            arc("super_alloy", 6, "tfcm:metal/ingot/titanium", 1,
+                    ingredient("tfcm:metal/ingot/tough_alloy", 1)),
+            arc("tough_alloy", 6, "tfcm:metal/ingot/ferroboron", 1,
+                    ingredient("tfcm:metal/ingot/lithium", 1)),
+            arc("zircaloy", 6, "tfcm:metal/ingot/zirconium", 7,
+                    ingredient("tfc:metal/ingot/tin", 1)),
             arc("steel", 1, "tfc:metal/ingot/wrought_iron", 1,
                     ingredient("immersiveengineering:dust_coke", 1)));
     private static final List<String> SQUEEZER_CROPS = List.of(
@@ -265,9 +279,9 @@ public final class IntegrationAcceptanceGameTests
             woodExpected.addAll(sawmillPaths(OVERDIMS_WOODS));
         assertRecipeSet(helper, "sawmill/", woodExpected);
         if("all".equals(System.getProperty("tfie.gametest.expectedMod")))
-            helper.assertTrue(pressExpected.size() == 252 && pelletExpected.size() == 36
-                            && alloyExpected.size() == 19 && woodExpected.size() == 144,
-                    "The all-mod configuration must reach the 252/36/19/144 maxima");
+            helper.assertTrue(pressExpected.size() == 300 && pelletExpected.size() == 36
+                            && alloyExpected.size() == 26 && woodExpected.size() == 144,
+                    "The all-mod configuration must reach the 300/36/26/144 maxima");
         if(disabledMaterials())
         {
             helper.assertTrue(pressExpected.stream().noneMatch(path -> path.endsWith("/titanium"))

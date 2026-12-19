@@ -25,6 +25,7 @@ import net.claustra01.tfie.data.recipes.SawmillRecipes;
 import net.claustra01.tfie.data.recipes.SqueezerRecipes;
 import net.claustra01.tfie.data.ig.IGMetallurgyRecipes;
 import net.claustra01.tfie.data.ig.IGBloomeryRecipes;
+import net.claustra01.tfie.data.ig.IGPelletizerRecipes;
 import net.claustra01.tfie.data.ig.IGRegistrationCatalog;
 import net.claustra01.tfie.data.providers.BuiltinBlockTags;
 import net.claustra01.tfie.data.providers.BuiltinClimateRanges;
@@ -134,8 +135,12 @@ public final class DataEntryPoint
         event.createProvider(output -> named("TFIE IG metallurgy recipes",
                 new IGMetallurgyRecipes(output)));
         if(ModList.get().isLoaded(IGCatalog.MOD_ID))
+        {
             event.createProvider(output -> named("TFIE IG bloomery recipes",
                     new IGBloomeryRecipes(output, event.getLookupProvider())));
+            event.createProvider(output -> named("TFIE IG pelletizer recipes",
+                    new IGPelletizerRecipes(output)));
+        }
     }
 
     private static DataProvider named(String name, DataProvider provider)

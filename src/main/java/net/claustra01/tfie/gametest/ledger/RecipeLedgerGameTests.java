@@ -212,7 +212,7 @@ public final class RecipeLedgerGameTests
     {
         List<ResourceLocation> press = metalPressLedger();
         List<ResourceLocation> crafting = craftingShapeLedger();
-        helper.assertTrue(press.size() == 64, "The independent Metal Press ledger must contain 64 IDs");
+        helper.assertTrue(press.size() == 85, "The independent Metal Press ledger must contain 85 IDs");
         helper.assertTrue(crafting.size() == 33,
                 "The independent manual shape ledger must contain 8 plate/rod, 8 nugget, 16 storage and 1 gunpowder IDs");
         assertAbsent(helper, press);
@@ -320,7 +320,7 @@ public final class RecipeLedgerGameTests
     private static List<ResourceLocation> metalPressLedger()
     {
         List<ResourceLocation> ids = new ArrayList<>();
-        PRESS_METALS.forEach(metal -> List.of("plate", "rod", "wire").forEach(shape ->
+        PRESS_METALS.forEach(metal -> List.of("plate", "rod", "wire", "gear").forEach(shape ->
                 ids.add(id("immersiveengineering:metalpress/" + shape + "_" + metal))));
         ids.add(id("immersiveengineering:metalpress/rod_netherite"));
         return List.copyOf(ids);
@@ -493,7 +493,7 @@ public final class RecipeLedgerGameTests
     private static void assertMetalPressLedgerLookup(GameTestHelper helper, Set<ResourceLocation> removed)
     {
         List<MetalPressLedgerInput> inputs = metalPressLedgerInputs();
-        helper.assertTrue(inputs.size() == 64,
+        helper.assertTrue(inputs.size() == 85,
                 "Every Metal Press ledger ID must have an independently mapped input and mold");
         for(MetalPressLedgerInput input : inputs)
         {
@@ -510,10 +510,10 @@ public final class RecipeLedgerGameTests
     {
         List<MetalPressLedgerInput> inputs = new ArrayList<>();
         for(String metal : PRESS_METALS)
-            for(String shape : List.of("plate", "rod", "wire"))
+            for(String shape : List.of("plate", "rod", "wire", "gear"))
                 inputs.add(new MetalPressLedgerInput(
                         id("immersiveengineering:metalpress/" + shape + "_" + metal),
-                        item("immersiveengineering:mold_" + shape), firstInTag("c:ingots/" + metal)));
+                        item("immersiveengineering:mold_" + shape), firstInTag("c:ingots/" + metal).copyWithCount(shape.equals("gear") ? 4 : 1)));
         inputs.add(new MetalPressLedgerInput(id("immersiveengineering:metalpress/rod_netherite"),
                 item("immersiveengineering:mold_rod"), new ItemStack(Items.NETHERITE_INGOT)));
         return List.copyOf(inputs);
@@ -592,7 +592,7 @@ public final class RecipeLedgerGameTests
 
     private static void assertDisabledMaterialRecipes(GameTestHelper helper)
     {
-        for(String shape : List.of("plate", "sheet", "rod", "wire"))
+        for(String shape : List.of("plate", "sheet", "rod", "wire", "gear"))
             helper.assertTrue(helper.getLevel().getRecipeManager()
                             .byKey(id("tfie:metalpress/" + shape + "/titanium")).isEmpty(),
                     "Disabled Titanium must omit its TFIE " + shape + " replacement");
@@ -600,14 +600,14 @@ public final class RecipeLedgerGameTests
                 "tfie:blastfurnace/pellet/hematite", "tfie:anvil/drillhead_titanium"))
             helper.assertTrue(helper.getLevel().getRecipeManager().byKey(id(recipe)).isEmpty(),
                     "Disabled material replacement remains loaded: " + recipe);
-        for(String shape : List.of("plate", "rod", "wire"))
+        for(String shape : List.of("plate", "rod", "wire", "gear"))
             helper.assertTrue(helper.getLevel().getRecipeManager()
                             .byKey(id("immersiveengineering:metalpress/" + shape + "_titanium")).isEmpty(),
                     "Disabled Titanium must not restore an IE " + shape + " fallback");
         ItemStack titanium = optionalItem("tfcm:metal/ingot/titanium");
         if(!titanium.isEmpty())
-            for(String shape : List.of("plate", "rod", "wire"))
-                helper.assertTrue(MetalPressRecipe.findRecipe(item("immersiveengineering:mold_" + shape), titanium,
+            for(String shape : List.of("plate", "rod", "wire", "gear"))
+                helper.assertTrue(MetalPressRecipe.findRecipe(item("immersiveengineering:mold_" + shape), titanium.copyWithCount(4),
                                 helper.getLevel()) == null,
                         "Disabled Titanium must not be machine-processable as " + shape);
         for(String ore : List.of("hematite", "rutile"))
@@ -748,23 +748,6 @@ public final class RecipeLedgerGameTests
                 if(!ingot.isEmpty() && !output.isEmpty())
                     assertMetalPressControl(helper, "immersiveengineering:metalpress/" + path);
             }
-        for(String metal : List.of(
-                "aluminum", "brass", "bronze", "cobalt", "constantan", "copper", "electrum",
-                "gold", "invar", "lead", "nickel", "osmium", "platinum", "rose_gold", "silver",
-                "steel", "tin", "tungsten", "uranium", "zinc"))
-        {
-            ResourceLocation gearId = id("immersiveengineering:metalpress/gear_" + metal);
-            MetalPressRecipe gear = (MetalPressRecipe)helper.getLevel().getRecipeManager()
-                    .byKey(gearId).orElseThrow().value();
-            helper.assertTrue(gear.output.get().is(itemType("tfcm:metal/gear/" + metal)),
-                    "IE Metal Press Gear must output the TFCM Gear: " + metal);
-            helper.assertTrue(helper.getLevel().getRecipeManager()
-                            .byKey(id("tfie:metalpress/gear/" + metal)).isEmpty(),
-                    "TFIE must not add a separate Gear replacement: " + metal);
-        }
-        helper.assertTrue(helper.getLevel().getRecipeManager()
-                        .byKey(id("immersiveengineering:metalpress/gear_iron")).isEmpty(),
-                "The ambiguous IE Iron Gear recipe must be removed");
         for(String path : List.of(
                 "raw_lead_to_raw_block_lead", "raw_block_lead_to_raw_lead",
                 "storage_aluminum_to_slab", "storage_aluminum_from_slab"))

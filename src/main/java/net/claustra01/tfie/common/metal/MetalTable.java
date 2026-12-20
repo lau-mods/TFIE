@@ -28,7 +28,8 @@ public final class MetalTable
         PLATE("plate", 1, 1, "immersiveengineering:mold_plate"),
         SHEET("sheet", 2, 1, "tfie:mold_sheet"),
         ROD("rod", 1, 2, "immersiveengineering:mold_rod"),
-        WIRE("wire", 1, 4, "immersiveengineering:mold_wire");
+        WIRE("wire", 1, 4, "immersiveengineering:mold_wire"),
+        GEAR("gear", 4, 1, "immersiveengineering:mold_gear");
 
         public final String id;
         public final int ingots;

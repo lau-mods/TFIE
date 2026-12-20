@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/molybdenum"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/gear/molybdenum"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "molybdenum"
+        }
+      ],
+      "reason": "gear shape for molybdenum is unavailable",
+      "recipe": "tfie:metalpress/gear/molybdenum"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "basePredicate": {
+      "tag": "c:ingots/molybdenum"
+    },
+    "count": 4
+  },
+  "mold": "immersiveengineering:mold_gear",
+  "result": {
+    "id": "tfcm:metal/gear/molybdenum"
+  }
+}

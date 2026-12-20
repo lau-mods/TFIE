@@ -103,7 +103,8 @@ public final class MetalGameTests
             };
             helper.assertTrue(sheet.startsWith(existing) && rod.startsWith(existing),
                     "Existing shapes must keep their providing namespace for " + entry.id());
-            helper.assertTrue(plate.startsWith("tfcm:") && wire.startsWith("tfcm:"),
+            helper.assertTrue(plate.startsWith("tfcm:") && wire.startsWith("tfcm:")
+                            && ExpectedMetals.output(entry, "gear").startsWith("tfcm:"),
                     "Added shapes must always come from TFCM for " + entry.id());
         }
 
@@ -119,8 +120,9 @@ public final class MetalGameTests
     public static void metal_amounts_and_compression_exception(GameTestHelper helper)
     {
         helper.assertTrue(MetalForm.PLATE.amount == 100 && MetalForm.SHEET.amount == 200
-                        && MetalForm.ROD.amount == 50 && MetalForm.WIRE.amount == 25,
-                "TFCM shape amounts must be Plate 100, Sheet 200, Rod 50 and Wire 25 mB");
+                        && MetalForm.ROD.amount == 50 && MetalForm.WIRE.amount == 25
+                        && MetalForm.GEAR.amount == 400,
+                "TFCM shape amounts must be Plate 100, Sheet 200, Rod 50, Wire 25 and Gear 400 mB");
 
         ItemStack plate = new ItemStack(BuiltInRegistries.ITEM.get(
                 ExpectedMetals.id("tfcm:metal/plate/copper")));
@@ -210,8 +212,8 @@ public final class MetalGameTests
                     .filter(id -> id.getNamespace().equals(TFIE.MOD_ID)
                             && id.getPath().startsWith("metalpress/"))
                     .count();
-            helper.assertTrue(presses == (ModList.get().isLoaded("firmalife") ? 62L : 60L) * 4,
-                    "Disabling one metal must drop only its four recipes, found " + presses);
+            helper.assertTrue(presses == (ModList.get().isLoaded("firmalife") ? 74L : 72L) * 5,
+                    "Disabling one metal must drop only its five recipes, found " + presses);
             helper.succeed();
         });
     }

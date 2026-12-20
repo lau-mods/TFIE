@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/signalum"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/gear/signalum"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "signalum"
+        }
+      ],
+      "reason": "gear shape for signalum is unavailable",
+      "recipe": "tfie:metalpress/gear/signalum"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "basePredicate": {
+      "tag": "c:ingots/signalum"
+    },
+    "count": 4
+  },
+  "mold": "immersiveengineering:mold_gear",
+  "result": {
+    "id": "tfcm:metal/gear/signalum"
+  }
+}

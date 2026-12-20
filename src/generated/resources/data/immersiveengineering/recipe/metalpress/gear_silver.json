@@ -1,27 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "tfie:logged_recipe",
-      "conditions": [
-        {
-          "type": "neoforge:item_exists",
-          "item": "tfcm:metal/gear/silver"
-        }
-      ],
-      "reason": "gear shape for silver is unavailable",
-      "recipe": "immersiveengineering:metalpress/gear_silver"
+      "type": "neoforge:false"
     }
   ],
-  "type": "immersiveengineering:metal_press",
-  "energy": 2400,
-  "input": {
-    "basePredicate": {
-      "tag": "c:ingots/silver"
-    },
-    "count": 4
-  },
-  "mold": "immersiveengineering:mold_gear",
-  "result": {
-    "id": "tfcm:metal/gear/silver"
-  }
+  "type": "tfie:empty"
 }

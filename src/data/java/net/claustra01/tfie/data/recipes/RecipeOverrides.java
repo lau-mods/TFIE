@@ -67,10 +67,9 @@ public final class RecipeOverrides extends RecipeProvider
         for(String alloy : List.of("brass", "bronze", "constantan", "electrum", "invar", "manyullyn", "rose_gold"))
             disable(output, "arcfurnace/alloy_" + alloy);
         for(String metal : REPLACED_METALS)
-            for(String shape : List.of("plate", "rod", "wire"))
+            for(String shape : List.of("plate", "rod", "wire", "gear"))
                 disable(output, "metalpress/" + shape + "_" + metal);
         disable(output, "metalpress/rod_netherite");
-        disable(output, "metalpress/gear_iron");
         for(String recipe : List.of(
                 "armor_faraday_boots", "armor_faraday_chestplate", "armor_faraday_helmet",
                 "armor_faraday_leggings", "drillhead_iron", "drillhead_steel", "empty_casing",

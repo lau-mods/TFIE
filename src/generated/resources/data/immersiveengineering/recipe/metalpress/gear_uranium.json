@@ -1,31 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "tfie:logged_recipe",
-      "conditions": [
-        {
-          "type": "neoforge:item_exists",
-          "item": "tfcm:metal/gear/uranium"
-        },
-        {
-          "type": "tfcm:metal_enabled",
-          "metal": "uranium"
-        }
-      ],
-      "reason": "gear shape for uranium is unavailable",
-      "recipe": "immersiveengineering:metalpress/gear_uranium"
+      "type": "neoforge:false"
     }
   ],
-  "type": "immersiveengineering:metal_press",
-  "energy": 2400,
-  "input": {
-    "basePredicate": {
-      "tag": "c:ingots/uranium"
-    },
-    "count": 4
-  },
-  "mold": "immersiveengineering:mold_gear",
-  "result": {
-    "id": "tfcm:metal/gear/uranium"
-  }
+  "type": "tfie:empty"
 }

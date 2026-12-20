@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/ferroboron"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/gear/ferroboron"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "ferroboron"
+        }
+      ],
+      "reason": "gear shape for ferroboron is unavailable",
+      "recipe": "tfie:metalpress/gear/ferroboron"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "basePredicate": {
+      "tag": "c:ingots/ferroboron"
+    },
+    "count": 4
+  },
+  "mold": "immersiveengineering:mold_gear",
+  "result": {
+    "id": "tfcm:metal/gear/ferroboron"
+  }
+}

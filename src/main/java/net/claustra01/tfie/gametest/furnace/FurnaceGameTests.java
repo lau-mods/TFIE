@@ -440,16 +440,15 @@ public final class FurnaceGameTests
         List<RecipeHolder<MetalPressRecipe>> pressControls = MetalPressRecipe.STANDARD_RECIPES
                 .getRecipes(helper.getLevel()).stream()
                 .filter(holder -> holder.id().getNamespace().equals("immersiveengineering"))
-                .filter(holder -> holder.id().getPath().startsWith("metalpress/gear_")
-                        || List.of("metalpress/blaze_rod", "metalpress/bullet_casing", "metalpress/melon")
+                .filter(holder -> List.of("metalpress/blaze_rod", "metalpress/bullet_casing", "metalpress/melon")
                         .contains(holder.id().getPath()))
                 .sorted(java.util.Comparator.comparing(holder -> holder.id().toString()))
                 .toList();
         helper.assertTrue(pressControls.stream().map(RecipeHolder::id)
                         .map(ResourceLocation::getPath).toList().containsAll(List.of(
-                                "metalpress/gear_copper", "metalpress/blaze_rod",
+                                "metalpress/blaze_rod",
                                 "metalpress/bullet_casing", "metalpress/melon")),
-                "The formed Metal Press controls must include Gear, Blaze Rod, Bullet Casing and Melon");
+                "The formed Metal Press controls must include Blaze Rod, Bullet Casing and Melon");
         for(RecipeHolder<MetalPressRecipe> holder : pressControls)
         {
             MetalPressRecipe recipe = holder.value();
@@ -462,6 +461,9 @@ public final class FurnaceGameTests
             finishMetalPressProcess(helper, press, recipe.getActualItemOutputs().getFirst(), false);
         }
 
+        runMetalPressControl(helper, press, pressInput, "tfie:metalpress/gear/copper",
+                "immersiveengineering:mold_gear", itemWithCount("tfc:metal/ingot/copper", 4),
+                item("tfcm:metal/gear/copper"));
         runMetalPressControl(helper, press, pressInput, "tfie:metalpress/wire/copper",
                 "immersiveengineering:mold_wire", item("tfc:metal/ingot/copper"),
                 itemWithCount("tfcm:metal/wire/copper", 4));
@@ -591,6 +593,11 @@ public final class FurnaceGameTests
         for(ArcExpected expected : ARC_ALLOYS)
         {
             Recipe<?> value = optionalRecipe(helper, "tfie:arcfurnace/alloy/" + expected.path);
+            if(expected.path.equals("super_alloy") && isDisabledMaterialsRun())
+            {
+                helper.assertTrue(value == null, "Super Alloy must require enabled Titanium");
+                continue;
+            }
             if((expected.path.equals("hastelloy") || expected.path.equals("stainless_steel"))
                     && !ModList.get().isLoaded("firmalife"))
             {
@@ -664,6 +671,7 @@ public final class FurnaceGameTests
             }
 
         List<ArcExpected> allRoutes = ARC_ALLOYS.stream()
+                .filter(route -> !isDisabledMaterialsRun() || !route.path.equals("super_alloy"))
                 .filter(route -> ModList.get().isLoaded("firmalife")
                         || !route.path.equals("stainless_steel"))
                 .collect(java.util.stream.Collectors.toCollection(ArrayList::new));

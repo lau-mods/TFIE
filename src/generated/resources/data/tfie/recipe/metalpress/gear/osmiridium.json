@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/osmiridium"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/gear/osmiridium"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "osmiridium"
+        }
+      ],
+      "reason": "gear shape for osmiridium is unavailable",
+      "recipe": "tfie:metalpress/gear/osmiridium"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "basePredicate": {
+      "tag": "c:ingots/osmiridium"
+    },
+    "count": 4
+  },
+  "mold": "immersiveengineering:mold_gear",
+  "result": {
+    "id": "tfcm:metal/gear/osmiridium"
+  }
+}

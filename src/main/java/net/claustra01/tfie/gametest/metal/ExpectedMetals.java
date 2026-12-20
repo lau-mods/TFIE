@@ -49,14 +49,14 @@ public final class ExpectedMetals
             "pig_iron", "weak_steel", "weak_blue_steel", "weak_red_steel", "high_carbon_steel",
             "high_carbon_black_steel", "high_carbon_blue_steel", "high_carbon_red_steel", "unknown");
 
-    public static final List<String> SHAPES = List.of("plate", "sheet", "rod", "wire");
+    public static final List<String> SHAPES = List.of("plate", "sheet", "rod", "wire", "gear");
 
     private ExpectedMetals()
     {
     }
 
     /**
-     * Every metal whose four shapes are present in this run.
+     * Every metal whose five shapes are present in this run.
      */
     public static List<Entry> available()
     {
@@ -123,7 +123,12 @@ public final class ExpectedMetals
 
     public static int ingots(String shape)
     {
-        return shape.equals("sheet") ? 2 : 1;
+        return switch(shape)
+        {
+            case "sheet" -> 2;
+            case "gear" -> 4;
+            default -> 1;
+        };
     }
 
     public static int results(String shape)

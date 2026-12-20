@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/boron"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/gear/boron"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "boron"
+        }
+      ],
+      "reason": "gear shape for boron is unavailable",
+      "recipe": "tfie:metalpress/gear/boron"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "basePredicate": {
+      "tag": "c:ingots/boron"
+    },
+    "count": 4
+  },
+  "mold": "immersiveengineering:mold_gear",
+  "result": {
+    "id": "tfcm:metal/gear/boron"
+  }
+}

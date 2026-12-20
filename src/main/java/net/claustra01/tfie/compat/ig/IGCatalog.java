@@ -106,12 +106,9 @@ public final class IGCatalog
 
     private static String metalPressShape(String mold)
     {
-        if(mold.equals("immersiveengineering:mold_plate"))
-            return "plate";
-        if(mold.equals("immersiveengineering:mold_rod"))
-            return "rod";
-        if(mold.equals("immersiveengineering:mold_wire"))
-            return "wire";
+        for(MetalTable.Shape shape : MetalTable.Shape.values())
+            if(shape.mold.toString().equals(mold))
+                return shape.id;
         return "";
     }
 

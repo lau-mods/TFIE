@@ -1,27 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "tfie:logged_recipe",
-      "conditions": [
-        {
-          "type": "neoforge:item_exists",
-          "item": "tfcm:metal/gear/gold"
-        }
-      ],
-      "reason": "gear shape for gold is unavailable",
-      "recipe": "immersiveengineering:metalpress/gear_gold"
+      "type": "neoforge:false"
     }
   ],
-  "type": "immersiveengineering:metal_press",
-  "energy": 2400,
-  "input": {
-    "basePredicate": {
-      "tag": "c:ingots/gold"
-    },
-    "count": 4
-  },
-  "mold": "immersiveengineering:mold_gear",
-  "result": {
-    "id": "tfcm:metal/gear/gold"
-  }
+  "type": "tfie:empty"
 }

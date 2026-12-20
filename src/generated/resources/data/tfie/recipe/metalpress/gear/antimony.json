@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/antimony"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/gear/antimony"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "antimony"
+        }
+      ],
+      "reason": "gear shape for antimony is unavailable",
+      "recipe": "tfie:metalpress/gear/antimony"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "basePredicate": {
+      "tag": "c:ingots/antimony"
+    },
+    "count": 4
+  },
+  "mold": "immersiveengineering:mold_gear",
+  "result": {
+    "id": "tfcm:metal/gear/antimony"
+  }
+}

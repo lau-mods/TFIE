@@ -238,6 +238,7 @@ public final class IntegrationAcceptanceGameTests
 
         Set<String> alloyExpected = ARC_ROUTES.stream()
                 .filter(route -> !route.path().equals("steel"))
+                .filter(route -> !disabledMaterials() || !route.path().equals("super_alloy"))
                 .filter(route -> ModList.get().isLoaded("firmalife")
                         || !Set.of("hastelloy", "stainless_steel").contains(route.path()))
                 .map(route -> "arcfurnace/alloy/" + route.path())
@@ -279,9 +280,9 @@ public final class IntegrationAcceptanceGameTests
             woodExpected.addAll(sawmillPaths(OVERDIMS_WOODS));
         assertRecipeSet(helper, "sawmill/", woodExpected);
         if("all".equals(System.getProperty("tfie.gametest.expectedMod")))
-            helper.assertTrue(pressExpected.size() == 300 && pelletExpected.size() == 36
+            helper.assertTrue(pressExpected.size() == 375 && pelletExpected.size() == 36
                             && alloyExpected.size() == 26 && woodExpected.size() == 144,
-                    "The all-mod configuration must reach the 300/36/26/144 maxima");
+                    "The all-mod configuration must reach the 375/36/26/144 maxima");
         if(disabledMaterials())
         {
             helper.assertTrue(pressExpected.stream().noneMatch(path -> path.endsWith("/titanium"))
@@ -296,6 +297,7 @@ public final class IntegrationAcceptanceGameTests
     public static void arc_conflict_heat_and_waiting_integration(GameTestHelper helper)
     {
         List<ArcRoute> enabled = ARC_ROUTES.stream()
+                .filter(route -> !disabledMaterials() || !route.path().equals("super_alloy"))
                 .filter(route -> ModList.get().isLoaded("firmalife")
                         || !Set.of("hastelloy", "stainless_steel").contains(route.path()))
                 .toList();

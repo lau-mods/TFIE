@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfc:metal/ingot/copper"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/gear/copper"
+        }
+      ],
+      "reason": "gear shape for copper is unavailable",
+      "recipe": "tfie:metalpress/gear/copper"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "basePredicate": {
+      "tag": "c:ingots/copper"
+    },
+    "count": 4
+  },
+  "mold": "immersiveengineering:mold_gear",
+  "result": {
+    "id": "tfcm:metal/gear/copper"
+  }
+}

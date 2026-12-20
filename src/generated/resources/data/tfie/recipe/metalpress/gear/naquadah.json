@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/naquadah"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/gear/naquadah"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "naquadah"
+        }
+      ],
+      "reason": "gear shape for naquadah is unavailable",
+      "recipe": "tfie:metalpress/gear/naquadah"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "basePredicate": {
+      "tag": "c:ingots/naquadah"
+    },
+    "count": 4
+  },
+  "mold": "immersiveengineering:mold_gear",
+  "result": {
+    "id": "tfcm:metal/gear/naquadah"
+  }
+}

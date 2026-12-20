@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/mithril"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/gear/mithril"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "mithril"
+        }
+      ],
+      "reason": "gear shape for mithril is unavailable",
+      "recipe": "tfie:metalpress/gear/mithril"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "basePredicate": {
+      "tag": "c:ingots/mithril"
+    },
+    "count": 4
+  },
+  "mold": "immersiveengineering:mold_gear",
+  "result": {
+    "id": "tfcm:metal/gear/mithril"
+  }
+}

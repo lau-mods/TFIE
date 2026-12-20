@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfc:metal/ingot/black_steel"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/gear/black_steel"
+        }
+      ],
+      "reason": "gear shape for black_steel is unavailable",
+      "recipe": "tfie:metalpress/gear/black_steel"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "basePredicate": {
+      "tag": "c:ingots/black_steel"
+    },
+    "count": 4
+  },
+  "mold": "immersiveengineering:mold_gear",
+  "result": {
+    "id": "tfcm:metal/gear/black_steel"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/extreme_alloy"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/gear/extreme_alloy"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "extreme_alloy"
+        }
+      ],
+      "reason": "gear shape for extreme_alloy is unavailable",
+      "recipe": "tfie:metalpress/gear/extreme_alloy"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "basePredicate": {
+      "tag": "c:ingots/extreme_alloy"
+    },
+    "count": 4
+  },
+  "mold": "immersiveengineering:mold_gear",
+  "result": {
+    "id": "tfcm:metal/gear/extreme_alloy"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/thorium"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/gear/thorium"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "thorium"
+        }
+      ],
+      "reason": "gear shape for thorium is unavailable",
+      "recipe": "tfie:metalpress/gear/thorium"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "basePredicate": {
+      "tag": "c:ingots/thorium"
+    },
+    "count": 4
+  },
+  "mold": "immersiveengineering:mold_gear",
+  "result": {
+    "id": "tfcm:metal/gear/thorium"
+  }
+}

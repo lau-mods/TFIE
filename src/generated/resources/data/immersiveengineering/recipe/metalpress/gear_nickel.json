@@ -1,27 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "tfie:logged_recipe",
-      "conditions": [
-        {
-          "type": "neoforge:item_exists",
-          "item": "tfcm:metal/gear/nickel"
-        }
-      ],
-      "reason": "gear shape for nickel is unavailable",
-      "recipe": "immersiveengineering:metalpress/gear_nickel"
+      "type": "neoforge:false"
     }
   ],
-  "type": "immersiveengineering:metal_press",
-  "energy": 2400,
-  "input": {
-    "basePredicate": {
-      "tag": "c:ingots/nickel"
-    },
-    "count": 4
-  },
-  "mold": "immersiveengineering:mold_gear",
-  "result": {
-    "id": "tfcm:metal/gear/nickel"
-  }
+  "type": "tfie:empty"
 }

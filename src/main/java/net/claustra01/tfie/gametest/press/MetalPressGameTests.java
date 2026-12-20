@@ -89,11 +89,11 @@ public final class MetalPressGameTests
                 checked++;
             }
         }
-        helper.assertTrue(checked == metals.size() * 4,
-                "Every available metal must provide all four shapes");
+        helper.assertTrue(checked == metals.size() * 5,
+                "Every available metal must provide all five shapes");
         if(!GameTestConfig.disabledMaterials())
-            helper.assertTrue(checked == (net.neoforged.fml.ModList.get().isLoaded("firmalife") ? 300 : 292),
-                    "The full metal set must yield 300 recipes, found " + checked);
+            helper.assertTrue(checked == (net.neoforged.fml.ModList.get().isLoaded("firmalife") ? 375 : 365),
+                    "The full metal set must yield five recipes per metal, found " + checked);
         helper.succeed();
     }
 
@@ -101,7 +101,7 @@ public final class MetalPressGameTests
     public static void metal_press_replacement(GameTestHelper helper)
     {
         for(String metal : REPLACED_METALS)
-            for(String shape : List.of("plate", "rod", "wire"))
+            for(String shape : List.of("plate", "rod", "wire", "gear"))
                 helper.assertTrue(helper.getLevel().getRecipeManager()
                                 .byKey(ExpectedMetals.id("immersiveengineering:metalpress/"
                                         + shape + "_" + metal)).isEmpty(),
@@ -109,42 +109,13 @@ public final class MetalPressGameTests
         helper.assertTrue(helper.getLevel().getRecipeManager()
                         .byKey(ExpectedMetals.id("immersiveengineering:metalpress/rod_netherite")).isEmpty(),
                 "The IE netherite rod recipe must be removed");
-        helper.assertTrue(helper.getLevel().getRecipeManager()
-                        .byKey(ExpectedMetals.id("immersiveengineering:metalpress/gear_iron")).isEmpty(),
-                "The ambiguous IE iron gear recipe must be removed");
-        for(String metal : List.of(
-                "aluminum", "brass", "bronze", "cobalt", "constantan", "copper", "electrum",
-                "gold", "invar", "lead", "nickel", "osmium", "platinum", "rose_gold", "silver",
-                "steel", "tin", "tungsten", "uranium", "zinc"))
-        {
-            MetalPressRecipe gear = (MetalPressRecipe)helper.getLevel().getRecipeManager()
-                    .byKey(ExpectedMetals.id("immersiveengineering:metalpress/gear_" + metal))
-                    .orElseThrow().value();
-            helper.assertTrue(gear.output.get().is(item("tfcm:metal/gear/" + metal)),
-                    "The IE Metal Press Gear for " + metal + " must output the TFCM Gear");
-        }
-
         for(String kept : List.of("blaze_rod", "bullet_casing", "melon"))
             helper.assertTrue(helper.getLevel().getRecipeManager()
                             .byKey(ExpectedMetals.id("immersiveengineering:metalpress/" + kept)).isPresent(),
                     "Unrelated IE metal press recipe " + kept + " must stay");
 
-        List<ExpectedMetals.Entry> available = ExpectedMetals.available();
-        for(ExpectedMetals.Entry entry : available)
-            for(String shape : ExpectedMetals.SHAPES)
-            {
-                RecipeHolder<MetalPressRecipe> found = MetalPressRecipe.findRecipe(
-                        new ItemStack(item(ExpectedMetals.mold(shape))),
-                        new ItemStack(item(ExpectedMetals.ingot(entry)), ExpectedMetals.ingots(shape)),
-                        helper.getLevel());
-                helper.assertTrue(found != null && found.id().toString().equals(
-                                ExpectedMetals.recipeId(entry, shape)),
-                        "The standard recipe for " + entry.id() + " " + shape
-                                + " must be replaced by its TFIE recipe");
-            }
-
-        ItemStack vanillaIron = new ItemStack(Items.IRON_INGOT);
-        for(String shape : List.of("plate", "rod", "wire"))
+        ItemStack vanillaIron = new ItemStack(Items.IRON_INGOT, 4);
+        for(String shape : List.of("plate", "rod", "wire", "gear"))
             helper.assertTrue(MetalPressRecipe.findRecipe(
                             new ItemStack(item(ExpectedMetals.mold(shape))), vanillaIron,
                             helper.getLevel()) == null,

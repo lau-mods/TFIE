@@ -134,18 +134,18 @@ Action:
 金属対応表から全入力タグと標準出力IDを解決し、実在する形状を列挙する。
 
 Expected Result:
-最大集合はTFC 19種、TFCM 54種、FirmaLife 2種の計75金属となる。TFCのIngot専用9種にはPlate・Sheet・Rod・Wireを新設しない。TFC既存形状はTFC、Chromium・Stainless Steelの既存形状はFirmaLife、追加形状はTFCMを標準出力とし、未知の金属へ加工を自動生成しない。 詳細仕様第6、30章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+最大集合はTFC 19種、TFCM 54種、FirmaLife 2種の計75金属となる。TFCのIngot専用9種にはPlate・Sheet・Rod・Wire・Gearを新設しない。TFC既存形状はTFC、Chromium・Stainless Steelの既存形状はFirmaLife、追加形状はTFCMを標準出力とし、未知の金属へ加工を自動生成しない。 詳細仕様第6、30章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F002-002: 形状別金属量と圧縮例外
 
 Preconditions:
-Ingot、Plate、Sheet、Rod、Wire、Plated Block、TFCM Nuggetを、詳細仕様第6章の量で登録した環境を用意する。
+Ingot、Plate、Sheet、Rod、Wire、Gear、Plated Block、TFCM Nuggetを、詳細仕様第6章の量で登録した環境を用意する。
 
 Action:
 金属データとTFC Heatingによる回収量を照合し、TFIEが追加する加工の入出力量を集計する。
 
 Expected Result:
-Ingot 100mB、Plate 100mB、Sheet 200mB、Rod 50mB、Wire 25mBとなる。100mBのPlated Blockを9Ingotとみなす経路を追加しない。TFCMの10mB Nuggetと既存のNugget加工（Anvil・Heating）は上流の定義として維持し、TFIEの別経路へ拡張しない。 詳細仕様第6、30章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+Ingot 100mB、Plate 100mB、Sheet 200mB、Rod 50mB、Wire 25mB、Gear 400mBとなる。100mBのPlated Blockを9Ingotとみなす経路を追加しない。TFCMの10mB Nuggetと既存のNugget加工（Anvil・Heating）は上流の定義として維持し、TFIEの別経路へ拡張しない。 詳細仕様第6、30章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F002-003: 金属と鉱石の無効化
 
@@ -173,7 +173,7 @@ Expected Result:
 
 #### Description
 
-最大75金属のPlate・Sheet・Rod・Wire加工と、Sheet金型およびMolds Blueprintの製法を提供する。4形状以外のIE機能へ削除範囲を広げない。
+最大75金属のPlate・Sheet・Rod・Wire・Gear加工と、Sheet金型およびMolds Blueprintの製法を提供する。5形状以外のIE機能へ削除範囲を広げない。
 
 本Featureは詳細仕様第7章を担当する。該当章の全表行、本文の条件、例外および参照する共通要求を合否対象とする。次のACで取り上げる具体例だけへ実装範囲を縮小しない。
 
@@ -185,21 +185,21 @@ Preconditions:
 対応金属と形状が有効なMetal Pressへ、該当金型と常温Ingotを入れる。IEの時間・電力倍率は1とする。
 
 Action:
-第7章の4形状の加工を、全有効金属について各1回実行する。
+第7章の5形状の加工を、全有効金属について各1回実行する。
 
 Expected Result:
-Ingot1個からPlate1個、Ingot2個からSheet1個、Ingot1個からRod2個、Ingot1個からWire4個を生成する。全加工は2400FE・60ticksで、材料温度を要求せず金型を消費しない。全形状が実在する最大構成では300レシピとなる。 詳細仕様第7章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+Ingot1個からPlate1個、Ingot2個からSheet1個、Ingot1個からRod2個、Ingot1個からWire4個、Ingot4個からGear1個を生成する。全加工は2400FE・60ticksで、材料温度を要求せず金型を消費しない。全形状が実在する最大構成では375レシピとなる。 詳細仕様第7章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F003-002: 競合する標準配合の置換
 
 Preconditions:
-TFIEとIEのレシピを読み込み、各対象金属の4形状と、変更対象外のGear等を用意する。
+TFIEとIEのレシピを読み込み、各対象金属の5形状と、変更対象外のBlaze Rod等を用意する。
 
 Action:
 同じ入力と金型からの候補を検索し、加工結果を確認する。
 
 Expected Result:
-変更対象のPlate・Rod・Wireは指定するTFIE標準出力へ一意に置き換わる。4形状に関係しないGear・Blaze Rod等の有効なIE加工は一律に削除されない。正規IDはtfie:metalpress/F/Mとなる。 詳細仕様第7章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+変更対象のPlate・Rod・Wire・Gearは指定するTFIE標準出力へ一意に置き換わる。5形状に関係しないBlaze Rod等の有効なIE加工は一律に削除されない。正規IDはtfie:metalpress/F/Mとなる。 詳細仕様第7章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F003-003: Molds Blueprintと金型の製作
 
@@ -207,7 +207,7 @@ Preconditions:
 Wrought Iron Plate1個、Blue Dye3個、Paper3個を用意する。各金型の独立試行ごとにSteel Plate3個とWirecutter1個を用意する。
 
 Action:
-指定配置でMolds Blueprintを作り、Engineers WorkbenchでSheet・Plate・Rod・Wireの各金型を作る。
+指定配置でMolds Blueprintを作り、Engineers WorkbenchでSheet・Plate・Rod・Wire・Gearの各金型を作る。
 
 Expected Result:
 BlueprintはIE既存アイテムでComponent値moldsを持つ。各金型はSteel Plate3個を消費して1個生成し、Wirecutterは耐久1を消費して返却される。Sheetだけがtfie:mold_sheetとなり、旧Block Moldの登録・製法を生じない。 詳細仕様第7章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
@@ -221,12 +221,12 @@ Action:
 tfie:moldsタグとTFC Item Sizeを確認し、金型を機械へ装着する。
 
 Expected Result:
-第7章の金型タグの全要素が一致し、TFC sizeはnormal、weightはmediumとなる。Sheet金型は最大スタック数1となり、4形状の用途を混同せず指定金型だけで対応加工が成立する。 詳細仕様第7章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+第7章の金型タグの全要素が一致し、TFC sizeはnormal、weightはmediumとなる。Sheet金型は最大スタック数1となり、5形状の用途を混同せず指定金型だけで対応加工が成立する。 詳細仕様第7章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F003-005: 金型と加工結果の描画
 
 Preconditions:
-en_usでMetal PressとEngineers Workbenchを表示し、4種類の金型と各出力形状を用意する。
+en_usでMetal PressとEngineers Workbenchを表示し、5種類の金型と各出力形状を用意する。
 
 Action:
 Sheet金型、Plate金型、Molds Blueprint、加工中および加工後の表示を撮影する。
@@ -1783,7 +1783,7 @@ Action:
 両ガイドのTFIEカテゴリを開き、金型、薬液、マルチブロック、Blueprint、Jute互換、Hemp、Herbicide、External Heater、Drill Head、Kinetic Dynamoの全10項目を順に表示する。
 
 Expected Result:
-IEカテゴリは`tfie:tfc_ie_changes`、TFCカテゴリは`tfc:tfc_ie_changes`となり、第32章の全Entry IDで対応する項目が開く。IEのautoload priority4・category weight8、TFCのsortnum10を使用する。説明は8mode、主入力配置・非消費、Pellet限定の標準製錬とF-032のIG終端精錬例外、Wrought Iron→Steel、4形状、Hemp栽培条件と野生地下水条件を反映する。高炉・Alloy Kilnの製作や形成を禁止する旧説明を残さない。検証方式: E2E。
+IEカテゴリは`tfie:tfc_ie_changes`、TFCカテゴリは`tfc:tfc_ie_changes`となり、第32章の全Entry IDで対応する項目が開く。IEのautoload priority4・category weight8、TFCのsortnum10を使用する。説明は8mode、主入力配置・非消費、Pellet限定の標準製錬とF-032のIG終端精錬例外、Wrought Iron→Steel、5形状、Hemp栽培条件と野生地下水条件を反映する。高炉・Alloy Kilnの製作や形成を禁止する旧説明を残さない。検証方式: E2E。
 
 ##### AC-F026-002: 動的な設定値とレシピ値の表示
 
@@ -1873,7 +1873,7 @@ Expected Result:
 ##### AC-F027-004: 形状加工とクラフトの個別削除
 
 Preconditions:
-Metal Press標準64件、手加工Plate/Rod8件、Nugget8件、金属圧縮Block16件、粉末火薬1件、旧TFIEのBlock金型等3件を、台帳の完全ID集合から展開する。
+Metal Press標準85件、手加工Plate/Rod8件、Nugget8件、金属圧縮Block16件、粉末火薬1件、旧TFIEのBlock金型等3件を、台帳の完全ID集合から展開する。
 
 Action:
 各旧入力を対応する機械・クラフトへ与え、旧Recipe IDの残存と処理結果を照合する。対照としてTFIEのCopper Wire、Sheet金型、TFCMの既存Nugget変換を処理する。
@@ -1890,7 +1890,7 @@ Action:
 対象外の対照レシピを実処理し、対象外IDと登録条件を確認する。TFIE製材の全入力・出力名前空間もゲーム内の有効レシピから照合する。
 
 Expected Result:
-別名前空間の同名パスを削除しない。Metal PressのArdite・Manyullyn、Blaze Rod、Bullet Casing、Melonは今回の金属置換へ追加せず、それぞれの上流登録条件に従う。TFIE対応金属のIE GearレシピはTFCM Gear出力へ置換し、IronのGearレシピは無効化する。Raw Ore保管変換と既存Block/Slab加工を維持する。TFIE製材に`beneath:`木材を含めず、Overdimsは`tfcoverdims:`を使用する。旧TFIE0.0.3に存在しないBeneath製材IDを削除対象として捏造しない。検証方式: GameTest。
+別名前空間の同名パスを削除しない。Metal PressのArdite・Manyullyn、Blaze Rod、Bullet Casing、Melonは今回の金属置換へ追加せず、それぞれの上流登録条件に従う。TFIE対応金属のIE GearレシピはTFIEの同金属のGear加工へ置換し、IronのGearレシピは無効化する。Raw Ore保管変換と既存Block/Slab加工を維持する。TFIE製材に`beneath:`木材を含めず、Overdimsは`tfcoverdims:`を使用する。旧TFIE0.0.3に存在しないBeneath製材IDを削除対象として捏造しない。検証方式: GameTest。
 
 ##### AC-F027-006: 再読込と素材無効化後の一貫性
 
@@ -2016,7 +2016,7 @@ Action:
 有効なレシピ集合を仕様の全表行から生成した期待集合と照合する。各表行の入力を実際のRecipe検索と機械処理へ与え、結果・数量・費用・時間・温度・mode条件を確認する。
 
 Expected Result:
-最大75金属のMetal Press4形状300件、Pellet36系列、Arc合金26件とSteel1件、高炉4件、Alloy Kiln合金7件とGlass1件、Head9種、Cloche29種、種子Squeezer23種、製材36樹種144件が一致する。ID違い・余分な対象・欠けた表行を総件数の一致で許容しない。金属・鉱石を無効化した別構成では該当集合だけを省略し、代替とmode詰め直しを行わない。検証方式: GameTest。
+最大75金属のMetal Press5形状375件、Pellet36系列、Arc合金26件とSteel1件、高炉4件、Alloy Kiln合金7件とGlass1件、Head9種、Cloche29種、種子Squeezer23種、製材36樹種144件が一致する。ID違い・余分な対象・欠けた表行を総件数の一致で許容しない。金属・鉱石を無効化した別構成では該当集合だけを省略し、代替とmode詰め直しを行わない。検証方式: GameTest。
 
 ##### AC-F029-004: Arcの競合・温度・出力待機の統合
 
@@ -2291,7 +2291,7 @@ Stainless SteelはTFIEの既存固定配合表にないため、[FirmaLife v3.0.
 
 上記以外のIG合金でも、既存TFIEの対応配合を優先する。対応配合がないものは、TFCMまたは既存の素材提供元に採用済みの合金定義がある場合、その条件へ整合させる。対応する既存定義がないIG固有合金は既存IGの処理を維持し、TFIEに新しい合金・流体・製法を追加しない。
 
-Metal Pressは、TFIEが担当する金属・形状と重複するIGレシピを無効化する。重複は金属、入力用途、金型、出力形状で判定し、出力数が異なるものも競合に含める。TFIEのIngot1個からPlate1個、Ingot2個からSheet1個、Ingot1個からRod2個、Ingot1個からWire4個という数量と、2,400FE・60ticksを維持する。重複レシピの出力はTFC/TFCMの標準素材とし、IG側の同名アイテム出力を残さない。IE側のGear用Metal Pressレシピも、TFIE対応金属では出力を`tfcm:metal/gear/M`へ置換する。IronのGear経路は無効化し、Ardite・ManyullynなどTFIE非対応金属のGearと非重複加工は維持する。
+Metal Pressは、TFIEが担当する金属・形状と重複するIGレシピを無効化する。重複は金属、入力用途、金型、出力形状で判定し、出力数が異なるものも競合に含める。TFIEのIngot1個からPlate1個、Ingot2個からSheet1個、Ingot1個からRod2個、Ingot1個からWire4個、Ingot4個からGear1個という数量と、2,400FE・60ticksを維持する。重複レシピの出力はTFC/TFCMの標準素材とし、IG側の同名アイテム出力を残さない。IE側のGear用Metal Pressレシピも、TFIE対応金属では出力を`tfcm:metal/gear/M`へ置換する。IronのGear経路は無効化し、Ardite・ManyullynなどTFIE非対応金属のGearと非重複加工は維持する。
 
 IGのマルチブロックに含まれる構造用金属Storage Blockは、対応するTFC/TFCMのPlated Blockへ差し替える。対応する既存金属がFirmaLifeに属する場合は、その既存Plated Blockを使用する。構造用の通常IronもWrought Ironへ対応させる。IG独自金属で対応するPlated Blockがないものと、Engineering Block・Sheetmetal・Scaffolding等の固有部材は維持する。
 
@@ -2301,7 +2301,7 @@ IGのマルチブロックに含まれる構造用金属Storage Blockは、対�
 
 素材無効化やOptional Mod不在では、該当する変更済み連携だけを省略し、IDと理由を記録する。禁止した元レシピを救済経路として有効化しない。上位データパックの有効値を新規処理へ反映し、同じ経路を上書きと追加の両方で登録しない。専用サーバー、保存、同期、再読込にはF-028の共通条件を適用する。
 
-JEI、IE Manual、TFC Field GuideおよびIG構造の材料表示を、実際に有効なレシピと構造へ合わせる。FirmaLife導入済みのIGなし・IGあり・対象素材無効化構成を区別して受入検証する。300 Metal Press、36 Pellet、Stainless Steel追加後の27 Arc配合（合金26件とSteel1件）等はTFIE正規集合として照合し、IGの後段精錬や専用設備レシピを含む総数へ流用しない。F-030・F-031の追加集合は各FeatureのACで別に全数照合する。
+JEI、IE Manual、TFC Field GuideおよびIG構造の材料表示を、実際に有効なレシピと構造へ合わせる。FirmaLife導入済みのIGなし・IGあり・対象素材無効化構成を区別して受入検証する。375 Metal Press、36 Pellet、Stainless Steel追加後の27 Arc配合（合金26件とSteel1件）等はTFIE正規集合として照合し、IGの後段精錬や専用設備レシピを含む総数へ流用しない。F-030・F-031の追加集合は各FeatureのACで別に全数照合する。
 
 #### Acceptance Criteria
 
@@ -2579,7 +2579,7 @@ TFCの基本形状を持つ金属は次の19種である。融点は基準デー
 | Wrought Iron | `wrought_iron` | 1535 |
 | Zinc | `zinc` | 420 |
 
-TFCには上記以外に `pig_iron`、`weak_steel`、`weak_blue_steel`、`weak_red_steel`、`high_carbon_steel`、`high_carbon_black_steel`、`high_carbon_blue_steel`、`high_carbon_red_steel`、`unknown` の9種がある。これらはIngot専用であり、TFCMも本仕様のPlate・Sheet・Rod・Wireを追加していない。Arcの配合入力・出力として採用したものは使用するが、Metal Pressに不足形状を新設しない。
+TFCには上記以外に `pig_iron`、`weak_steel`、`weak_blue_steel`、`weak_red_steel`、`high_carbon_steel`、`high_carbon_black_steel`、`high_carbon_blue_steel`、`high_carbon_red_steel`、`unknown` の9種がある。これらはIngot専用であり、TFCMも本仕様のPlate・Sheet・Rod・Wire・Gearを追加していない。Arcの配合入力・出力として採用したものは使用するが、Metal Pressに不足形状を新設しない。
 
 TFCMの追加金属は次の54種である。各金属は設定で有効な場合だけ対応する。鍛造tierはTFCM金床加工の基準値であり、ドリルヘッドの採掘tierとは区別する。
 
@@ -2644,7 +2644,7 @@ TFCMは上表とは別に中間素材 `tfcm:metal/ingot/high_carbon_tungsten_ste
 
 FirmaLife導入時には `chromium` と `stainless_steel` を追加する。基準融点はそれぞれ1,250℃と1,540℃、基準鍛造tierはともに4とする。
 
-形状を持つ対応集合は、TFC 19種、TFCM 54種、FirmaLife 2種の最大75種となる。TFCMの全金属を有効にし、FirmaLifeを導入した構成では、Metal Pressの4形状について最大300レシピとなる。未登録の将来金属はこの集合へ自動追加せず、TFIEの更新で個別に対応表へ加える。
+形状を持つ対応集合は、TFC 19種、TFCM 54種、FirmaLife 2種の最大75種となる。TFCMの全金属を有効にし、FirmaLifeを導入した構成では、Metal Pressの5形状について最大375レシピとなる。未登録の将来金属はこの集合へ自動追加せず、TFIEの更新で個別に対応表へ加える。
 
 根拠は[TFCの金属とPartType](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/util/Metal.java)、[TFCMのTFC・FirmaLife金属対応表](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/common/metal/TfcMetal.java)、[TFCM追加金属54種](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/common/metal/Metal.java)、[形状の登録](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/registry/TFCMItems.java)である。
 
@@ -2656,7 +2656,7 @@ FirmaLife導入時には `chromium` と `stainless_steel` を追加する。基�
 |---|---|
 | TFCのIngot、Double Ingot、Sheet、Double Sheet、Rod | `tfc:metal/F/M` とする。 |
 | FirmaLifeのIngot、Double Ingot、Sheet、Double Sheet、Rod | `firmalife:metal/F/M` とする。 |
-| TFC・FirmaLife金属にTFCMが追加するPlate、Wire、Dust、Nuggetその他の追加形状 | `tfcm:metal/F/M` とする。 |
+| TFC・FirmaLife金属にTFCMが追加するPlate、Wire、Gear、Dust、Nuggetその他の追加形状 | `tfcm:metal/F/M` とする。 |
 | TFCM追加金属の全アイテム形状 | `tfcm:metal/F/M` とする。 |
 | TFCM追加金属のBlock | `tfcm:metal/block/M` とする。 |
 | TFCM追加金属のSlabとStairs | `tfcm:metal/block/M_slab`、`tfcm:metal/block/M_stairs` とする。 |
@@ -2676,7 +2676,7 @@ TFCMの形状IDと金属量を次表とする。数量は流体量mBである。
 | `slab` | 50 | TFIEはこの形状へのMetal Press加工を追加しない。 |
 | `stairs` | 75 | TFIEはこの形状へのMetal Press加工を追加しない。 |
 | `foil` | 100 | TFIEはこの形状へのMetal Press加工を追加しない。 |
-| `gear` | 400 | TFIEはこの形状へのMetal Press加工を追加しない。 |
+| `gear` | 400 | Metal Pressで同金属のIngot 4個から1個を生成する。 |
 | `heavy_sheet` | 600 | TFIEはこの形状へのMetal Press加工を追加しない。 |
 | `nail` | 5 | TFIEはこの形状へのMetal Press加工を追加しない。 |
 | `ring` | 12 | TFIEはこの形状へのMetal Press加工を追加しない。 |
@@ -2706,7 +2706,7 @@ TFCMの無効化設定はゲーム再起動時に登録内容へ反映される�
 
 #### 加工と数量
 
-対象は金属素材の章で定義した最大75金属とし、実在するPlate、Sheet、Rod、Wireの4形状を加工する。出力の名前空間は金属素材の標準出力規則に従う。
+対象は金属素材の章で定義した最大75金属とし、実在するPlate、Sheet、Rod、Wire、Gearの5形状を加工する。出力の名前空間は金属素材の標準出力規則に従う。
 
 | 出力形状 | 入力 | 主出力 | 金型 | 基礎FE | 基礎時間 |
 |---|---|---|---|---:|---:|
@@ -2714,10 +2714,11 @@ TFCMの無効化設定はゲーム再起動時に登録内容へ反映される�
 | Sheet | 同金属Ingot 2個を使用する。 | Sheet 1個を生成する。 | `tfie:mold_sheet`を使用する。 | 2,400 | 60 ticks |
 | Rod | 同金属Ingot 1個を使用する。 | Rod 2個を生成する。 | `immersiveengineering:mold_rod`を使用する。 | 2,400 | 60 ticks |
 | Wire | 同金属Ingot 1個を使用する。 | Wire 4個を生成する。 | `immersiveengineering:mold_wire`を使用する。 | 2,400 | 60 ticks |
+| Gear | 同金属Ingot 4個を使用する。 | Gear 1個を生成する。 | `immersiveengineering:mold_gear`を使用する。 | 2,400 | 60 ticks |
 
-材料温度を要求せず、金型は消費しない。金属量はPlateが100mB、Sheetが200mB、Rodが50mB、Wireが25mBであり、各経路の金属量を保存する。既存IEの対象金属のPlate・Rod・Wire経路は対応するTFIE経路へ置き換え、同じ入力と金型から異なる出力が競合する状態を残さない。GearはTFIEの4形状へ追加しないが、IEが持つ対象金属のGear用Metal PressレシピはTFCM Gear出力へ置き換える。Ironの曖昧なGear経路は無効化し、Ardite・ManyullynのGearとBlaze RodなどTFIE非対応のIE機能は維持する。
+材料温度を要求せず、金型は消費しない。金属量はPlateが100mB、Sheetが200mB、Rodが50mB、Wireが25mB、Gearが400mBであり、各経路の金属量を保存する。既存IEの対象金属のPlate・Rod・Wire・Gear経路は対応するTFIE経路へ置き換え、同じ入力と金型から異なる出力が競合する状態を残さない。Gearの出力は全対象金属で`tfcm:metal/gear/M`とする。Ironの曖昧なGear経路は無効化し、Ardite・ManyullynのGearとBlaze RodなどTFIE非対応のIE機能は維持する。
 
-正規レシピIDは`tfie:metalpress/F/M`とし、`F`へ`plate`、`sheet`、`rod`、`wire`、`M`へ対応する金属の末尾IDを代入する。入力・出力のどちらかの金属または形状が無効・未登録なら、その1レシピを読み込まない。
+正規レシピIDは`tfie:metalpress/F/M`とし、`F`へ`plate`、`sheet`、`rod`、`wire`、`gear`、`M`へ対応する金属の末尾IDを代入する。入力・出力のどちらかの金属または形状が無効・未登録なら、その1レシピを読み込まない。
 
 基礎時間60ticksは[IE MetalPressRecipe](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/api/java/blusunrize/immersiveengineering/api/crafting/MetalPressRecipe.java)、形状量は[TFCM MetalForm](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/common/metal/MetalForm.java)を根拠とする。
 
@@ -2725,7 +2726,7 @@ TFCMの無効化設定はゲーム再起動時に登録内容へ反映される�
 
 Sheet金型は、Molds Blueprintを置いたEngineer's WorkbenchでSteel Plate 3個とWirecutter 1個から1個を製作する。Wirecutterは耐久1を消費して返却する。Sheet金型の正規レシピIDは`tfie:blueprint/mold_sheet`とする。
 
-Plate・Rod・WireのIE金型も、Molds Blueprintと`#c:plates/steel`3個、`immersiveengineering:wirecutter`1個から各1個を製作する。Recipe IDは`immersiveengineering:blueprint/mold_plate`、`immersiveengineering:blueprint/mold_rod`、`immersiveengineering:blueprint/mold_wire`とし、IE既存の3レシピを維持する。各製作でWirecutterの耐久を1消費する。[Plate金型](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/blueprint/mold_plate.json)、[Rod金型](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/blueprint/mold_rod.json)、[Wire金型](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/blueprint/mold_wire.json)
+Plate・Rod・Wire・GearのIE金型も、Molds Blueprintと`#c:plates/steel`3個、`immersiveengineering:wirecutter`1個から各1個を製作する。Recipe IDは`immersiveengineering:blueprint/mold_plate`、`immersiveengineering:blueprint/mold_rod`、`immersiveengineering:blueprint/mold_wire`、`immersiveengineering:blueprint/mold_gear`とし、IE既存の4レシピを維持する。各製作でWirecutterの耐久を1消費する。[Plate金型](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/blueprint/mold_plate.json)、[Rod金型](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/blueprint/mold_rod.json)、[Wire金型](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/blueprint/mold_wire.json)
 
 Itemタグ`tfie:molds`には`tfie:mold_sheet`と、IEの`mold_plate`、`mold_gear`、`mold_rod`、`mold_bullet_casing`、`mold_wire`、`mold_packing_4`、`mold_packing_9`、`mold_unpacking`を含める。IEの各IDには`immersiveengineering:`を前置する。このタグをTFC Item Sizeの入力とし、size=`normal`、weight=`medium`を定義する。廃止した`tfie:mold_block`を含めない。[金型タグ](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/tags/item/molds.json)、[Item Size](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/tfc/item_size/molds.json)
 
@@ -4122,7 +4123,7 @@ IE ManualのカテゴリIDを `tfie:tfc_ie_changes`、TFC Field Guideのカテ�
 
 IE Manualから設定値を参照するキー `crucibleExternalHeaterFEPerTick` と `crucibleExternalHeaterTemperature` は、実際のサーバー設定値を返す。未知の参照キーを実数値として表示しない。Hempの説明では、栽培時の気温・水分と、野生生成時の気温・地下水を区別する。
 
-TFIE 0.1.0のガイドには、Arc用Blueprintの8mode・主入力への配置・非消費・配合表・未装着時の基本加工、Pelletを使う標準製錬とF-032のIG終端精錬例外、Wrought IronからSteelへの製造、高炉とAlloy Kilnの有効化、Metal Pressの4形状を反映する。製作・形成を禁止していた高炉・合金窯の説明は残さない。Optional連携の説明は導入状態と一致させる。根拠は[IE Manual登録](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/assets/immersiveengineering/manual/autoload.json)、[TFCカテゴリ](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/assets/tfc/patchouli_books/field_guide/en_us/categories/tfc_ie_changes.json)、[設定値の表示連携](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/java/net/claustra01/tfie/client/ClientEvents.java)である。
+TFIE 0.1.0のガイドには、Arc用Blueprintの8mode・主入力への配置・非消費・配合表・未装着時の基本加工、Pelletを使う標準製錬とF-032のIG終端精錬例外、Wrought IronからSteelへの製造、高炉とAlloy Kilnの有効化、Metal Pressの5形状を反映する。製作・形成を禁止していた高炉・合金窯の説明は残さない。Optional連携の説明は導入状態と一致させる。根拠は[IE Manual登録](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/assets/immersiveengineering/manual/autoload.json)、[TFCカテゴリ](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/assets/tfc/patchouli_books/field_guide/en_us/categories/tfc_ie_changes.json)、[設定値の表示連携](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/java/net/claustra01/tfie/client/ClientEvents.java)である。
 
 ### 33. 削除・置換するレシピの台帳
 
@@ -4221,18 +4222,19 @@ Alloy Kilnのレシピ型は `immersiveengineering:alloy`、IE標準レシピID�
 
 #### Metal Pressの標準配合との競合除去
 
-TFIEが扱う金属のPlate、Rod、Wireは、同じ材料に対するIE標準レシピを除外して本書の数量・標準出力へ置換する。IE標準Wireの出力2個を残さず、TFIEのWire 4個へ統一する。IE標準の `iron` はWrought Ironの個別配合へ置換し、Cast Ironとの共通化を行わない。
+TFIEが扱う金属のPlate、Rod、Wire、Gearは、同じ材料に対するIE標準レシピを除外して本書の数量・標準出力へ置換する。IE標準Wireの出力2個を残さず、TFIEのWire 4個へ統一する。IE標準の `iron` はWrought Ironの個別配合へ置換し、Cast Ironとの共通化を行わない。
 
 | レシピIDの完全形またはテンプレート | 集合 | 件数 |
 |---|---|---:|
 | `immersiveengineering:metalpress/plate_{M}` | 下記の21種を用いる。 | 21 |
 | `immersiveengineering:metalpress/rod_{M}` | 下記の21種を用いる。 | 21 |
 | `immersiveengineering:metalpress/wire_{M}` | 下記の21種を用いる。 | 21 |
+| `immersiveengineering:metalpress/gear_{M}` | 下記の21種を用いる。 | 21 |
 | `immersiveengineering:metalpress/rod_netherite` | 固定IDとする。 | 1 |
 
 21種の集合は、`aluminum`、`brass`、`bronze`、`cobalt`、`constantan`、`copper`、`electrum`、`gold`、`invar`、`iron`、`lead`、`nickel`、`osmium`、`platinum`、`rose_gold`、`silver`、`steel`、`tin`、`tungsten`、`uranium`、`zinc` とする。
 
-TFIE対応外の `ardite` と `manyullyn` を、このMetal Press置換集合へ追加しない。標準の `gear_{M}`、`blaze_rod`、`bullet_casing`、`melon` の各加工もこの置換へ含めない。SheetはTFIEの独立した金型・レシピで追加する。金属設定により対象金属のTFIE配合が無効となった場合も、その金属のIE標準経路を代替として有効化しない。[IEのPlate・Rod・Wire生成](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/datagen/java/blusunrize/immersiveengineering/data/recipes/OreRecipes.java)、[IE標準Wire出力](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/metalpress/wire_copper.json)、[Netherite Rod](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/metalpress/rod_netherite.json)
+TFIE対応外の `ardite` と `manyullyn` を、このMetal Press置換集合へ追加しない。標準の `blaze_rod`、`bullet_casing`、`melon` の各加工もこの置換へ含めない。SheetはTFIEの独立した金型・レシピで追加する。金属設定により対象金属のTFIE配合が無効となった場合も、その金属のIE標準経路を代替として有効化しない。[IEのPlate・Rod・Wire・Gear生成](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/datagen/java/blusunrize/immersiveengineering/data/recipes/OreRecipes.java)、[IE標準Wire出力](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/metalpress/wire_copper.json)、[Netherite Rod](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/metalpress/rod_netherite.json)
 
 #### 手作業のPlateとRod
 
@@ -4289,7 +4291,7 @@ IE独自の金属圧縮Blockについて、次の16件を削除する。Block製
 | `tfie:metalpress/block_steel` | Steel Ingot 9個をSteel Plated Blockへ加工する。 |
 | `tfie:metalpress/block_uranium` | Uranium Ingot 9個をIE Uranium圧縮Blockへ加工する。 |
 
-TFIEのMetal Press用追加形状はPlate、Sheet、Rod、Wireに限定し、旧Block金型 `tfie:mold_block` をこの加工体系へ含めない。Sheet金型 `tfie:mold_sheet` とその製法は維持する。[旧Block金型](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/blueprint/mold_block.json)、[旧Steel Block加工](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/metalpress/block_steel.json)、[旧Uranium Block加工](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/metalpress/block_uranium.json)
+TFIEのMetal Press用追加形状はPlate、Sheet、Rod、Wire、Gearに限定し、旧Block金型 `tfie:mold_block` をこの加工体系へ含めない。Sheet金型 `tfie:mold_sheet` とその製法は維持する。[旧Block金型](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/blueprint/mold_block.json)、[旧Steel Block加工](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/metalpress/block_steel.json)、[旧Uranium Block加工](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/metalpress/block_uranium.json)
 
 #### Beneath向け製材の除外
 
@@ -4368,7 +4370,7 @@ FirmaLifeの採用6件は、3.0.16の直前の更新で追加された機能だ�
 | 基本構成 | TFC・IE・TFCM・Patchouliを備えたMinecraft 1.21.1で、クライアントと専用サーバーが起動する。Required不足は該当依存を明示して起動を拒否する。 |
 | Optional構成 | FirmaLifeとAdvanced TFC Tech Unofficialを個別に導入・除外した場合、対応する連携だけが切り替わる。AFCとOverdimsの未導入でも起動し、導入した木材だけが追加される。 |
 | TFCM設定 | 金属または鉱石を無効化した場合、該当入力・出力を参照する全レシピを読み込まず、理由をログへ記録する。代替レシピとmodeの詰め直しを行わない。 |
-| レシピの件数と対象 | 最大75金属の4形状、Pellet36系列、Arc合金26件とSteel1件、高炉4件、Alloy Kiln合金7件、Head9種、Cloche29種、種子Squeezer23種、製材36樹種の対象集合が各表と一致する。 |
+| レシピの件数と対象 | 最大75金属の5形状、Pellet36系列、Arc合金26件とSteel1件、高炉4件、Alloy Kiln合金7件、Head9種、Cloche29種、種子Squeezer23種、製材36樹種の対象集合が各表と一致する。 |
 | 削除 | 台帳の対象レシピが通常一覧、JEI、機械処理、再読込後に残らない。Arc Recyclingの動的生成も再出現しない。 |
 | データ上書き | 上位データパックによる数量・FE・時間・条件の変更を再読込後の新規処理へ反映する。変更されたArcの開始済み処理は、本書の待機規則で保持する。 |
 
@@ -4474,7 +4476,7 @@ harnessが実装と修正へ適用する次の規則を維持する。以下は�
 
 GameTestは指定のJUnit XML reportにtestcaseを出力し、failure・error・skippedが0であることを要求する。任意Modなしの構成で未実行になった試験を、その機能の検証成功として扱わない。必要な実行構成ごとに対応する試験を実施し、構成間の結果を保持する。必須依存不足による起動拒否、ビルド設定、Modメタデータ、配布依存の宣言は、ゲーム内判定に加えて起動ログ・成果物の検査を補助証拠として用いる。
 
-基本構成、FirmaLifeのみ追加、Advanced TFC Tech Unofficialのみ追加、AFCのみ追加、Overdimsのみ追加、採用する任意連携を併用した構成、TFCMの金属・鉱石を無効化した構成を区別して確認する。全構成で無関係な全テストを繰り返す必要はないが、各条件分岐と相互作用を実際の有無に対応する構成で判定する。F-030〜F-032の検証構成はFirmaLife導入済みに限定する。F-029以前の必要構成は維持する。全数の最大構成における75金属、300形状レシピ、36Pellet系列、27Arc配合、7Alloy Kiln合金レシピ、9Head、29Cloche作物、23種子圧搾、36樹種144製材という対象集合を、該当章の有効条件と合わせて照合する。
+基本構成、FirmaLifeのみ追加、Advanced TFC Tech Unofficialのみ追加、AFCのみ追加、Overdimsのみ追加、採用する任意連携を併用した構成、TFCMの金属・鉱石を無効化した構成を区別して確認する。全構成で無関係な全テストを繰り返す必要はないが、各条件分岐と相互作用を実際の有無に対応する構成で判定する。F-030〜F-032の検証構成はFirmaLife導入済みに限定する。F-029以前の必要構成は維持する。全数の最大構成における75金属、375形状レシピ、36Pellet系列、27Arc配合、7Alloy Kiln合金レシピ、9Head、29Cloche作物、23種子圧搾、36樹種144製材という対象集合を、該当章の有効条件と合わせて照合する。
 
 描画ACは対象機能と同じmilestoneで完成させる。未登録アイテム、翻訳キーの露出、missing texture、数量・modeの誤表示、構造表示と形成判定の不一致を残さない。第32章のJEI、IE Manual、TFC Field Guideの確認も、実際のサーバー設定と読み込まれたレシピへ対応させる。
 

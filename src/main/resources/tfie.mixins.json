@@ -16,6 +16,7 @@
     "AllowInCrateMixin",
     "ClocheBlockEntityMixin",
     "AnvilBlockEntityMixin",
+    "DrillheadRepairMixin",
     "DynamoBlockEntityMixin",
     "FurnaceHandlerMixin",
     "GeneratedListRecipeMixin",

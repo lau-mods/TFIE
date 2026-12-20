@@ -57,8 +57,7 @@ public abstract class DynamoBlockEntityMixin extends IEBaseBlockEntity
     public void onLoad()
     {
         super.onLoad();
-        if(level!=null&&!level.isClientSide&&tfie$rotationNode==null)
-            tfie$addToRotationNetwork(((DynamoBlockEntity)(Object)this).getFacing());
+        tfie$addToRotationNetwork(getFacing());
     }
 
     @Override

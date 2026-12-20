@@ -1,7 +1,6 @@
 package net.claustra01.tfie;
 
 import com.mojang.logging.LogUtils;
-import net.claustra01.tfie.common.DrillheadRepair;
 import net.claustra01.tfie.common.ModBlockEntities;
 import net.claustra01.tfie.common.ModBlocks;
 import net.claustra01.tfie.common.ModCreativeTabs;
@@ -12,7 +11,9 @@ import net.claustra01.tfie.common.recipes.ModRecipes;
 import net.claustra01.tfie.config.TFIEConfig;
 import net.claustra01.tfie.util.CrucibleHeater;
 import net.claustra01.tfie.util.HerbicideEffects;
-import net.claustra01.tfie.util.ModInteractionManager;
+import net.claustra01.tfie.util.IECrop;
+import net.dries007.tfc.util.BlockItemPlacement;
+import net.dries007.tfc.util.InteractionManager;
 import net.claustra01.tfie.util.ModClocheRenderFunctions;
 import net.dries007.tfc.common.blockentities.TFCBlockEntities;
 import net.minecraft.gametest.framework.GlobalTestReporter;
@@ -24,7 +25,6 @@ import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.EventPriority;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.ModContainer;
@@ -58,7 +58,6 @@ public final class TFIE
         ModRecipes.register(modEventBus);
         TFIEConditions.register(modEventBus);
         ModClocheRenderFunctions.register();
-        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, DrillheadRepair::onAnvilUpdate);
         NeoForge.EVENT_BUS.addListener(TFIE::applyIgConfigDefaults);
         if(ModList.get().isLoaded("immersivegeology"))
             modEventBus.addListener(TFIE::addCryolitePack);
@@ -110,7 +109,7 @@ public final class TFIE
     {
         event.enqueueWork(() ->
         {
-            ModInteractionManager.register();
+            InteractionManager.registerBlock(new BlockItemPlacement(IECrop.seed(), ModBlocks.HEMP_CROP));
             ModClocheRenderFunctions.initializeSoils();
             HerbicideEffects.register();
         });

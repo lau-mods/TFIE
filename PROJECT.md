@@ -258,13 +258,13 @@ TFIEの標準レシピで生成した金属出力は常温となる。 詳細仕
 ##### AC-F004-002: 異温度スタックと出力容量
 
 Preconditions:
-対象炉の出力欄へ同一アイテムの異温度スタックを置き、空きがある状態と全枠が埋まる状態を用意する。
+Arc Furnaceでは同一アイテムの異温度スタックを、高炉・改良高炉・Alloy Kilnでは通常の常温出力を使い、出力欄に空きがある状態と満杯の状態を用意する。
 
 Action:
 新しい金属出力の確定処理を実行する。
 
 Expected Result:
-温度を含むComponentが異なるスタックは合流せず、空き枠を使用する。空きがなければ待機し、既存出力を再加熱・平均化しない。同一Componentのスタックだけが通常の上限内で合流する。 詳細仕様第5章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+Arc Furnaceでは温度を含むComponentが異なるスタックは合流せず、空き枠を使用する。高炉・改良高炉・Alloy KilnではIE標準の同一アイテム判定で上限まで合流する。いずれも出力が収まらなければ待機する。 詳細仕様第5章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F004-003: 全生成物の一括確定と待機
 
@@ -1981,7 +1981,7 @@ Expected Result:
 
 #### Description
 
-Global Requirementsに全文収録する確定仕様第2・35・36章の全表行・全例外を合否対象とする。基準版はMinecraft1.21.1、NeoForge21.1.267、Java21、TFC4.2.16、IE12.4.2-194、TFCM2.6.7、Patchouli1.21.1-93-NEOFORGEとし、指定Optional・条件付き連携の基準版も使用する。Minecraft1.21.1のRelease/Betaおよび同Minecraft版の将来公開版を保守対象とし、Alpha・別Minecraft版を範囲へ含めない。未公開・未検証の将来版での動作保証を合格実績として記載しない。新規ワールドのクライアント・専用サーバーを実行し、旧版から維持する機能と変更する機能を区別して統合検証する。
+Global Requirementsに全文収録する確定仕様第2・35・36章の全表行・全例外を合否対象とする。基準版はMinecraft1.21.1、NeoForge21.1.267、Java21、TFC4.2.16、IE12.4.2-194、TFCM2.6.8、Patchouli1.21.1-93-NEOFORGEとし、指定Optional・条件付き連携の基準版も使用する。Minecraft1.21.1のRelease/Betaおよび同Minecraft版の将来公開版を保守対象とし、Alpha・別Minecraft版を範囲へ含めない。未公開・未検証の将来版での動作保証を合格実績として記載しない。新規ワールドのクライアント・専用サーバーを実行し、旧版から維持する機能と変更する機能を区別して統合検証する。
 
 #### Acceptance Criteria
 
@@ -2457,7 +2457,7 @@ TFIEのバージョンは`0.1.0`、Mod IDとデータ名前空間は`tfie`とす
 | NeoForge | `neoforge` | 21.1.267 | 必須のローダーとする。 |
 | TerraFirmaCraft | `tfc` | 4.2.16 | Required依存とする。 |
 | Immersive Engineering | `immersiveengineering` | 1.21.1-12.4.2-194 | Required依存とする。 |
-| TFC Metallum Overhaul | `tfcm` | 2.6.7 | Required依存へ追加する。 |
+| TFC Metallum Overhaul | `tfcm` | 2.6.8 | Required依存へ追加する。 |
 | Patchouli | `patchouli` | 1.21.1-93-NEOFORGE | TFC系の必須構成として扱う。 |
 | Advanced TFC Tech Unofficial | `advancedtfctech` | 3.3 | Optional依存とし、導入時だけGrist MillとPower Loomの連携を有効にする。 |
 | FirmaLife | `firmalife` | 3.0.16 | Optional依存とし、導入時だけ対応素材とレシピを有効にする。 |
@@ -2471,7 +2471,7 @@ ArborFirmaCraftとTFC Overdimsは、本番用ビルドの依存、Modメタデ�
 
 必須Modの不足は依存関係エラーとして明示する。Optional Mod不在と、TFCMで金属・鉱石を無効化した場合は、その対象を参照する連携だけを読込対象から除外する。欠落した処理をTFIE側の代替レシピで補完しない。
 
-基準版の出典は[NeoForge Maven](https://maven.neoforged.net/releases/net/neoforged/neoforge/)、[TFC](https://www.curseforge.com/minecraft/mc-mods/terrafirmacraft/files/all)、[IE](https://www.curseforge.com/minecraft/mc-mods/immersive-engineering/files/all)、TFCM 2.6.7（`../tfcm`）、[Patchouli](https://www.curseforge.com/minecraft/mc-mods/patchouli)、[Advanced TFC Tech Unofficial](https://www.curseforge.com/minecraft/mc-mods/advanced-tfc-tech-unofficial)、[FirmaLife](https://www.curseforge.com/minecraft/mc-mods/firmalife/files/all)、[ArborFirmaCraft](https://www.curseforge.com/minecraft/mc-mods/arborfirmacraft/files/all)、[TFC Overdims](https://www.curseforge.com/minecraft/mc-mods/tfc-overdims/files/9719778)である。条件付き読込は[NeoForge 1.21.1の条件機構](https://docs.neoforged.net/docs/1.21.1/resources/server/conditions/)を使用する。
+基準版の出典は[NeoForge Maven](https://maven.neoforged.net/releases/net/neoforged/neoforge/)、[TFC](https://www.curseforge.com/minecraft/mc-mods/terrafirmacraft/files/all)、[IE](https://www.curseforge.com/minecraft/mc-mods/immersive-engineering/files/all)、TFCM 2.6.8（`../tfcm`）、[Patchouli](https://www.curseforge.com/minecraft/mc-mods/patchouli)、[Advanced TFC Tech Unofficial](https://www.curseforge.com/minecraft/mc-mods/advanced-tfc-tech-unofficial)、[FirmaLife](https://www.curseforge.com/minecraft/mc-mods/firmalife/files/all)、[ArborFirmaCraft](https://www.curseforge.com/minecraft/mc-mods/arborfirmacraft/files/all)、[TFC Overdims](https://www.curseforge.com/minecraft/mc-mods/tfc-overdims/files/9719778)である。条件付き読込は[NeoForge 1.21.1の条件機構](https://docs.neoforged.net/docs/1.21.1/resources/server/conditions/)を使用する。
 
 ### 3. 用語と共通条件
 
@@ -2541,7 +2541,7 @@ Arc Furnace、Blast Furnace、Improved Blast Furnace、Alloy KilnとIGの金属�
 
 本節の一括確定と出力待機は、Arc Furnace、Blast Furnace、Improved Blast Furnace、Alloy Kilnの内部出力へ適用する。Sawmillの剥皮・切断時の副産物排出と外部へのアイテム排出は、木材加工の章で定義するIEの段階別処理を維持する。
 
-温度を含むComponentが一致する出力スタックは、通常の上限まで合流する。既存の高温スタックは、TFCの通常処理で冷却する。
+Arc Furnaceでは温度を含むComponentが一致する出力スタックだけを上限まで合流する。Blast Furnace、Improved Blast Furnace、Alloy Kilnは常温品を出力し、IEのFurnaceHandlerによる同一アイテム判定を維持する。
 
 対象炉では、1処理分の主出力と副産物を所定の出力欄へすべて配置することを、材料消費と排出を確定する条件とする。部分的な生成物だけを排出して残りを消失させない。所定枠が不足する場合は処理の進捗と未消費材料を保持して待機し、待機中に追加の材料・FEを消費しない。他の出力可能な処理は継続する。待機中の副産物再抽選、入力や出力の複製、Blueprintの消費を認めない。
 
@@ -2780,9 +2780,9 @@ PelletはTFCMの鉱石加工物であり、1個が回収金属100 mBに相当す
 
 Cinnabar、Cryolite、Graphite、Sulfurには金属回収流体がなく、Pelletが存在しない。これらの系列にTFIEがPelletや製錬レシピを新設しない。Boraxは非金属鉱石としての加工属性を持つが、回収金属Boronが定義されているため上表に含める。
 
-TFCM 2.6.7ではCreate導入時にPowder 20個（各5 mB）をPellet 1個（100 mB）へ圧縮できる。TFIEはこの圧縮を変更せず、逆変換も追加しない。TFIEが許可するArcの鉱石製錬入力はPelletだけとし、Powder、Chunks、Dirty Dust、Raw Ore、原鉱石、金属DustからのArc製錬を設けない。TFCM自身のTFC HeatingによるPowder・Pelletの加熱溶融は維持する。
+TFCM 2.6.8ではCreate導入時にPowder 20個（各5 mB）をPellet 1個（100 mB）へ圧縮できる。TFIEはこの圧縮を変更せず、逆変換も追加しない。TFIEが許可するArcの鉱石製錬入力はPelletだけとし、Powder、Chunks、Dirty Dust、Raw Ore、原鉱石、金属DustからのArc製錬を設けない。TFCM自身のTFC HeatingによるPowder・Pelletの加熱溶融は維持する。
 
-TFCM 2.6.7の`ProcessingSeries`と`ProcessingDataProvider`を基準とする。
+TFCM 2.6.8の`ProcessingSeries`と`ProcessingDataProvider`を基準とする。
 
 ### 9. Arc Furnaceの加工
 
@@ -4338,7 +4338,7 @@ IE ManualとTFC Field Guideには、本書の対象素材、形成構造、製�
 | Crusherの鉱石処理 | TFCM側だけへ委ね、IEの迂回レシピを削除する。TFIEから鉱石処理を重複追加しない。 |
 | Arcの鉱石製錬 | Pelletだけを標準入力とし、F-032のIG終端精錬例外を適用する。鉄3系列はCast Ironを出力する。原鉱石・Raw Ore・Dust等の標準処理とArc Recyclingを無効化する。 |
 | Arcの合金とSteel | 固定8modeの非消費Blueprintを主入力へ置く。主入力と添加材の割当を維持したまま競合を解消する。Wrought IronからSteelへの専用配合を用いる。 |
-| 炉の出力 | 金属は常温で生成する。Componentが異なるスタックは合流しない。容量不足時に生成物を失わず、待機中の追加消費を行わない。 |
+| 炉の出力 | 金属は常温で生成する。Arc FurnaceではComponentが異なるスタックは合流しない。容量不足時に生成物を失わず、待機中の追加消費を行わない。 |
 | 高炉とAlloy Kiln | 建材の通常クラフト、形成、通常プレイでの運用を有効にする。高炉は鉄PelletまたはCast Iron IngotからRaw Iron Bloomだけを出力し、Alloy Kilnは指定7合金レシピとInsulating Glassを扱う。 |
 | ドリルヘッド | Invar、Titanium、Netherite、Tungsten Steelの4種を追加する。Iron Headの修理材をWrought Ironへ限定する。 |
 | 一般クラフト | 指定するIron入力をWrought Ironへ限定し、IE Crafting TableをTreated Lumberで製作する。Components Blueprint・Fluorescent Tubeの標準材料は維持し、TFC Bucketの追加経路を設けない。 |
@@ -4413,7 +4413,7 @@ FirmaLifeの採用6件は、3.0.16の直前の更新で追加された機能だ�
 | [TFIE](https://github.com/lau-mods/TFIE/tree/83644ef428f483b200a5403d559e37f8311c529e) | 0.0.3、`83644ef428f483b200a5403d559e37f8311c529e` | 栽培、既存連携、レシピ、Head、構造、設定の基準とする。 |
 | [Immersive Engineering](https://github.com/BluSunrize/ImmersiveEngineering/tree/583a182549d284a35c813b55ac2a0d1fddcf945a) | 12.4.2-194、`583a182549d284a35c813b55ac2a0d1fddcf945a` | 機械の数量・費用・入力・処理・削除対象を確認する。 |
 | [TerraFirmaCraft](https://github.com/TerraFirmaCraft/TerraFirmaCraft/tree/v4.2.16) | `v4.2.16` | 金属、温度、作物、金床、データ形式を確認する。 |
-| [TFC Metallum Overhaul](https://github.com/lau-mods/TFC-metallum-overhaul/tree/61f9b7b3805697e478ffa0e9c41e743d16342a01) | 2.6.7、`61f9b7b3805697e478ffa0e9c41e743d16342a01` | 金属54種、形状、設定、工具用金属を確認する。 |
+| [TFC Metallum Overhaul](https://github.com/lau-mods/TFC-metallum-overhaul/tree/55888fe3f8ffb73986aa392f09dcb40ba6839715) | 2.6.8、`55888fe3f8ffb73986aa392f09dcb40ba6839715` | 金属54種、形状、設定、工具用金属を確認する。 |
 | [FirmaLife](https://github.com/eerussianguy/firmalife/tree/v3.0.16) | `v3.0.16` | Chromium・Stainless Steel、食材・乳・Vat・蜂蜜加工を確認する。 |
 | [ArborFirmaCraft](https://github.com/Therighthon/ArborFirmaCraft/tree/d8d7ca315e6f3fda1ee9a740541c56db92b69cb3) | 2.1.3、`d8d7ca315e6f3fda1ee9a740541c56db92b69cb3` | 14樹種と、変更しないLatex加工の境界を確認する。 |
 | [TFC Overdims](https://github.com/lau-mods/TFC-Overdims/tree/d01a4b088802a7dcac9f81b5d601ecf07a15ac62) | 0.1.5 Beta、`d01a4b088802a7dcac9f81b5d601ecf07a15ac62` | Crimson・WarpedのIDとLumber数量を確認する。 |

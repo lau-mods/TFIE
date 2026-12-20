@@ -20,31 +20,23 @@ public final class ModBlocks
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(TFIE.MOD_ID);
 
     public static final DeferredBlock<HempCropBlock> HEMP_CROP = BLOCKS.register("crop/hemp", () ->
-            new HempCropBlock(ExtendedProperties.of(MapColor.PLANT)
-                    .noCollission()
-                    .randomTicks()
-                    .strength(0.4F)
-                    .sound(SoundType.CROP)
-                    .pushReaction(PushReaction.DESTROY)
-                    .flammable(60, 30)
+            new HempCropBlock(cropProperties().randomTicks()
                     .blockEntity(ModBlockEntities.CROP)
                     .serverTicks(CropBlockEntity::serverTickBottomPartOnly)));
     public static final DeferredBlock<DeadDoubleCropBlock> DEAD_HEMP_CROP = BLOCKS.register("dead_crop/hemp", () ->
-            new DeadDoubleCropBlock(ExtendedProperties.of(MapColor.PLANT)
-                    .noCollission()
-                    .strength(0.4F)
-                    .sound(SoundType.CROP)
-                    .pushReaction(PushReaction.DESTROY)
-                    .flammable(60, 30), IECrop::climateRange));
+            new DeadDoubleCropBlock(cropProperties(), IECrop::climateRange));
     public static final DeferredBlock<WildDoubleCropBlock> WILD_HEMP_CROP = BLOCKS.register("wild_crop/hemp", () ->
-            new WildDoubleCropBlock(ExtendedProperties.of(MapColor.PLANT)
-                    .noCollission()
-                    .randomTicks()
-                    .strength(0.4F)
-                    .sound(SoundType.CROP)
-                    .pushReaction(PushReaction.DESTROY)
-                    .flammable(60, 30)
-                    .offsetType(OffsetType.XZ)));
+            new WildDoubleCropBlock(cropProperties().randomTicks().offsetType(OffsetType.XZ)));
+
+    private static ExtendedProperties cropProperties()
+    {
+        return ExtendedProperties.of(MapColor.PLANT)
+                .noCollission()
+                .strength(0.4F)
+                .sound(SoundType.CROP)
+                .pushReaction(PushReaction.DESTROY)
+                .flammable(60, 30);
+    }
 
     private ModBlocks()
     {

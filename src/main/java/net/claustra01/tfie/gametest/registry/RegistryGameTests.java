@@ -98,7 +98,7 @@ public final class RegistryGameTests
         Map<String, String> minimumVersions = Map.of(
                 "tfc", "[4.2.16,)",
                 "immersiveengineering", "[12.4.2-194,)",
-                "tfcm", "[2.6.7,)",
+                "tfcm", "[2.6.8,)",
                 "patchouli", "[1.21.1-93,)",
                 "firmalife", "[3.0.16,)",
                 "advancedtfctech", "[3.3,)",

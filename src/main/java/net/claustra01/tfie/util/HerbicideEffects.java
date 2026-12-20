@@ -55,46 +55,7 @@ public final class HerbicideEffects
                     return;
 
                 BlockPos pos = result.getBlockPos();
-                BlockState hit = level.getBlockState(pos);
-                BlockPos above = pos.above();
-                BlockState stateAbove = level.getBlockState(above);
-                Block blockAbove = stateAbove.getBlock();
-                boolean tfcSoil = false;
-
-                for(SoilBlockType.Variant soil : SoilBlockType.Variant.values())
-                {
-                    if(hit.is(soil.getBlock(SoilBlockType.GRASS).get())
-                            || hit.is(soil.getBlock(SoilBlockType.FARMLAND).get()))
-                    {
-                        killPlant(level, above, stateAbove, blockAbove, true);
-                        level.setBlockAndUpdate(pos,
-                                soil.getBlock(SoilBlockType.DIRT).get().defaultBlockState());
-                        tfcSoil = true;
-                        break;
-                    }
-                    if(hit.is(soil.getBlock(SoilBlockType.CLAY_GRASS).get()))
-                    {
-                        killPlant(level, above, stateAbove, blockAbove, false);
-                        level.setBlockAndUpdate(pos,
-                                soil.getBlock(SoilBlockType.CLAY).get().defaultBlockState());
-                        tfcSoil = true;
-                        break;
-                    }
-                }
-
-                if(!tfcSoil)
-                {
-                    if(hit.is(BlockTags.LEAVES))
-                        level.removeBlock(pos, false);
-                    else if(hit.getBlock() instanceof SnowyDirtBlock
-                            || hit.getBlock() instanceof FarmBlock)
-                    {
-                        level.setBlockAndUpdate(pos, Blocks.DIRT.defaultBlockState());
-                        if(blockAbove instanceof BushBlock)
-                            level.removeBlock(above, false);
-                    }
-                }
-
+                applyToSoil(level, pos);
                 AABB area = new AABB(pos).inflate(0.25D);
                 level.getEntitiesOfClass(ChemthrowerShotEntity.class, area)
                         .forEach(ChemthrowerShotEntity::discard);
@@ -102,9 +63,44 @@ public final class HerbicideEffects
         });
     }
 
-    private static void killPlant(Level level, BlockPos pos, BlockState state, Block block,
-                                  boolean cultivatedCrops)
+    private static void applyToSoil(Level level, BlockPos pos)
     {
+        BlockState hit = level.getBlockState(pos);
+        BlockPos above = pos.above();
+        BlockState stateAbove = level.getBlockState(above);
+        Block blockAbove = stateAbove.getBlock();
+        for(SoilBlockType.Variant soil : SoilBlockType.Variant.values())
+        {
+            if(hit.is(soil.getBlock(SoilBlockType.GRASS).get())
+                    || hit.is(soil.getBlock(SoilBlockType.FARMLAND).get()))
+            {
+                killPlant(level, above, stateAbove, true);
+                level.setBlockAndUpdate(pos,
+                        soil.getBlock(SoilBlockType.DIRT).get().defaultBlockState());
+                return;
+            }
+            if(hit.is(soil.getBlock(SoilBlockType.CLAY_GRASS).get()))
+            {
+                killPlant(level, above, stateAbove, false);
+                level.setBlockAndUpdate(pos,
+                        soil.getBlock(SoilBlockType.CLAY).get().defaultBlockState());
+                return;
+            }
+        }
+        if(hit.is(BlockTags.LEAVES))
+            level.removeBlock(pos, false);
+        else if(hit.getBlock() instanceof SnowyDirtBlock
+                || hit.getBlock() instanceof FarmBlock)
+        {
+            level.setBlockAndUpdate(pos, Blocks.DIRT.defaultBlockState());
+            if(blockAbove instanceof BushBlock)
+                level.removeBlock(above, false);
+        }
+    }
+
+    private static void killPlant(Level level, BlockPos pos, BlockState state, boolean cultivatedCrops)
+    {
+        Block block = state.getBlock();
         if(cultivatedCrops && block instanceof ICropBlock crop
                 && level.getBlockEntity(pos) instanceof CropBlockEntity cropEntity)
         {

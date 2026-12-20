@@ -5,31 +5,31 @@
       "conditions": [
         {
           "type": "neoforge:item_exists",
-          "item": "tfcm:metal/ingot/high_carbon"
+          "item": "tfcm:metal/ingot/hard_carbon"
         },
         {
           "type": "neoforge:item_exists",
-          "item": "tfcm:metal/sheet/high_carbon"
+          "item": "tfcm:metal/sheet/hard_carbon"
         },
         {
           "type": "tfcm:metal_enabled",
-          "metal": "high_carbon"
+          "metal": "hard_carbon"
         }
       ],
-      "reason": "sheet shape for high_carbon is unavailable",
-      "recipe": "tfie:metalpress/sheet/high_carbon"
+      "reason": "sheet shape for hard_carbon is unavailable",
+      "recipe": "tfie:metalpress/sheet/hard_carbon"
     }
   ],
   "type": "immersiveengineering:metal_press",
   "energy": 2400,
   "input": {
     "basePredicate": {
-      "tag": "c:ingots/high_carbon"
+      "tag": "c:ingots/hard_carbon"
     },
     "count": 2
   },
   "mold": "tfie:mold_sheet",
   "result": {
-    "id": "tfcm:metal/sheet/high_carbon"
+    "id": "tfcm:metal/sheet/hard_carbon"
   }
 }

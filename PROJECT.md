@@ -2638,7 +2638,7 @@ TFCMの追加金属は次の54種である。各金属は設定で有効な場�
 | Super Alloy | `super_alloy` | 1800 | 5 |
 | Neutronium | `neutronium` | 3000 | 7 |
 | Extreme Alloy | `extreme_alloy` | 2000 | 6 |
-| High Carbon | `high_carbon` | 1600 | 5 |
+| Hard Carbon | `hard_carbon` | 1600 | 5 |
 
 TFCMは上表とは別に中間素材 `tfcm:metal/ingot/high_carbon_tungsten_steel` を登録する。このアイテムは `tungsten_steel` が有効な場合に存在するIngot専用素材であり、上表の54種やMetal Pressの対応集合へ加えない。
 
@@ -2817,9 +2817,9 @@ TFIE標準の鉱石製錬の入力はPelletだけとする。IGの化学処理�
 | Stainless Steel | 2 | Steel 5個 | Chromium 2個、Nickel 1個 | 8 | 204,800 | 400 |
 | Andesite AlloyのZinc経路 | 1 | Loose Andesite 1個 | Zinc Nugget 1個 | 1 | 25,600 | 50 |
 | Andesite AlloyのTin経路 | 2 | Loose Andesite 1個 | Tin Nugget 1個 | 1 | 25,600 | 50 |
-| Extreme Alloy | 6 | Tough Alloy 1個 | High Carbon 1個 | 2 | 51,200 | 100 |
+| Extreme Alloy | 6 | Tough Alloy 1個 | Hard Carbon 1個 | 2 | 51,200 | 100 |
 | Ferroboron | 6 | Boron 1個 | Steel 1個 | 2 | 51,200 | 100 |
-| High Carbon | 6 | Hop Graphite Dust 1個 | Diamond Powder 1個 | 2 | 51,200 | 100 |
+| Hard Carbon | 6 | Hop Graphite Dust 1個 | Diamond Powder 1個 | 2 | 51,200 | 100 |
 | HSLA Steel | 6 | Wrought Iron 15個 | Manganese 1個 | 16 | 409,600 | 800 |
 | Super Alloy | 6 | Titanium 1個 | Tough Alloy 1個 | 2 | 51,200 | 100 |
 | Tough Alloy | 6 | Ferroboron 1個 | Lithium 1個 | 2 | 51,200 | 100 |

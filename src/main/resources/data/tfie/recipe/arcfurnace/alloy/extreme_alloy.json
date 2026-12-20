@@ -13,7 +13,7 @@
         },
         {
           "type": "neoforge:item_exists",
-          "item": "tfcm:metal/ingot/high_carbon"
+          "item": "tfcm:metal/ingot/hard_carbon"
         }
       ],
       "reason": "Arc Furnace materials are unavailable",

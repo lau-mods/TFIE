@@ -185,7 +185,7 @@ public final class FurnaceGameTests
             arc("andesite_alloy_from_tin", 2, "andesite", 1, 1, 25600, 50),
             arc("extreme_alloy", 6, "tough_alloy", 1, 2, 51200, 100),
             arc("ferroboron", 6, "boron", 1, 2, 51200, 100),
-            arc("high_carbon", 6, "hop_graphite", 1, 2, 51200, 100),
+            arc("hard_carbon", 6, "hop_graphite", 1, 2, 51200, 100),
             arc("hsla_steel", 6, "wrought_iron", 15, 16, 409600, 800),
             arc("super_alloy", 6, "titanium", 1, 2, 51200, 100),
             arc("tough_alloy", 6, "ferroboron", 1, 2, 51200, 100),
@@ -1968,7 +1968,7 @@ public final class FurnaceGameTests
             case "andesite_alloy_from_tin" -> additives("tin_nugget", 1);
             case "extreme_alloy" -> additives("hard_carbon", 1);
             case "ferroboron" -> additives("steel", 1);
-            case "high_carbon" -> additives("diamond_powder", 1);
+            case "hard_carbon" -> additives("diamond_powder", 1);
             case "hsla_steel" -> additives("manganese", 1);
             case "super_alloy" -> additives("tough_alloy", 1);
             case "tough_alloy" -> additives("lithium", 1);
@@ -1991,8 +1991,6 @@ public final class FurnaceGameTests
             return item("tfcm:metal/nugget/" + metal.substring(0, metal.length() - "_nugget".length()));
         if(metal.equals("diamond_powder"))
             return item("tfc:powder/diamond");
-        if(metal.equals("hard_carbon"))
-            return item("tfcm:metal/ingot/high_carbon");
         if(metal.equals("chromium"))
             return item("firmalife:metal/ingot/chromium");
         if(List.of("copper", "gold", "cast_iron", "silver", "tin", "bismuth", "nickel", "zinc",

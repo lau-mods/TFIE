@@ -41,7 +41,7 @@ public final class ExpectedMetals
             "manganese", "molybdenum", "neodymium", "vanadium", "hastelloy", "high_speed_steel",
             "signalum", "lumium", "enderium", "desh", "ostrum", "calorite", "etrium", "ferroboron",
             "tough_alloy", "zircaloy", "hsla_steel", "super_alloy", "neutronium", "extreme_alloy",
-            "high_carbon");
+            "hard_carbon");
 
     public static final List<String> FIRMALIFE = List.of("chromium", "stainless_steel");
 

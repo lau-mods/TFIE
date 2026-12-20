@@ -183,13 +183,13 @@ public final class FurnaceGameTests
             arc("stainless_steel", 2, "steel", 5, 8, 204800, 400),
             arc("andesite_alloy_from_zinc", 1, "andesite", 1, 1, 25600, 50),
             arc("andesite_alloy_from_tin", 2, "andesite", 1, 1, 25600, 50),
-            arc("extreme_alloy", 6, "tough_alloy", 1, 2, 51200, 100),
-            arc("ferroboron", 6, "boron", 1, 2, 51200, 100),
-            arc("hard_carbon", 6, "hop_graphite", 1, 2, 51200, 100),
-            arc("hsla_steel", 6, "wrought_iron", 15, 16, 409600, 800),
-            arc("super_alloy", 6, "titanium", 1, 2, 51200, 100),
-            arc("tough_alloy", 6, "ferroboron", 1, 2, 51200, 100),
-            arc("zircaloy", 6, "zirconium", 7, 8, 204800, 400));
+            arc("extreme_alloy", 1, "tough_alloy", 1, 2, 51200, 100),
+            arc("ferroboron", 1, "boron", 1, 2, 51200, 100),
+            arc("hard_carbon", 1, "hop_graphite", 1, 2, 51200, 100),
+            arc("hsla_steel", 3, "wrought_iron", 15, 16, 409600, 800),
+            arc("super_alloy", 1, "titanium", 1, 2, 51200, 100),
+            arc("tough_alloy", 1, "ferroboron", 1, 2, 51200, 100),
+            arc("zircaloy", 1, "zirconium", 7, 8, 204800, 400));
 
     private FurnaceGameTests()
     {

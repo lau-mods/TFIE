@@ -405,7 +405,7 @@ Action:
 各modeと主入力から候補を照合し、複数配合分の添加材を同居させて新規処理を試す。
 
 Expected Result:
-第10章の固定表へ一致し、同一mode・主入力の候補重複は0件となる。mode導入前の14競合組は分離される。Copperはmode1 Brass、2 Bronze、3 Bismuth Bronze、4 Black Bronze、5 Constantanとなり、主入力をNickel等へ入れ替えて競合を回避しない。登録順・JEI順・搬入順で選択が変わらない。 詳細仕様第9、10章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+第10章の固定表へ一致し、同一mode・主入力の候補重複は0件となる。添加材4枠で同時に成立し得る16組は分離される。Copperはmode1 Brass、2 Bronze、3 Bismuth Bronze、4 Black Bronze、5 Constantanとなり、主入力をNickel等へ入れ替えて競合を回避しない。登録順・JEI順・搬入順で選択が変わらない。 詳細仕様第9、10章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F006-006: 材料不足と余剰添加材
 
@@ -2795,7 +2795,7 @@ TFIE標準の鉱石製錬の入力はPelletだけとする。IGの化学処理�
 
 #### 合金の全配合
 
-以下の金属名は、金属素材の章で定義したIngotとタグを指す。数量は1処理分とし、主入力は表の主入力欄にある1種類だけとする。Andesite Alloyの主入力だけは`tfc:rock/loose/andesite`であり、Ingotではない。添加材の順序は問わず、指定数量を消費する。
+以下の金属名は、金属素材の章で定義したIngotとタグを指す。数量は1処理分とし、主入力は表の主入力欄にある1種類だけとする。Hard Carbonの主入力には`immersiveengineering:dust_hop_graphite`を、Andesite Alloyの主入力には`tfc:rock/loose/andesite`を使用する。添加材の順序は問わず、指定数量を消費する。
 
 | 出力合金 | mode | 主入力 | 添加材 | 出力数 | FE | ticks |
 |---|---:|---|---|---:|---:|---:|
@@ -2818,13 +2818,13 @@ TFIE標準の鉱石製錬の入力はPelletだけとする。IGの化学処理�
 | Stainless Steel | 2 | Steel 5個 | Chromium 2個、Nickel 1個 | 8 | 204,800 | 400 |
 | Andesite AlloyのZinc経路 | 1 | Loose Andesite 1個 | Zinc Nugget 1個 | 1 | 25,600 | 50 |
 | Andesite AlloyのTin経路 | 2 | Loose Andesite 1個 | Tin Nugget 1個 | 1 | 25,600 | 50 |
-| Extreme Alloy | 6 | Tough Alloy 1個 | Hard Carbon 1個 | 2 | 51,200 | 100 |
-| Ferroboron | 6 | Boron 1個 | Steel 1個 | 2 | 51,200 | 100 |
-| Hard Carbon | 6 | Hop Graphite Dust 1個 | Diamond Powder 1個 | 2 | 51,200 | 100 |
-| HSLA Steel | 6 | Wrought Iron 15個 | Manganese 1個 | 16 | 409,600 | 800 |
-| Super Alloy | 6 | Titanium 1個 | Tough Alloy 1個 | 2 | 51,200 | 100 |
-| Tough Alloy | 6 | Ferroboron 1個 | Lithium 1個 | 2 | 51,200 | 100 |
-| Zircaloy | 6 | Zirconium 7個 | Tin 1個 | 8 | 204,800 | 400 |
+| Extreme Alloy | 1 | Tough Alloy 1個 | Hard Carbon 1個 | 2 | 51,200 | 100 |
+| Ferroboron | 1 | Boron 1個 | Steel 1個 | 2 | 51,200 | 100 |
+| Hard Carbon | 1 | Hop Graphite Dust 1個 | Diamond Powder 1個 | 2 | 51,200 | 100 |
+| HSLA Steel | 3 | Wrought Iron 15個 | Manganese 1個 | 16 | 409,600 | 800 |
+| Super Alloy | 1 | Titanium 1個 | Tough Alloy 1個 | 2 | 51,200 | 100 |
+| Tough Alloy | 1 | Ferroboron 1個 | Lithium 1個 | 2 | 51,200 | 100 |
+| Zircaloy | 1 | Zirconium 7個 | Tin 1個 | 8 | 204,800 | 400 |
 
 金属合金は24種類、Andesite Alloyは2経路とする。HastelloyとStainless SteelはFirmaLifeのChromiumを使用するため、FirmaLife導入時だけ有効にする。各配合に追加のFlux、炭素材、Slag、確率副産物を設けない。
 
@@ -2889,12 +2889,18 @@ Arc Furnaceの主入力0〜11の任意の1枠へBlueprintを置く。専用ス�
 | Steel | Weak Steel | Stainless Steel | High Speed Steel | 対象なし | 対象なし |
 | Black Steel | Weak Blue Steel | Weak Red Steel | 対象なし | 対象なし | 対象なし |
 | Nickel | 対象なし | Hastelloy | 対象なし | 対象なし | 対象なし |
-| Wrought Iron | Steel | Invar | 対象なし | 対象なし | 対象なし |
+| Wrought Iron | Steel | Invar | HSLA Steel | 対象なし | 対象なし |
 | Osmium | Osmiridium | 対象なし | 対象なし | 対象なし | 対象なし |
 | Antimony | Solder | 対象なし | 対象なし | 対象なし | 対象なし |
 | Loose Andesite | Zinc経路のAndesite Alloy | Tin経路のAndesite Alloy | 対象なし | 対象なし | 対象なし |
+| Tough Alloy | Extreme Alloy | 対象なし | 対象なし | 対象なし | 対象なし |
+| Boron | Ferroboron | 対象なし | 対象なし | 対象なし | 対象なし |
+| Hop Graphite Dust | Hard Carbon | 対象なし | 対象なし | 対象なし | 対象なし |
+| Titanium | Super Alloy | 対象なし | 対象なし | 対象なし | 対象なし |
+| Ferroboron | Tough Alloy | 対象なし | 対象なし | 対象なし | 対象なし |
+| Zirconium | Zircaloy | 対象なし | 対象なし | 対象なし | 対象なし |
 
-mode 6〜8には合金・Steelレシピを割り当てない。いずれも正規のmodeとして循環に含め、Pellet製錬とInsulating Glassを処理する。PelletとInsulating Glassはmode 1〜5でも同様に処理する。Blueprintがない場合、TFIEの配合ではこの2系統だけを自動処理し、合金・Steel製造を開始しない。
+Titaniumが無効の場合はSuper Alloyを除外し、他の配合のmodeは変えない。mode 6〜8には合金・Steelレシピを割り当てない。いずれも正規のmodeとして循環に含め、Pellet製錬とInsulating Glassを処理する。PelletとInsulating Glassはmode 1〜5でも同様に処理する。Blueprintがない場合、TFIEの配合ではこの2系統だけを自動処理し、合金・Steel製造を開始しない。
 
 modeは機械全体へ適用するが、配合の照合は主入力枠ごとに行う。例えばmode 1でCopperとGoldを別の主入力枠へ置けば、BrassとRose Goldを必要な材料予約・出力容量の範囲で並列処理する。
 
@@ -2904,7 +2910,7 @@ modeは機械全体へ適用するが、配合の照合は主入力枠ごとに�
 
 新規処理の成立判定では、開始済み処理が予約した主入力と添加材の数量を在庫から控除する。複数の主入力枠が同じ添加材を使用する場合にも、同じ数量を二重に予約しない。
 
-FirmaLife導入時のTFIE正規27レシピの351組に対し、modeで分離する前の競合14組は上表で別modeへ分離される。同一mode・同一主入力へ複数候補を置く組合せも0件となる。データパックによってこの一意性が崩れた場合は、登録順で選ばず、不整合のある主入力の新規処理を停止して理由を表示する。
+FirmaLife導入・全金属有効時の27配合の全351組のうち、主入力が共通するのは19組となる。添加材が4枠に収まる16組はCopper 10組、Wrought Iron 3組、Gold・Steel・Loose Andesite各1組である。残る3組はHigh Speed SteelとWeak Steel、High Speed SteelとStainless Steel、Weak Blue SteelとWeak Red Steelであり、添加材が4枠を超える。上表は19組すべてを別modeへ分離する。同一mode・同一主入力へ複数候補を置く組合せも0件となる。データパックによってこの一意性が崩れた場合は、登録順で選ばず、不整合のある主入力の新規処理を停止して理由を表示する。
 
 Copperを主入力とする5配合は、任意の2配合の添加材を4枠以内へ同居させると双方が成立する。このため、主入力割当を維持したまま分離するには最低5modeを要する。採用した8modeはこの条件を満たし、mode 6〜8を未割当として保持する。
 

@@ -2293,7 +2293,7 @@ Stainless SteelはTFIEの既存固定配合表にないため、[FirmaLife v3.0.
 
 Metal Pressは、TFIEが担当する金属・形状と重複するIGレシピを無効化する。重複は金属、入力用途、金型、出力形状で判定し、出力数が異なるものも競合に含める。TFIEのIngot1個からPlate1個、Ingot2個からSheet1個、Ingot1個からRod2個、Ingot1個からWire4個、Ingot4個からGear1個という数量と、2,400FE・60ticksを維持する。重複レシピの出力はTFC/TFCMの標準素材とし、IG側の同名アイテム出力を残さない。IE側のGear用Metal Pressレシピも、TFIE対応金属では出力を`tfcm:metal/gear/M`へ置換する。IronのGear経路は無効化し、Ardite・ManyullynなどTFIE非対応金属のGearと非重複加工は維持する。
 
-IGのマルチブロックに含まれる構造用金属Storage Blockは、対応するTFC/TFCMのPlated Blockへ差し替える。対応する既存金属がFirmaLifeに属する場合は、その既存Plated Blockを使用する。構造用の通常IronもWrought Ironへ対応させる。IG独自金属で対応するPlated Blockがないものと、Engineering Block・Sheetmetal・Scaffolding等の固有部材は維持する。
+IGのマルチブロックに含まれる構造用金属Storage BlockとそのSlabは、対応するTFC/TFCMのPlated BlockとそのSlabへ差し替える。対応する既存金属がFirmaLifeに属する場合は、その既存Plated Blockを使用する。構造用の通常IronもWrought Ironへ対応させる。IG独自金属で対応するPlated Blockがないものと、Engineering Block・Sheetmetal・Scaffolding等の固有部材は維持する。
 
 対象構造、置換前Block ID、置換後Block IDを対応表として管理する。寸法、座標、形成起点、マスター位置、回転・鏡映、方向を持つBlockStateを維持し、形成判定、材料表示、解体復元で同じ構成材を使用する。置換箇所は指定Block IDの一致を要求し、共通storage blockタグによる別ブロックへの代用を認めない。形成済み状態の保存・再開は既存の機械処理に従う。
 
@@ -2352,13 +2352,13 @@ Expected Result:
 ##### AC-F032-007: IGマルチブロックの構成材
 
 Preconditions:
-置換対象となる全IG構造を、対応表どおりのPlated Blockで配置する。旧Storage Blockと同じタグに属する別ブロックも用意する。
+置換対象となる全IG構造を、対応表どおりのPlated BlockとSlabで配置する。旧Storage Blockと同じタグに属する別ブロックも用意する。
 
 Action:
 各方向と上流が許可する鏡映で形成し、誤った構成材を使う場合も照合する。形成後の保存・再起動・解体を実行する。
 
 Expected Result:
-指定したPlated Blockで形成し、旧ブロックや同一タグの別ブロックでは該当位置を代用しない。寸法、座標、起点、マスター位置、固有部材を維持し、保存後も機械として動作する。解体時には採用した構成材を復元する。検証方式はGameTestとする。
+Core DrillはTFC SteelとTFCM Titaniumの上付きSlab、Steam TurbineはTFCM High Speed Steel、CrystallizerはFirmaLife Stainless Steelの下付きSlabを使用する。いずれも水没なしとし、SheetmetalやScaffoldingのSlabは維持する。指定したPlated BlockとSlabで形成し、旧ブロックや同一タグの別ブロックでは該当位置を代用しない。寸法、座標、起点、マスター位置、固有部材を維持し、保存後も機械として動作する。解体時には採用した構成材を復元する。検証方式はGameTestとする。
 
 ##### AC-F032-008: 台帳・再読込・素材無効化
 

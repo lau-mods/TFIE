@@ -534,6 +534,11 @@ public final class IGGameTests
             helper.succeed();
             return;
         }
+        Map<String, String> slabTypes = Map.of(
+                "tfc:metal/block/steel_slab", "top",
+                "tfcm:metal/block/titanium_slab", "top",
+                "tfcm:metal/block/high_speed_steel_slab", "bottom",
+                "firmalife:metal/block/stainless_steel_slab", "bottom");
         Map<String, Integer> replaced = new HashMap<>();
         for(String name : IGCatalog.MULTIBLOCK_TEMPLATES)
         {
@@ -550,6 +555,14 @@ public final class IGGameTests
                         palette.getCompound(index).getString("Name"));
                 helper.assertTrue(!IGMultiblockTable.replacements().containsKey(block),
                         name + " must not keep the old storage block " + block);
+                String slabType = slabTypes.get(block.toString());
+                if(slabType != null)
+                {
+                    CompoundTag properties = palette.getCompound(index).getCompound("Properties");
+                    helper.assertTrue(slabType.equals(properties.getString("type"))
+                                    && "false".equals(properties.getString("waterlogged")),
+                            name + " must preserve the slab state for " + block);
+                }
                 if(IGMultiblockTable.replacements().containsValue(block))
                     replaced.merge(block.toString(), 1, Integer::sum);
             }

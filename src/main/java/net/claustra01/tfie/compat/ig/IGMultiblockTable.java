@@ -21,7 +21,14 @@ public final class IGMultiblockTable
                     ResourceLocation.fromNamespaceAndPath("firmalife", "metal/block/stainless_steel")),
             new Replacement(
                     ResourceLocation.fromNamespaceAndPath("immersiveengineering", "storage_steel"),
-                    ResourceLocation.fromNamespaceAndPath("tfc", "metal/block/steel")));
+                    ResourceLocation.fromNamespaceAndPath("tfc", "metal/block/steel")),
+            new Replacement(ig("slab_high_speed_steel"), tfcm("high_speed_steel_slab")),
+            new Replacement(ig("slab_titanium"), tfcm("titanium_slab")),
+            new Replacement(ig("slab_stainless_steel"),
+                    ResourceLocation.fromNamespaceAndPath("firmalife", "metal/block/stainless_steel_slab")),
+            new Replacement(
+                    ResourceLocation.fromNamespaceAndPath("immersiveengineering", "slab_storage_steel"),
+                    ResourceLocation.fromNamespaceAndPath("tfc", "metal/block/steel_slab")));
 
     private IGMultiblockTable()
     {

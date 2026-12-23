@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -33,12 +34,13 @@ public abstract class TemplateMultiblockMixin
                                                          List<BlockMatcher.MatcherPredicate> additional)
     {
         ResourceLocation expectedId = BuiltInRegistries.BLOCK.getKey(expected.getBlock());
-        if(MultiblockStrictness.requiresExactBlock(expectedId))
-            return expected.getBlock() == found.getBlock()
+        boolean strictBlock = MultiblockStrictness.requiresExactBlock(expectedId);
+        if(TFIE_STRICT_STATES.contains(expectedId) || (strictBlock && expected.getBlock() instanceof SlabBlock))
+            return expected.equals(found)
                     ? BlockMatcher.Result.allow(100)
                     : BlockMatcher.Result.deny(100);
-        if(TFIE_STRICT_STATES.contains(expectedId))
-            return expected.equals(found)
+        if(strictBlock)
+            return expected.getBlock() == found.getBlock()
                     ? BlockMatcher.Result.allow(100)
                     : BlockMatcher.Result.deny(100);
         return BlockMatcher.matches(expected, found, level, pos, additional);

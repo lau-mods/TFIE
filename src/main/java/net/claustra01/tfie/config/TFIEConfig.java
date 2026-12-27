@@ -11,6 +11,9 @@ public final class TFIEConfig
     public static final ModConfigSpec.EnumValue<Size> CRATE_MAXIMUM_ITEM_SIZE;
     public static final ModConfigSpec.DoubleValue TFC_ROTATIONAL_ENERGY_MODIFIER;
 
+    public static final ModConfigSpec.BooleanValue REPLACE_MINERAL_DEPOSITS;
+    public static final ModConfigSpec.IntValue MINIMUM_VEIN_SIZE;
+
     static
     {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -23,6 +26,10 @@ public final class TFIEConfig
         CRATE_MAXIMUM_ITEM_SIZE = builder.defineEnum("crateMaximumItemSize", Size.VERY_LARGE);
         TFC_ROTATIONAL_ENERGY_MODIFIER = builder.defineInRange(
                 "tfcRotationalEnergyModifier", 1D, Double.MIN_NORMAL, Double.MAX_VALUE);
+        builder.pop();
+        builder.push("excavator");
+        REPLACE_MINERAL_DEPOSITS = builder.define("replaceMineralDeposits", true);
+        MINIMUM_VEIN_SIZE = builder.defineInRange("minimumVeinSize", 20, 0, Integer.MAX_VALUE);
         builder.pop();
         SPEC = builder.build();
     }

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ores/tungsten/poor",
+    "#c:ores/tungsten/normal",
+    "#c:ores/tungsten/rich"
+  ]
+}

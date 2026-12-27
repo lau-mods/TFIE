@@ -292,7 +292,17 @@
     {"acId":"AC-F031-006","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_foundry_alloys"},
     {"acId":"AC-F031-007","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_liquid_smelting_mapping"},
     {"acId":"AC-F031-007","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_casting_matrix"},
-    {"acId":"AC-F031-007","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_foundry_alloys"}
+    {"acId":"AC-F031-007","report":"build/test-results/gametest/TEST-tfie-firmalife-ig.xml","classname":"tfie:gametest/empty_platform","name":"ig_foundry_alloys"},
+    {"acId":"AC-F033-001","report":"build/test-results/gametest/TEST-tfie-excavator-Prepare.xml","classname":"tfie_excavator:gametest/empty_platform","name":"replacement_and_reload"},
+    {"acId":"AC-F033-001","report":"build/test-results/gametest/TEST-tfie-excavator-Disabled.xml","classname":"tfie_excavator:gametest/empty_platform","name":"replacement_and_reload"},
+    {"acId":"AC-F033-002","report":"build/test-results/gametest/TEST-tfie-excavator-Prepare.xml","classname":"tfie_excavator:gametest/empty_platform","name":"dimensions_and_sizes"},
+    {"acId":"AC-F033-002","report":"build/test-results/gametest/TEST-tfie-excavator-Overdims.xml","classname":"tfie_excavator:gametest/empty_platform","name":"dimensions_and_sizes"},
+    {"acId":"AC-F033-003","report":"build/test-results/gametest/TEST-tfie-excavator-Prepare.xml","classname":"tfie_excavator:gametest/empty_platform","name":"density_and_block_loot"},
+    {"acId":"AC-F033-004","report":"build/test-results/gametest/TEST-tfie-excavator-Prepare.xml","classname":"tfie_excavator:gametest/empty_platform","name":"host_rock_loot"},
+    {"acId":"AC-F033-004","report":"build/test-results/gametest/TEST-tfie-excavator-Overdims.xml","classname":"tfie_excavator:gametest/empty_platform","name":"host_rock_loot"},
+    {"acId":"AC-F033-005","report":"build/test-results/gametest/TEST-tfie-excavator-Prepare.xml","classname":"tfie_excavator:gametest/empty_platform","name":"saved_deposits"},
+    {"acId":"AC-F033-005","report":"build/test-results/gametest/TEST-tfie-excavator-Verify.xml","classname":"tfie_excavator:gametest/empty_platform","name":"saved_deposits"},
+    {"acId":"AC-F033-005","report":"build/test-results/gametest/TEST-tfie-excavator-Disabled.xml","classname":"tfie_excavator:gametest/empty_platform","name":"saved_deposits"}
   ],
   "e2e": [
     {"acId":"AC-F001-004","scenario":"tests/e2e/creative-tab.mjs"},
@@ -326,6 +336,7 @@
     {"acId":"AC-F029-005","scenario":"tests/e2e/integration-acceptance.mjs"},
     {"acId":"AC-F030-005","scenario":"tests/e2e/item-sizes.mjs"},
     {"acId":"AC-F032-001","scenario":"tests/e2e/ig-absent.mjs"},
-    {"acId":"AC-F032-009","scenario":"tests/e2e/ig-integration.mjs"}
+    {"acId":"AC-F032-009","scenario":"tests/e2e/ig-integration.mjs"},
+    {"acId":"AC-F033-006","scenario":"tests/e2e/excavator-veins.mjs"}
   ]
 }

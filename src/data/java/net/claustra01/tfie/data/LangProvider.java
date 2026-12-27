@@ -35,6 +35,7 @@ public final class LangProvider extends LanguageProvider
         addItem(ModItems.DRILLHEAD_NETHERITE, "Netherite Drill Head");
         addItem(ModItems.DRILLHEAD_TUNGSTEN_STEEL, "Tungsten Steel Drill Head");
         addItem(ModItems.WILD_HEMP_CROP, "Wild Hemp");
+        add("tfie.vein.fixture", "Fixture Vein");
         add("tfie.creative_tab.main", "TFC x IE");
     }
 }

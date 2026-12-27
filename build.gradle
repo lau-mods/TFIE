@@ -61,6 +61,8 @@ def overdimsRuntimeConfiguration = configurations.create('overdimsRuntime')
 
 configurations.dataImplementation.extendsFrom(configurations.implementation)
 
+def excavatorPhases = ['Prepare', 'Verify', 'Disabled', 'Overdims']
+
 neoForge {
     // Specify the version of NeoForge to use.
     version = project.neo_version
@@ -184,6 +186,18 @@ neoForge {
             server()
             gameDirectory = project.file('run/missing-patchouli')
             programArgument '--nogui'
+        }
+
+        excavatorPhases.each { phase ->
+            create("gameTestServerExcavator${phase}") {
+                type = "gameTestServer"
+                gameDirectory = project.file("run/excavator")
+                jvmArgument '-XX:TieredStopAtLevel=1'
+                systemProperty 'neoforge.enabledGameTestNamespaces', 'tfie_excavator'
+                systemProperty 'tfie.gametest.excavator', phase
+                systemProperty 'tfie.gametest.report', project.file(
+                        "build/test-results/gametest/TEST-tfie-excavator-${phase}.xml").absolutePath
+            }
         }
 
         gameTestServerRestartPrepare {
@@ -464,6 +478,71 @@ tasks.named('runGameTestServer') {
             'runGameTestServerAll', 'runGameTestServerDisabledMaterials',
             'runGameTestServerDisabledMaterialsIg', 'runGameTestServerRestartVerify'
 }
+
+def clearExcavatorWorld = tasks.register('clearExcavatorWorld', Delete) {
+    delete layout.projectDirectory.dir('run/excavator/world')
+    delete layout.projectDirectory.dir('run/excavator/mods')
+}
+def excavatorPack = 'run/excavator/world/datapacks/excavator'
+def excavatorFixtures = tasks.register('copyExcavatorFixtures', Copy) {
+    dependsOn clearExcavatorWorld
+    from('tests/fixtures/excavator/pack.mcmeta')
+    from('tests/fixtures/excavator/data') {
+        into 'data'
+    }
+    from('src/generated/resources/data/tfie/structure') {
+        into 'data/tfie_excavator/structure'
+    }
+    def ie = configurations.runtimeClasspath.filter { it.name ==~ /ImmersiveEngineering-.*-194\.jar/ }
+    def contents = zipTree(ie.elements.map { it.first().asFile })
+    ['othermod', 'testpack'].each { namespace ->
+        from(contents) {
+            include 'data/immersiveengineering/recipe/mineral/ancient_debris.json'
+            eachFile { path = "data/${namespace}/recipe/foreign_mix.json" }
+            includeEmptyDirs = false
+        }
+    }
+    into excavatorPack
+}
+def previousExcavatorRun = excavatorFixtures
+excavatorPhases.each { phase ->
+    def stage = tasks.register("stageExcavator${phase}", Copy) {
+        from('tests/fixtures/excavator/config')
+        into 'run/excavator/config'
+        outputs.upToDateWhen { false }
+        if(phase == 'Verify') {
+            filesMatching('tfcm/minecraft/the_nether.yaml') {
+                filter { line -> line.replace('minecraft:ancient_debris', 'minecraft:diamond_block')
+                        .replace('density: 0.25', 'density: 1').replace('minecraft:netherrack', 'granite')
+                        .replace('rarity: 40', 'rarity: 5') }
+            }
+            filesMatching('tfcm/minecraft/the_end.yaml') {
+                filter { line -> line.replace('id: pipe_21', 'id: replacement') }
+            }
+        }
+        def serverConfig = file('run/excavator/config/tfie-server.toml')
+        doLast {
+            def minimum = phase == 'Overdims' ? 0 : phase == 'Verify' ? 21 : 20
+            serverConfig.text = phase == 'Prepare' ? '' :
+                    "[excavator]\nreplaceMineralDeposits = ${phase != 'Disabled'}\nminimumVeinSize = ${minimum}\n"
+        }
+    }
+    def previous = previousExcavatorRun
+    stage.configure { dependsOn(previous) }
+    def run = tasks.named("runGameTestServerExcavator${phase}") {
+        dependsOn stage
+        mustRunAfter 'runGameTestServerRestartVerify'
+        if(phase == 'Overdims')
+            dependsOn tasks.named('copyExcavatorOverdims')
+    }
+    previousExcavatorRun = run
+}
+tasks.register('copyExcavatorOverdims', Copy) {
+    dependsOn 'runGameTestServerExcavatorDisabled'
+    from(overdimsRuntimeConfiguration)
+    into 'run/excavator/mods'
+}
+tasks.named('runGameTestServer') { finalizedBy 'runGameTestServerExcavatorOverdims' }
 
 def copyDataCompatMods = tasks.register('copyDataCompatMods', Copy) {
     from(afcRuntimeConfiguration, overdimsRuntimeConfiguration, firmalifeRuntimeConfiguration,

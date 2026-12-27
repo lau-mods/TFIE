@@ -13,6 +13,7 @@ import net.claustra01.tfie.TFIE;
 import net.claustra01.tfie.common.ModDataComponents;
 import net.claustra01.tfie.common.ModItems;
 import net.claustra01.tfie.common.arc.ArcFurnaceRecipeSelection;
+import net.claustra01.tfie.common.excavator.Deposits;
 import net.claustra01.tfie.common.recipes.ModeAwareArcFurnaceRecipe;
 import net.claustra01.tfie.common.multiblock.MultiblockStrictness;
 import net.claustra01.tfie.compat.ig.IGAlloyTable;
@@ -228,6 +229,13 @@ public final class IGGameTests
                         .forEach(id -> expectedRecipes.remove(id.toString()));
                 IGMetallurgyLedger.skippedForDisabledMaterials()
                         .forEach(id -> expectedRecipes.remove(id.toString()));
+                if(Deposits.enabled())
+                {
+                    JsonObject recipeTypes = catalog.getAsJsonObject("recipeTypes");
+                    for(var entry : recipeTypes.entrySet())
+                        if(entry.getValue().getAsString().equals("immersiveengineering:mineral_mix"))
+                            expectedRecipes.remove(entry.getKey());
+                }
                 assertIds(helper, expectedRecipes,
                         helper.getLevel().getRecipeManager().getRecipeIds()
                                 .collect(java.util.stream.Collectors.toSet()), "recipe");

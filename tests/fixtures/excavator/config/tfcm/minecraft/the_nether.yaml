@@ -1,0 +1,4 @@
+hostrocks: [minecraft:netherrack]
+veins:
+  - {id: shared, name: block.minecraft.ancient_debris, type: tfc:pipe_vein, radius: 21, size: 1, ymin: 1, ymax: 90, blocks: minecraft:ancient_debris, density: 0.25, rarity: 10}
+  - {id: rare, name: block.minecraft.gold_block, type: tfc:disc_vein, size: 21, ymin: 1, ymax: 90, blocks: minecraft:gold_block, rocks: [minecraft:blackstone], rarity: 40}

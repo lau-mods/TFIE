@@ -17,6 +17,7 @@
   "item.tfie.treated_wood_lumber": "Treated Wood Lumber",
   "message.tfie.arc_furnace_blueprint.mode": "Arc Furnace mode: %s",
   "tfie.creative_tab.main": "TFC x IE",
+  "tfie.vein.fixture": "Fixture Vein",
   "tooltip.tfie.arc_furnace_blueprint.category": "Arc Furnace",
   "tooltip.tfie.arc_furnace_blueprint.mode": "Mode %s",
   "tooltip.tfie.arc_furnace_blueprint.use": "Use in the main hand to change mode"

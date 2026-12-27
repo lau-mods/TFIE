@@ -1,0 +1,57 @@
+{
+  "type": "immersiveengineering:mineral_mix",
+  "biome_predicates": [
+    [
+      "minecraft:is_overworld"
+    ]
+  ],
+  "fail_chance": 0.5,
+  "ores": [
+    {
+      "chance": 0.4,
+      "output": {
+        "id": "minecraft:diamond_block"
+      }
+    },
+    {
+      "chance": 0.3,
+      "output": {
+        "id": "minecraft:emerald_block"
+      }
+    },
+    {
+      "chance": 0.2,
+      "output": {
+        "id": "minecraft:gold_block"
+      }
+    },
+    {
+      "chance": 0.1,
+      "output": {
+        "id": "minecraft:iron_block"
+      }
+    }
+  ],
+  "sample_background": "minecraft:stone",
+  "spoils": [
+    {
+      "chance": 0.5,
+      "output": {
+        "id": "minecraft:cobblestone"
+      }
+    },
+    {
+      "chance": 0.3,
+      "output": {
+        "id": "minecraft:gravel"
+      }
+    },
+    {
+      "chance": 0.2,
+      "output": {
+        "id": "minecraft:sand"
+      }
+    }
+  ],
+  "weight": 8
+}

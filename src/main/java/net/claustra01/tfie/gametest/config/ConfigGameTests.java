@@ -48,8 +48,10 @@ public final class ConfigGameTests
                         "crucibleExternalHeater.fePerTick",
                         "crucibleExternalHeater.temperature",
                         "compatibility.crateMaximumItemSize",
-                        "compatibility.tfcRotationalEnergyModifier")),
-                "The SERVER config must declare exactly the four chapter 31 keys");
+                        "compatibility.tfcRotationalEnergyModifier",
+                        "excavator.replaceMineralDeposits",
+                        "excavator.minimumVeinSize")),
+                "The SERVER config must declare exactly six keys");
 
         assertRange(helper, TFIEConfig.CRUCIBLE_EXTERNAL_HEATER_FE_PER_TICK,
                 Integer.class, 20, 0, 32_000);
@@ -76,6 +78,11 @@ public final class ConfigGameTests
                         && !rotation.test(0D) && !rotation.test(-1D),
                 "The rotation modifier range must reject zero and negative values");
 
+        helper.assertTrue(TFIEConfig.REPLACE_MINERAL_DEPOSITS.getDefault()
+                        && TFIEConfig.REPLACE_MINERAL_DEPOSITS.getSpec().test(false)
+                        && !TFIEConfig.REPLACE_MINERAL_DEPOSITS.getSpec().test(1),
+                "Mineral replacement must be a boolean enabled by default");
+        assertRange(helper, TFIEConfig.MINIMUM_VEIN_SIZE, Integer.class, 20, 0, Integer.MAX_VALUE);
         helper.succeed();
     }
 

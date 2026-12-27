@@ -7,6 +7,7 @@ import net.claustra01.tfie.common.ModCreativeTabs;
 import net.claustra01.tfie.common.ModDataComponents;
 import net.claustra01.tfie.common.ModItems;
 import net.claustra01.tfie.common.condition.TFIEConditions;
+import net.claustra01.tfie.common.excavator.Deposits;
 import net.claustra01.tfie.common.recipes.ModRecipes;
 import net.claustra01.tfie.config.TFIEConfig;
 import net.claustra01.tfie.util.CrucibleHeater;
@@ -56,6 +57,7 @@ public final class TFIE
         ModBlockEntities.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
         ModRecipes.register(modEventBus);
+        Deposits.register(modEventBus);
         TFIEConditions.register(modEventBus);
         ModClocheRenderFunctions.register();
         NeoForge.EVENT_BUS.addListener(TFIE::applyIgConfigDefaults);

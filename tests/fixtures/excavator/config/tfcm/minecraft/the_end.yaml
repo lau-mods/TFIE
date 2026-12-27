@@ -1,0 +1,11 @@
+hostrocks: [granite]
+veins:
+  - {id: cluster_19, name: tfcm.ore_name.graphite, type: tfc:cluster_vein, size: 19, radius: 50, ymin: 1, ymax: 90, blocks: tfc:ore/graphite/granite}
+  - {id: shared, name: tfcm.ore_name.graphite, type: tfc:cluster_vein, size: 20, radius: 50, ymin: 1, ymax: 90, blocks: tfc:ore/graphite/granite}
+  - {id: cluster_21, name: tfcm.ore_name.graphite, type: tfc:cluster_vein, size: 21, radius: 50, ymin: 1, ymax: 90, blocks: tfc:ore/graphite/granite}
+  - {id: disc_19, name: tfcm.ore_name.graphite, type: tfc:disc_vein, size: 19, radius: 50, ymin: 1, ymax: 90, blocks: tfc:ore/graphite/granite}
+  - {id: disc_20, name: tfcm.ore_name.graphite, type: tfc:disc_vein, size: 20, radius: 50, ymin: 1, ymax: 90, blocks: tfc:ore/graphite/granite}
+  - {id: disc_21, name: tfcm.ore_name.graphite, type: tfc:disc_vein, size: 21, radius: 50, ymin: 1, ymax: 90, blocks: tfc:ore/graphite/granite}
+  - {id: pipe_19, name: tfcm.ore_name.graphite, type: tfc:pipe_vein, size: 50, radius: 19, ymin: 1, ymax: 90, blocks: tfc:ore/graphite/granite}
+  - {id: pipe_20, name: tfcm.ore_name.graphite, type: tfc:pipe_vein, size: 50, radius: 20, ymin: 1, ymax: 90, blocks: tfc:ore/graphite/granite}
+  - {id: pipe_21, name: tfcm.ore_name.graphite, type: tfc:pipe_vein, size: 50, radius: 21, ymin: 1, ymax: 90, blocks: tfc:ore/graphite/granite}

@@ -1,6 +1,25 @@
 {
-  "status": "idle",
-  "active": [],
+  "status": "running",
+  "active": [
+    {
+      "id": "M19",
+      "phase": "implementation",
+      "baseCommit": "15371f87ce2ac6ba84ef5e1bbbb16f42856c03cc",
+      "failures": {
+        "build": 0,
+        "gametest": 0,
+        "e2e": 0
+      },
+      "recoveries": 0,
+      "codeReview": null,
+      "codeReviewTree": null,
+      "e2eReview": null,
+      "failure": null,
+      "conflicts": [],
+      "reviewConflicts": [],
+      "session": null
+    }
+  ],
   "completed": [
     "M01",
     "M02",

@@ -1,9 +1,11 @@
 package net.claustra01.tfie.compat.ig;
 
+import com.google.gson.JsonObject;
 import net.claustra01.tfie.common.metal.MetalTable;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.fml.ModList;
 
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -57,6 +59,14 @@ public final class IGCatalog
         if(!ModList.get().isLoaded(MOD_ID))
             return List.of();
         Set<ResourceLocation> ids = new LinkedHashSet<>();
+        Set<String> nuggetConversions = new HashSet<>();
+        for(MetalTable.MetalEntry metal : MetalTable.entries())
+        {
+            nuggetConversions.add("crafting/get_ingot_from_" + metal.id() + "_nuggets");
+            nuggetConversions.add("crafting/get_nuggets_from_" + metal.id() + "_ingot");
+        }
+        // The catalog is sorted by ID, so identical Crusher recipes keep the first ID.
+        Set<JsonObject> crushers = new HashSet<>();
         for(IGJarCatalog.Recipe recipe : IGJarCatalog.recipes())
         {
             String path = recipe.id().getPath();
@@ -66,9 +76,14 @@ public final class IGCatalog
             else if(recipe.type().equals("immersiveengineering:metal_press")
                     && isTfieMetalPress(recipe))
                 ids.add(recipe.id());
-            else if(recipe.type().equals("immersiveengineering:blast_furnace")
-                    && path.startsWith("blasting/")
-                    && (hasIngotOutput(recipe) || hasDirectOreInput(recipe)))
+            else if(nuggetConversions.contains(path)
+                    || recipe.type().equals("immersiveengineering:blast_furnace")
+                    || recipe.type().equals("immersiveengineering:blast_furnace_fuel")
+                    || recipe.type().equals("immersiveengineering:coke_oven")
+                    || recipe.type().equals("immersivegeology:bloomery_fuel"))
+                ids.add(recipe.id());
+            else if(recipe.type().equals("immersiveengineering:crusher")
+                    && (path.equals("crushing/crush_crush_quartz_to_oxide") || !crushers.add(recipe.json())))
                 ids.add(recipe.id());
             else if(recipe.type().equals("immersivegeology:bloomery")
                     && path.startsWith("roasting/bloomery_") && hasIngotOutput(recipe))
@@ -138,12 +153,6 @@ public final class IGCatalog
         });
     }
 
-    private static boolean hasDirectOreInput(IGJarCatalog.Recipe recipe)
-    {
-        return recipe.primaryInputs().stream()
-                .anyMatch(value -> value.startsWith("c:crushed_ore/") || value.startsWith("c:pellets/"));
-    }
-
     /**
      * Chromium, Stainless Steel and Hastelloy are TFIE-owned only while FirmaLife supplies Chromium,
      * so their IG routes must stay available in an IG-only configuration.
@@ -151,7 +160,7 @@ public final class IGCatalog
     public static boolean requiresFirmalifeForDisable(ResourceLocation recipe)
     {
         String path = recipe.getPath();
-        if(isMetalRecoveryArc(path))
+        if(isMetalRecoveryArc(path) || path.startsWith("crafting/") || path.startsWith("crushing/"))
             return false;
         return path.contains("chromium") || path.contains("stainless_steel") || path.contains("hastelloy");
     }

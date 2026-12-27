@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersivegeology"
+    }
+  ],
+  "type": "immersivegeology:bloomery_fuel",
+  "input": {
+    "item": "tfc:ore/bituminous_coal"
+  },
+  "time": 1600
+}

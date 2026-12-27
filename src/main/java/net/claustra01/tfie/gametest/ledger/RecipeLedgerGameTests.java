@@ -646,6 +646,20 @@ public final class RecipeLedgerGameTests
 
     private static void assertAllLedgerEntriesAbsent(GameTestHelper helper, boolean allowRecyclingWrapper)
     {
+        var manager = helper.getLevel().getRecipeManager();
+        helper.assertTrue(BlastFurnaceFuel.RECIPES.getRecipes(helper.getLevel()).size() == 2
+                        && manager.byKey(id("immersiveengineering:cokeoven/charcoal")).isPresent()
+                        && manager.byKey(id("tfcm:compat/immersiveengineering/arcfurnace/metal/dust/wrought_iron")).isPresent(),
+                "Keep both high furnace fuels, log coking and TFCM dust smelting");
+        assertAbsent(helper, List.of(id("immersiveengineering:cokeoven/coke"),
+                id("immersiveengineering:cokeoven/coke_block"), id("immersiveengineering:crusher/black_dye"),
+                id("immersiveengineering:crusher/blue_dye")));
+        for(String metal : List.of("aluminum", "constantan", "electrum", "lead", "uranium", "netherite"))
+        {
+            String ingot = metal.equals("netherite") ? "netherite_ingot" : "ingot_" + metal;
+            assertAbsent(helper, List.of(id("immersiveengineering:crafting/" + ingot + "_to_nugget_" + metal),
+                    id("immersiveengineering:crafting/nugget_" + metal + "_to_" + ingot)));
+        }
         assertAbsent(helper, crusherLedger());
         assertAbsent(helper, arcLedger());
         assertAbsent(helper, metalPressLedger());

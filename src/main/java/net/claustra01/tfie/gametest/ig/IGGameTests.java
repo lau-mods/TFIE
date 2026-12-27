@@ -296,9 +296,9 @@ public final class IGGameTests
             helper.succeed();
             return;
         }
-        helper.assertTrue(IGCatalog.disabledRecipeIds().size() == 155,
-                "The IG ledger must contain 86 Arc (45 direct/terminal and 41 metal recovery), "
-                        + "24 Metal Press, 36 blasting and 9 bloomery exact IDs");
+        helper.assertTrue(IGCatalog.disabledRecipeIds().size() == 235,
+                "Expected 86 Arc, 24 Press, 38 blasting, 2 blast fuels, 3 coking, 9 Bloomery, "
+                        + "9 Bloomery fuels, 54 nugget conversions and 10 Crusher IDs");
         for(ResourceLocation id : IGCatalog.disabledRecipeIds())
             helper.assertTrue(removed(helper, id),
                     "The IG ledger recipe must not load: " + id);
@@ -922,8 +922,37 @@ public final class IGGameTests
         }
     }
 
+    private static Set<String> filteredIgRecipes()
+    {
+        Set<String> ids = new HashSet<>();
+        for(String metal : List.of("aluminum", "bronze", "chromium", "cobalt", "copper", "gold", "hastelloy",
+                "high_speed_steel", "lead", "magnesium", "manganese", "molybdenum", "neodymium", "nickel",
+                "osmium", "platinum", "silver", "stainless_steel", "steel", "thorium", "tin", "titanium",
+                "tungsten", "uranium", "vanadium", "zinc", "zirconium"))
+        {
+            ids.add("immersivegeology:crafting/get_ingot_from_" + metal + "_nuggets");
+            ids.add("immersivegeology:crafting/get_nuggets_from_" + metal + "_ingot");
+        }
+        for(String path : List.of("blastfuel/normal_anthracite", "blastfuel/normal_block_anthracite",
+                "blasting/blast_crude_steel_extraction", "blasting/blast_slag_millerite_to_nuggets",
+                "coking/lignite_brick_to_coal_coke", "coking/normal_bituminous_to_coke",
+                "coking/normal_block_bituminous_to_coke", "crushing/crush_crush_quartz_to_oxide"))
+            ids.add("immersivegeology:" + path);
+        for(String fuel : List.of("coal", "coke", "charcoal", "anthracite_normal", "bituminous_normal",
+                "lignite_normal", "block_anthracite_normal", "block_bituminous_normal", "block_lignite_normal"))
+            ids.add("immersivegeology:bloomery/bloomery_fuel_" + fuel);
+        for(String pair : List.of("alumina_to_aluminum", "apatite_to_calcium", "chromite_to_chromium",
+                "copper_to_copper", "fluorite_to_hydrofluoric_acid", "monazite_to_neodymium",
+                "scheelite_to_tungsten", "uraninite_to_uranium", "wolframite_to_iron"))
+            ids.add("immersivegeology:crushing/crush_crushed_ore_" + pair + "grit2");
+        return ids;
+    }
+
     private static void assertLedger(GameTestHelper helper)
     {
+        for(String id : filteredIgRecipes())
+            helper.assertTrue(helper.getLevel().getRecipeManager().byKey(ResourceLocation.parse(id)).isEmpty(),
+                    "Filtered IG recipe present: " + id);
         for(ResourceLocation id : IGCatalog.disabledRecipeIds())
             helper.assertTrue(removed(helper, id),
                     "The IG ledger entry must stay removed after reload: " + id);

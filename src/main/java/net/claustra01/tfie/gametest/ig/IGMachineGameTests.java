@@ -12,6 +12,7 @@ import blusunrize.immersiveengineering.common.blocks.multiblocks.logic.CrusherLo
 import blusunrize.immersiveengineering.common.blocks.multiblocks.logic.MetalPressLogic;
 import blusunrize.immersiveengineering.common.blocks.multiblocks.logic.arcfurnace.ArcFurnaceLogic;
 import com.igteam.immersivegeology.common.block.multiblocks.logic.BloomeryLogic;
+import com.igteam.immersivegeology.common.block.multiblocks.recipe.BloomeryFuel;
 import com.igteam.immersivegeology.common.block.multiblocks.recipe.BloomeryRecipe;
 import net.claustra01.tfie.TFIE;
 import net.claustra01.tfie.compat.ig.IGCatalog;
@@ -90,6 +91,13 @@ public final class IGMachineGameTests
             helper.succeed();
             return;
         }
+
+        helper.assertTrue(BloomeryFuel.RECIPES.getRecipes(level).size() == 4
+                        && BloomeryFuel.getBloomeryFuelTime(level, item("immersiveengineering:coal_coke")) == 2400
+                        && BloomeryFuel.getBloomeryFuelTime(level, item("minecraft:charcoal")) == 1600
+                        && BloomeryFuel.getBloomeryFuelTime(level, item("tfc:ore/bituminous_coal")) == 1600
+                        && BloomeryFuel.getBloomeryFuelTime(level, item("tfc:ore/lignite")) == 1200,
+                "Crude Bloomery must accept exactly the four TFIE fuels");
 
         FormedMachine<BloomeryLogic.State> machine = formIg(helper, "bloomery", new BlockPos(1, 2, 1));
         IItemHandlerModifiable inventory = machine.state().getInventory(0);

@@ -2,7 +2,9 @@ package net.claustra01.tfie.data.ig;
 
 import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
 import blusunrize.immersiveengineering.api.crafting.TagOutput;
+import com.igteam.immersivegeology.common.block.multiblocks.recipe.BloomeryFuel;
 import com.igteam.immersivegeology.common.block.multiblocks.recipe.BloomeryRecipe;
+import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.claustra01.tfcm.common.metal.Metal;
 import net.claustra01.tfie.TFIE;
 import net.claustra01.tfie.common.condition.TFIEConditions;
@@ -27,6 +29,11 @@ public final class IGBloomeryRecipes extends RecipeProvider
     @Override
     protected void buildRecipes(RecipeOutput output)
     {
+        fuel(output, "coke", "immersiveengineering:coal_coke", 2400);
+        fuel(output, "charcoal", "minecraft:charcoal", 1600);
+        fuel(output, "bituminous_coal", "tfc:ore/bituminous_coal", 1600);
+        fuel(output, "lignite", "tfc:ore/lignite", 1200);
+
         pellet(output, "native_copper", "copper", 200);
         pellet(output, "malachite", "copper", 200);
         pellet(output, "tetrahedrite", "copper", 200);
@@ -38,6 +45,13 @@ public final class IGBloomeryRecipes extends RecipeProvider
         pellet(output, "bismuthinite", "bismuth", 200);
         pellet(output, "galena", Metal.LEAD, 200);
         pellet(output, "stibnite", Metal.ANTIMONY, 400);
+    }
+
+    private static void fuel(RecipeOutput output, String name, String item, int time)
+    {
+        Ingredient input = Ingredient.of(BuiltInRegistries.ITEM.get(ResourceLocation.parse(item)));
+        output.accept(ResourceLocation.fromNamespaceAndPath(TFIE.MOD_ID, "bloomery/fuel/" + name),
+                new BloomeryFuel(input, time), null, new ModLoadedCondition("immersivegeology"));
     }
 
     private static void pellet(RecipeOutput output, String ore, String metal, int time)

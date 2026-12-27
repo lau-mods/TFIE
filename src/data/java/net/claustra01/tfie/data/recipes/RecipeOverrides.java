@@ -31,6 +31,10 @@ public final class RecipeOverrides extends RecipeProvider
     {
         disable(output, "crafting/treated_wood_horizontal");
         disable(output, "crafting/gunpowder_from_dusts");
+        disable(output, "cokeoven/coke");
+        disable(output, "cokeoven/coke_block");
+        disable(output, "crusher/black_dye");
+        disable(output, "crusher/blue_dye");
         disable(output, "crusher/nether_gold");
         disable(output, "crusher/wool");
         disable(output, "arcfurnace/netherite_scrap");
@@ -81,12 +85,13 @@ public final class RecipeOverrides extends RecipeProvider
         for(String tool : List.of("axe", "hoe", "pickaxe", "shovel", "sword"))
             disable(output, "crafting/" + tool + "_steel");
 
-        for(String recipe : List.of(
-                "copper_ingot_to_nugget_copper", "nugget_copper_to_copper_ingot",
-                "ingot_nickel_to_nugget_nickel", "nugget_nickel_to_ingot_nickel",
-                "ingot_silver_to_nugget_silver", "nugget_silver_to_ingot_silver",
-                "ingot_steel_to_nugget_steel", "nugget_steel_to_ingot_steel"))
-            disable(output, "crafting/" + recipe);
+        for(String metal : List.of("aluminum", "constantan", "copper", "electrum", "lead", "netherite",
+                "nickel", "silver", "steel", "uranium"))
+        {
+            String ingot = metal.equals("copper") || metal.equals("netherite") ? metal + "_ingot" : "ingot_" + metal;
+            disable(output, "crafting/" + ingot + "_to_nugget_" + metal);
+            disable(output, "crafting/nugget_" + metal + "_to_" + ingot);
+        }
         for(String metal : List.of(
                 "aluminum", "constantan", "electrum", "lead", "nickel", "silver", "steel", "uranium"))
         {

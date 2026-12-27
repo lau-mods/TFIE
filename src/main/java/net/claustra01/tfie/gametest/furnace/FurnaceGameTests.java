@@ -1549,12 +1549,13 @@ public final class FurnaceGameTests
         helper.assertTrue(BlastFurnaceFuel.getBlastFuelTime(helper.getLevel(),
                         new ItemStack(Items.CHARCOAL)) == 300,
                 "A single Charcoal must burn for 300 ticks");
-        for(String rejected : new String[]{"immersiveengineering:coke", "minecraft:coal_block",
-                "minecraft:coal", "minecraft:charcoal"})
-            if(!rejected.equals("minecraft:charcoal"))
-                helper.assertTrue(BlastFurnaceFuel.getBlastFuelTime(helper.getLevel(), item(rejected)) == 0,
-                        rejected + " must not be a Blast Furnace fuel");
-        for(String deleted : new String[]{"steel", "steel_block", "fuel_coke_block", "fuel_charcoal_block"})
+        helper.assertTrue(BlastFurnaceFuel.getBlastFuelTime(helper.getLevel(),
+                        item("immersiveengineering:coke")) == 12000,
+                "A Coke Block must remain a 12000 tick Blast Furnace fuel");
+        for(String rejected : new String[]{"minecraft:coal_block", "minecraft:coal"})
+            helper.assertTrue(BlastFurnaceFuel.getBlastFuelTime(helper.getLevel(), item(rejected)) == 0,
+                    rejected + " must not be a Blast Furnace fuel");
+        for(String deleted : new String[]{"steel", "steel_block"})
             helper.assertTrue(optionalRecipe(helper, "immersiveengineering:blastfurnace/" + deleted) == null,
                     "Deleted Blast Furnace recipe remains: " + deleted);
         for(String rejected : new String[]{"tfc:metal/ingot/wrought_iron",

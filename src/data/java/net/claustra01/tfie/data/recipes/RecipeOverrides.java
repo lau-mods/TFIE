@@ -41,8 +41,6 @@ public final class RecipeOverrides extends RecipeProvider
         disable(output, "arc_recycling_list");
         disable(output, "blastfurnace/steel");
         disable(output, "blastfurnace/steel_block");
-        disable(output, "blastfurnace/fuel_coke_block");
-        disable(output, "blastfurnace/fuel_charcoal_block");
         for(String alloy : List.of("brass", "bronze", "constantan", "electrum", "invar", "rose_gold",
                 "manyullyn", "insulating_glass"))
             disable(output, "alloysmelter/" + alloy);

@@ -138,9 +138,7 @@ public final class RecipeLedgerGameTests
     {
         assertAbsent(helper, List.of(
                 id("immersiveengineering:blastfurnace/steel"),
-                id("immersiveengineering:blastfurnace/steel_block"),
-                id("immersiveengineering:blastfurnace/fuel_coke_block"),
-                id("immersiveengineering:blastfurnace/fuel_charcoal_block")));
+                id("immersiveengineering:blastfurnace/steel_block")));
         helper.assertTrue(BlastFurnaceFuel.getBlastFuelTime(helper.getLevel(),
                         item("immersiveengineering:coal_coke")) == 1200,
                 "Single Coke must remain a 1200 tick blast-furnace fuel");
@@ -148,12 +146,12 @@ public final class RecipeLedgerGameTests
                         new ItemStack(Items.CHARCOAL)) == 300,
                 "Single Charcoal must remain a 300 tick blast-furnace fuel");
         helper.assertTrue(BlastFurnaceFuel.getBlastFuelTime(helper.getLevel(),
-                        item("immersiveengineering:coke")) == 0
+                        item("immersiveengineering:coke")) == 12000
                         && BlastFurnaceFuel.getBlastFuelTime(helper.getLevel(),
                         item("minecraft:charcoal")) == 300
                         && BlastFurnaceFuel.getBlastFuelTime(helper.getLevel(),
                         item("minecraft:coal_block")) == 0,
-                "Blast Furnace block fuels must remain rejected");
+                "Coke Block must remain enabled while Coal Block stays rejected");
         helper.assertTrue(BlastFurnaceRecipe.findRecipe(helper.getLevel(),
                         item("minecraft:iron_ingot"), null) == null
                         && BlastFurnaceRecipe.findRecipe(helper.getLevel(),
@@ -647,10 +645,11 @@ public final class RecipeLedgerGameTests
     private static void assertAllLedgerEntriesAbsent(GameTestHelper helper, boolean allowRecyclingWrapper)
     {
         var manager = helper.getLevel().getRecipeManager();
-        helper.assertTrue(BlastFurnaceFuel.RECIPES.getRecipes(helper.getLevel()).size() == 2
+        helper.assertTrue(BlastFurnaceFuel.RECIPES.getRecipes(helper.getLevel()).size() >= 3
+                        && manager.byKey(id("immersiveengineering:blastfurnace/fuel_coke_block")).isPresent()
                         && manager.byKey(id("immersiveengineering:cokeoven/charcoal")).isPresent()
                         && manager.byKey(id("tfcm:compat/immersiveengineering/arcfurnace/metal/dust/wrought_iron")).isPresent(),
-                "Keep both high furnace fuels, log coking and TFCM dust smelting");
+                "Keep IE blast furnace fuels, log coking and TFCM dust smelting");
         assertAbsent(helper, List.of(id("immersiveengineering:cokeoven/coke"),
                 id("immersiveengineering:cokeoven/coke_block"), id("immersiveengineering:crusher/black_dye"),
                 id("immersiveengineering:crusher/blue_dye")));
@@ -667,8 +666,6 @@ public final class RecipeLedgerGameTests
         List<ResourceLocation> removed = new ArrayList<>(List.of(
                 id("immersiveengineering:blastfurnace/steel"),
                 id("immersiveengineering:blastfurnace/steel_block"),
-                id("immersiveengineering:blastfurnace/fuel_coke_block"),
-                id("immersiveengineering:blastfurnace/fuel_charcoal_block"),
                 id("tfie:blueprint/mold_block"), id("tfie:metalpress/block_steel"),
                 id("tfie:metalpress/block_uranium")));
         List.of("brass", "bronze", "constantan", "electrum", "invar", "rose_gold", "manyullyn",

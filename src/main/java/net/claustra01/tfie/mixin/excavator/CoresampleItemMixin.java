@@ -2,7 +2,9 @@ package net.claustra01.tfie.mixin.excavator;
 
 import blusunrize.immersiveengineering.api.excavator.MineralMix;
 import blusunrize.immersiveengineering.common.items.CoresampleItem;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import net.claustra01.tfie.common.excavator.Deposits;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
@@ -33,5 +35,14 @@ public abstract class CoresampleItemMixin
     private static void tfie$model(CallbackInfoReturnable<List<RecipeHolder<MineralMix>>> callback)
     {
         callback.setReturnValue(callback.getReturnValue().stream().filter(Objects::nonNull).toList());
+    }
+
+    @ModifyExpressionValue(method = "lambda$getCoresampleInfo$0",
+            at = @At(value = "FIELD",
+                    target = "Lblusunrize/immersiveengineering/api/excavator/ExcavatorHandler;mineralVeinYield:I",
+                    ordinal = 0))
+    private static int tfie$scaledSampleYield(int base, @Local(argsOnly = true) CoresampleItem.VeinSample sample)
+    {
+        return Math.max(sample.depletion(), Deposits.yield(sample.mineral()));
     }
 }

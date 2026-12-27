@@ -9,7 +9,9 @@ await scenario(async ({ clients }) => {
   const baseX = 200;
   const baseY = 102;
   const baseZ = 200;
-  const deposit = { x: baseX + 1, z: baseZ + 3 };
+  // Offset the vein center from the wheel center (201, 203) by 14 blocks (radius 20)
+  // so distance-based failure yields both Graphite ore and Loose Rock junk (~51% / ~49%).
+  const deposit = { x: baseX + 15, z: baseZ + 3 };
   const veinName = 'tfc:vein/graphite';
   const veinId = `tfie:excavator/minecraft/overworld/${Buffer.from(veinName, 'utf8').toString('hex')}`;
   const looseRocks = ['gneiss', 'marble', 'quartzite', 'schist'].map(rock => `tfc:rock/loose/${rock}`);
@@ -142,7 +144,9 @@ await scenario(async ({ clients }) => {
   const mineralText = JSON.stringify(mineralMessage);
   const yieldMatch = mineralText.match(/Expected Yield:\s*(\d+)/);
   if (!yieldMatch) throw new Error(`The mineral report omitted the expected yield: ${mineralText}`);
-  if (Number(yieldMatch[1]) >= 38400) throw new Error(`The reserve was not depleted: ${mineralText}`);
+  if (Number(yieldMatch[1]) <= 0 || Number(yieldMatch[1]) >= 5120) {
+    throw new Error(`The scaled reserve (5120) was not depleted properly: ${mineralText}`);
+  }
   await camera(client, { x: baseX + 12, y: baseY + 6, z: baseZ + 12, yaw: 135, pitch: 5 });
   await sleep(300);
   screenshot(client, 'AC-F033-006', 'translated-vein-fe-reserve-and-mining-outputs');
@@ -167,7 +171,7 @@ await scenario(async ({ clients }) => {
   await mct(client, 'chat', 'command', 'reload');
   await sleep(6000);
   await mct(client, 'chat', 'clear');
-  await mct(client, 'chat', 'command', `ie mineral setDepletion 38400 ${deposit.x} ${deposit.z}`);
+  await mct(client, 'chat', 'command', `ie mineral setDepletion 5120 ${deposit.x} ${deposit.z}`);
   await sleep(300);
   await mct(client, 'chat', 'command', `ie mineral get ${deposit.x} ${deposit.z}`);
   const setExhausted = await waitFor(() => mct(client, 'chat', 'last'),
@@ -193,10 +197,13 @@ await scenario(async ({ clients }) => {
   let drainedEnergy = -1;
   for (let attempt = 0; attempt < 20; attempt++) {
     drainedEnergy = await readVoltmeter();
-    if (drainedEnergy === 0) break;
+    // IE Excavator consumes 4096 FE/tick from a 64000 FE buffer and stops once < 4096 remains (2560 FE).
+    if (drainedEnergy < 4096) break;
     await sleep(500);
   }
-  if (drainedEnergy !== 0) throw new Error(`The Excavator did not drain its internal buffer: ${drainedEnergy}`);
+  if (drainedEnergy >= poweredEnergy || drainedEnergy >= 4096) {
+    throw new Error(`The Excavator did not drain its internal buffer: ${drainedEnergy}`);
+  }
 
   await mct(client, 'chat', 'command', `ie mineral get ${deposit.x} ${deposit.z}`);
   const exhaustedMessage = await waitFor(() => mct(client, 'chat', 'last'),

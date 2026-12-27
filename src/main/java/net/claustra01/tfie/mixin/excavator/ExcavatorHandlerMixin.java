@@ -4,6 +4,7 @@ import blusunrize.immersiveengineering.api.excavator.ExcavatorHandler;
 import blusunrize.immersiveengineering.api.excavator.MineralVein;
 import com.google.common.collect.Collections2;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.sugar.Local;
 import net.claustra01.tfie.common.excavator.Deposits;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,5 +22,13 @@ public abstract class ExcavatorHandlerMixin
     private static Collection<MineralVein> tfie$active(Collection<MineralVein> veins, Level level)
     {
         return Collections2.filter(veins, vein -> Deposits.active(level.dimension().location(), vein.getMineralName()));
+    }
+
+    @ModifyExpressionValue(method = "generatePotentialVein",
+            at = @At(value = "FIELD",
+                    target = "Lblusunrize/immersiveengineering/api/excavator/ExcavatorHandler;mineralVeinYield:I"))
+    private static int tfie$initialYield(int base, @Local MineralVein vein)
+    {
+        return Deposits.yield(vein.getMineralName());
     }
 }

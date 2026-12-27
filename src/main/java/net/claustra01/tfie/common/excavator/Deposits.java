@@ -4,6 +4,7 @@ import blusunrize.immersiveengineering.api.crafting.IERecipeTypes;
 import blusunrize.immersiveengineering.api.excavator.ExcavatorHandler;
 import blusunrize.immersiveengineering.api.excavator.MineralMix;
 import com.mojang.datafixers.util.Pair;
+import io.netty.buffer.ByteBuf;
 import net.claustra01.tfcm.config.TFCMConfig;
 import net.claustra01.tfcm.worldgen.WorldgenDefinition.WeightedBlock;
 import net.claustra01.tfie.TFIE;
@@ -40,7 +41,15 @@ public final class Deposits
 {
     public record Candidates(Set<RecipeHolder<MineralMix>> mixes, Weighted<Integer> indices) {}
 
-    private record Names(Map<ResourceLocation, String> keys) implements CustomPacketPayload
+    private record Meta(String name, double yieldScale)
+    {
+        private static final StreamCodec<ByteBuf, Meta> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.STRING_UTF8, Meta::name,
+                ByteBufCodecs.DOUBLE, Meta::yieldScale,
+                Meta::new);
+    }
+
+    private record Names(Map<ResourceLocation, Meta> entries) implements CustomPacketPayload
     {
         private static final Type<Names> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(TFIE.MOD_ID, "vein_names"));
 
@@ -53,7 +62,7 @@ public final class Deposits
 
     private static boolean enabled;
     private static final Map<ResourceLocation, Candidates> DIMENSIONS = new HashMap<>();
-    private static Map<ResourceLocation, String> names = Map.of();
+    private static Map<ResourceLocation, Meta> metadata = Map.of();
 
     private Deposits() {}
 
@@ -61,10 +70,10 @@ public final class Deposits
     {
         bus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1").playToClient(Names.TYPE,
                 StreamCodec.composite(ByteBufCodecs.map(HashMap::new, ResourceLocation.STREAM_CODEC,
-                        ByteBufCodecs.STRING_UTF8), Names::keys, Names::new),
-                (payload, context) -> names = payload.keys()));
+                        Meta.STREAM_CODEC), Names::entries, Names::new),
+                (payload, context) -> metadata = payload.entries()));
         NeoForge.EVENT_BUS.addListener((OnDatapackSyncEvent event) ->
-                event.getRelevantPlayers().forEach(player -> PacketDistributor.sendToPlayer(player, new Names(names))));
+                event.getRelevantPlayers().forEach(player -> PacketDistributor.sendToPlayer(player, new Names(metadata))));
         NeoForge.EVENT_BUS.addListener(Deposits::start);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (TagsUpdatedEvent event) ->
         {
@@ -75,19 +84,19 @@ public final class Deposits
         {
             enabled = false;
             DIMENSIONS.clear();
-            names = Map.of();
+            metadata = Map.of();
         });
     }
 
     private static void start(ServerAboutToStartEvent event)
     {
         DIMENSIONS.clear();
-        names = Map.of();
+        metadata = Map.of();
         enabled = TFIEConfig.REPLACE_MINERAL_DEPOSITS.get();
         if(!enabled)
             return;
         int minimum = TFIEConfig.MINIMUM_VEIN_SIZE.get();
-        Map<ResourceLocation, String> translations = new HashMap<>();
+        Map<ResourceLocation, Meta> entries = new HashMap<>();
         VeinDisplaySyncAccessor.tfie$definitions(event.getServer()).forEach((dimension, definition) ->
         {
             Set<RecipeHolder<MineralMix>> mixes = new LinkedHashSet<>();
@@ -103,14 +112,14 @@ public final class Deposits
                 ResourceLocation id = ResourceLocation.fromNamespaceAndPath(TFIE.MOD_ID,
                         "excavator/"+dimension.replace(':', '/')+"/"+HexFormat.of().formatHex(
                                 vein.id().getBytes(StandardCharsets.UTF_8)));
-                translations.put(id, vein.name());
+                entries.put(id, new Meta(vein.name(), vein.density() * (size / 60.0D)));
                 weights.add(Pair.of(mixes.size(), 1D/vein.rarity()));
                 mixes.add(new RecipeHolder<>(id, new VeinMix(vein)));
             }
             DIMENSIONS.put(ResourceLocation.parse(dimension),
                     new Candidates(Collections.unmodifiableSet(mixes), new Weighted<>(weights)));
         });
-        names = Map.copyOf(translations);
+        metadata = Map.copyOf(entries);
         replace(event.getServer());
     }
 
@@ -147,12 +156,24 @@ public final class Deposits
         if(!enabled)
             return !id.getNamespace().equals(TFIE.MOD_ID) || !id.getPath().startsWith("excavator/");
         String path = id.getPath();
-        return names.containsKey(id) && path.substring(0, path.lastIndexOf('/')).equals(
+        return metadata.containsKey(id) && path.substring(0, path.lastIndexOf('/')).equals(
                 "excavator/"+dimension.toString().replace(':', '/'));
     }
 
     public static String translation(ResourceLocation id)
     {
-        return names.get(id);
+        Meta meta = metadata.get(id);
+        return meta == null ? null : meta.name();
+    }
+
+    public static int yield(ResourceLocation id)
+    {
+        int base = ExcavatorHandler.mineralVeinYield;
+        if(base <= 0)
+            return 0;
+        Meta meta = metadata.get(id);
+        if(meta == null)
+            return base;
+        return Math.max(1, (int)Math.round(base * meta.yieldScale()));
     }
 }

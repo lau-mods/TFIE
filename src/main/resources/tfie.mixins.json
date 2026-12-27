@@ -24,6 +24,8 @@
     "excavator.MineralSelectionMixin",
     "excavator.ExcavatorHandlerMixin",
     "excavator.MineralMixMixin",
+    "excavator.MineralVeinMixin",
+    "excavator.CommandMineralMixin",
     "excavator.CoresampleItemMixin",
     "excavator.ExcavatorLogicMixin",
     "excavator.BucketWheelStateMixin",

@@ -226,8 +226,13 @@ public final class ExcavatorGameTests
             if(active)
             {
                 var mix = (VeinMix)stored.getMineral(level);
-                helper.assertValueEqual(mix.failChance, changed ? 0F : 0.75F, "Density");
+                int expectedYield = changed ? 13440 : 3360;
+                helper.assertValueEqual(mix.failChance, 0F, "No base failure");
+                helper.assertValueEqual(Deposits.yield(shared), expectedYield, "Scaled effective yield");
                 helper.assertValueEqual(mix.background == Blocks.NETHERRACK, !changed, "Host");
+                var probe = new MineralVein(pos, shared, 31);
+                probe.setDepletion(3360);
+                helper.assertValueEqual(probe.isDepleted(), !changed, "Density change updates exhaustion threshold");
                 var random = RandomSource.create(547);
                 boolean mined = false;
                 for(int i = 0; i < 32; i++)

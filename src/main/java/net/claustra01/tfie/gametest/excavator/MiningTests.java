@@ -1,6 +1,7 @@
 package net.claustra01.tfie.gametest.excavator;
 
 import blusunrize.immersiveengineering.api.excavator.MineralVein;
+import net.claustra01.tfie.common.excavator.Deposits;
 import net.claustra01.tfie.common.excavator.VeinMix;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -42,7 +43,8 @@ final class MiningTests
         var random = RandomSource.create(2345);
         var vein = vein(helper, "overworld", "shared");
         VeinMix mix = (VeinMix)vein.getMineral(level);
-        helper.assertValueEqual(mix.failChance, 0.75F, "Base failure");
+        helper.assertValueEqual(mix.failChance, 0F, "No base failure");
+        helper.assertValueEqual(Deposits.yield(vein.getMineralName()), 3200, "Scaled effective yield");
         var counts = new HashMap<String, Integer>();
         int attempts = 24000;
         for(int offset : List.of(0, 16))
@@ -60,8 +62,13 @@ final class MiningTests
                             counts.merge(path, 1, Integer::sum);
                     }
                 }
-            double expected = offset == 0 ? 0.25 : 0.25*(1-0.64*0.64*(3-2*0.64));
-            helper.assertTrue(Math.abs(successes/(double)attempts-expected) < 0.012, "Success count "+successes);
+            if(offset == 0)
+                helper.assertValueEqual(successes, attempts, "Center must always yield ore");
+            else
+            {
+                double expected = 1-0.64*0.64*(3-2*0.64);
+                helper.assertTrue(Math.abs(successes/(double)attempts-expected) < 0.012, "Success count "+successes);
+            }
             if(offset == 0)
                 for(var ore : Map.of("native_copper", 0.75, "native_gold", 0.25).entrySet())
                     for(var grade : Map.of("poor", 0.7, "normal", 0.25, "rich", 0.05).entrySet())
@@ -119,7 +126,6 @@ final class MiningTests
                 int index = reference.nextInt(hosts.size());
                 counts[index]++;
                 reference.nextFloat();
-                reference.nextFloat();
                 Block block = hosts.get(index);
                 var params = new LootParams.Builder(level)
                         .withParameter(LootContextParams.TOOL, new ItemStack(Items.NETHERITE_PICKAXE))
@@ -128,12 +134,15 @@ final class MiningTests
                         .create(LootContextParamSets.BLOCK);
                 var expected = level.getServer().reloadableRegistries().getLootTable(block.getLootTable())
                         .getRandomItems(params, reference);
+                helper.assertValueEqual(actual.size(), expected.size(), name+" host drops count "+block);
+                for(int i = 0; i < expected.size(); i++)
+                    helper.assertTrue(ItemStack.matches(expected.get(i), actual.get(i)),
+                            name+" wrong host drops "+block);
                 if(index > 0 && !overdims)
-                    helper.assertTrue(actual.isEmpty() && expected.getFirst().is(block.asItem()), "Non-rock junk");
+                    helper.assertTrue(actual.size() == 1 && actual.getFirst().is(block.asItem())
+                            && actual.getFirst().getCount() == 1, "Expected raw host block drop "+block);
                 else
                 {
-                    helper.assertTrue(actual.size() == 1 && ItemStack.matches(expected.getFirst(), actual.getFirst()),
-                            name+" wrong host drops "+block);
                     int count = actual.getFirst().getCount();
                     helper.assertTrue(count >= (index == 0 ? 1 : 2) && count <= 4, "Loose count "+count);
                 }

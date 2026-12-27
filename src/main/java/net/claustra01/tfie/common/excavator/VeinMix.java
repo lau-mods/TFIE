@@ -51,16 +51,26 @@ public final class VeinMix extends MineralMix
         return BuiltInRegistries.BLOCK.get(ResourceLocation.parse(id));
     }
 
-    public Host host(RandomSource random)
+    public Host host(MineralVein vein)
     {
-        return hosts.get(random.nextInt(hosts.size()));
+        if(hosts.size() == 1)
+            return hosts.getFirst();
+        long seed = ((long)vein.getPos().x() * 0x9E3779B97F4A7C15L)
+                ^ ((long)vein.getPos().z() * 0xBF58476D1CE4E5B9L)
+                ^ ((long)vein.getMineralName().toString().hashCode() * 0x94D049BB133111EBL);
+        seed ^= seed >>> 30;
+        seed *= 0xBF58476D1CE4E5B9L;
+        seed ^= seed >>> 27;
+        seed *= 0x94D049BB133111EBL;
+        seed ^= seed >>> 31;
+        return hosts.get(Math.floorMod(seed, hosts.size()));
     }
 
     public List<ItemStack> mine(ServerLevel level, BlockPos pos, MineralVein vein, RandomSource random)
     {
         if(vein.isDepleted())
             return List.of();
-        Host host = host(random);
+        Host host = host(vein);
         boolean success = random.nextFloat() >= vein.getFailChance(pos);
         Block block = success ? host.ores().get(random.nextDouble()) : host.rock();
         // Evaluate the table directly. Raw rock's getDrops would add TFCLoot.ISOLATED at an exposed wheel.

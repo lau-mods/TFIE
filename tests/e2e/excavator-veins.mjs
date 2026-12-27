@@ -159,8 +159,9 @@ await scenario(async ({ clients }) => {
   const outputSnapshot = await mct(client, 'gui', 'snapshot');
   const outputItems = outputSnapshot.slots.map(slot => JSON.stringify(slot.item ?? {})).join('\n');
   if (!outputItems.includes('tfc:ore/graphite')) throw new Error('The Graphite output is missing from the chest');
-  if (!looseRocks.some(rock => outputItems.includes(rock))) {
-    throw new Error('The Loose Rock junk output is missing from the chest');
+  const seenRocks = looseRocks.filter(rock => outputItems.includes(rock));
+  if (seenRocks.length !== 1) {
+    throw new Error(`Expected exactly 1 fixed Loose Rock type in the chest, found: ${JSON.stringify(seenRocks)}`);
   }
   screenshot(client, 'AC-F033-006', 'success-graphite-and-failure-loose-rock-outputs');
   await mct(client, 'input', 'key', 'press', 'escape');

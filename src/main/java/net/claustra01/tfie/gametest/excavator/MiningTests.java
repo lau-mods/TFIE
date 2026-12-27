@@ -115,40 +115,52 @@ final class MiningTests
         var hosts = List.of(granite, Blocks.NETHERRACK, Blocks.END_STONE, Blocks.BLACKSTONE);
         for(String name : List.of("hosts", "rocks"))
         {
-            var vein = vein(helper, "overworld", name);
-            VeinMix mix = (VeinMix)vein.getMineral(level);
-            var random = RandomSource.create(916);
-            var reference = RandomSource.create(916);
+            var template = vein(helper, "overworld", name);
+            VeinMix mix = (VeinMix)template.getMineral(level);
             var counts = new int[4];
-            for(int trial = 0; trial < 4000; trial++)
+            var representatives = new MineralVein[4];
+            for(int i = 0; i < 4000; i++)
             {
-                var actual = mix.mine(level, pos, vein, random);
-                int index = reference.nextInt(hosts.size());
+                var sample = new MineralVein(new ColumnPos(i * 17, i * 31), template.getMineralName(), 20);
+                int index = hosts.indexOf(mix.host(sample).rock());
+                helper.assertTrue(index >= 0, name+" unexpected host rock");
                 counts[index]++;
-                reference.nextFloat();
+                if(representatives[index] == null)
+                    representatives[index] = sample;
+            }
+            for(int index = 0; index < hosts.size(); index++)
+            {
+                helper.assertTrue(Math.abs(counts[index]-1000) <= 100, "Host selections "+counts[index]);
+                MineralVein fixed = representatives[index];
                 Block block = hosts.get(index);
-                var params = new LootParams.Builder(level)
-                        .withParameter(LootContextParams.TOOL, new ItemStack(Items.NETHERITE_PICKAXE))
-                        .withParameter(LootContextParams.BLOCK_STATE, block.defaultBlockState())
-                        .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
-                        .create(LootContextParamSets.BLOCK);
-                var expected = level.getServer().reloadableRegistries().getLootTable(block.getLootTable())
-                        .getRandomItems(params, reference);
-                helper.assertValueEqual(actual.size(), expected.size(), name+" host drops count "+block);
-                for(int i = 0; i < expected.size(); i++)
-                    helper.assertTrue(ItemStack.matches(expected.get(i), actual.get(i)),
-                            name+" wrong host drops "+block);
-                if(index > 0 && !overdims)
-                    helper.assertTrue(actual.size() == 1 && actual.getFirst().is(block.asItem())
-                            && actual.getFirst().getCount() == 1, "Expected raw host block drop "+block);
-                else
+                BlockPos edge = new BlockPos(fixed.getPos().x() + 20, pos.getY(), fixed.getPos().z());
+                var random = RandomSource.create(916 + index);
+                var reference = RandomSource.create(916 + index);
+                for(int trial = 0; trial < 200; trial++)
                 {
-                    int count = actual.getFirst().getCount();
-                    helper.assertTrue(count >= (index == 0 ? 1 : 2) && count <= 4, "Loose count "+count);
+                    var actual = mix.mine(level, edge, fixed, random);
+                    reference.nextFloat();
+                    var params = new LootParams.Builder(level)
+                            .withParameter(LootContextParams.TOOL, new ItemStack(Items.NETHERITE_PICKAXE))
+                            .withParameter(LootContextParams.BLOCK_STATE, block.defaultBlockState())
+                            .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(edge))
+                            .create(LootContextParamSets.BLOCK);
+                    var expected = level.getServer().reloadableRegistries().getLootTable(block.getLootTable())
+                            .getRandomItems(params, reference);
+                    helper.assertValueEqual(actual.size(), expected.size(), name+" host drops count "+block);
+                    for(int i = 0; i < expected.size(); i++)
+                        helper.assertTrue(ItemStack.matches(expected.get(i), actual.get(i)),
+                                name+" wrong host drops "+block);
+                    if(index > 0 && !overdims)
+                        helper.assertTrue(actual.size() == 1 && actual.getFirst().is(block.asItem())
+                                && actual.getFirst().getCount() == 1, "Expected raw host block drop "+block);
+                    else
+                    {
+                        int count = actual.getFirst().getCount();
+                        helper.assertTrue(count >= (index == 0 ? 1 : 2) && count <= 4, "Loose count "+count);
+                    }
                 }
             }
-            for(int count : counts)
-                helper.assertTrue(Math.abs(count-1000) <= 100, "Host selections "+count);
         }
         helper.succeed();
     }

@@ -153,18 +153,6 @@ public final class IGCatalog
         });
     }
 
-    /**
-     * Chromium, Stainless Steel and Hastelloy are TFIE-owned only while FirmaLife supplies Chromium,
-     * so their IG routes must stay available in an IG-only configuration.
-     */
-    public static boolean requiresFirmalifeForDisable(ResourceLocation recipe)
-    {
-        String path = recipe.getPath();
-        if(isMetalRecoveryArc(path) || path.startsWith("crafting/") || path.startsWith("crushing/"))
-            return false;
-        return path.contains("chromium") || path.contains("stainless_steel") || path.contains("hastelloy");
-    }
-
     public static List<ResourceLocation> basicArcRecipeIds()
     {
         return BASIC_ARC.stream().map(row -> ResourceLocation.fromNamespaceAndPath(

@@ -8,7 +8,7 @@ Mod ID: tfie
 ## Platform
 
 Minecraft: 1.21.1
-NeoForge: 21.1.267
+NeoForge: 21.1.269
 Java: 21
 
 ## Purpose
@@ -65,7 +65,7 @@ Feature IDとAC IDは固定識別子とする。後から題名や本文を修�
 
 #### Description
 
-Minecraft 1.21.1、NeoForge 21.1.267、Java 21を基準としてTFIE 0.1.0を構成し、必須・任意の依存関係と独自登録物を定義する。必須構成はTFC、IE、TFCM、Patchouliとし、AFCとOverdimsの互換は依存宣言を伴わない条件付きレシピとして実装する。
+Minecraft 1.21.1、NeoForge 21.1.269、Java 21を基準としてTFIE 0.1.0を構成し、必須・任意の依存関係と独自登録物を定義する。必須構成はTFC、IE、TFCM、FirmaLife、Patchouliとし、AFCとOverdimsの互換は依存宣言を伴わない条件付きレシピとして実装する。
 
 本Featureは詳細仕様第2、4章を担当する。該当章の全表行、本文の条件、例外および参照する共通要求を合否対象とする。次のACで取り上げる具体例だけへ実装範囲を縮小しない。
 
@@ -74,7 +74,7 @@ Minecraft 1.21.1、NeoForge 21.1.267、Java 21を基準としてTFIE 0.1.0を構
 ##### AC-F001-001: 必須構成の起動と識別
 
 Preconditions:
-詳細仕様第2章の基準版を用い、TFC・IE・TFCM・Patchouliを導入した専用サーバーとクライアントを用意する。
+詳細仕様第2章の基準版を用い、TFC・IE・TFCM・FirmaLife・Patchouliを導入した専用サーバーとクライアントを用意する。
 
 Action:
 新規ワールドを起動し、Mod情報、TFIEのレジストリ、サーバーの通常tickを検査する。必須Mod不足の構成は別の起動検査で確認する。
@@ -85,13 +85,13 @@ Mod IDと名前空間はtfie、版は0.1.0となる。必須構成でゲーム�
 ##### AC-F001-002: 任意構成と条件付き木材互換
 
 Preconditions:
-FirmaLife、Advanced TFC Tech Unofficial、AFC、Overdimsの有無を個別に切り替える実行構成を用意する。
+Advanced TFC Tech Unofficial、AFC、Overdimsの有無を個別に切り替える実行構成を用意する。
 
 Action:
 各構成で新規ワールドを起動し、該当素材、レシピ、形成機能の有効状態を照合する。
 
 Expected Result:
-FirmaLifeとAdvanced TFC Tech Unofficialの対象連携だけが導入時に有効となる。AFCとOverdimsは未導入でも起動し、導入した木材の実在するIDだけを参照する。AFCとOverdimsを本番ビルド依存、Modメタデータの必須・任意依存、配布依存宣言へ含めない。メタデータの照合を実行構成の証拠へ添付する。 詳細仕様第2、4章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+Advanced TFC Tech Unofficialの導入時にGrist MillとPower Loomの連携が有効になる。AFCとOverdimsは未導入でも起動し、導入した木材の実在するIDだけを参照する。AFCとOverdimsを本番ビルド依存、Modメタデータの必須・任意依存、配布依存宣言へ含めない。メタデータの照合を実行構成の証拠へ添付する。 詳細仕様第2、4章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F001-003: 登録物と既存IDの利用
 
@@ -128,7 +128,7 @@ Tab名はen_usの表示名となり、アイコンはTreated Lumberとなる。�
 ##### AC-F002-001: 金属集合と標準出力
 
 Preconditions:
-詳細仕様第6章の金属・形状が有効な構成と、FirmaLife不在の構成を用意する。
+詳細仕様第6章の金属・形状が有効な構成を用意する。
 
 Action:
 金属対応表から全入力タグと標準出力IDを解決し、実在する形状を列挙する。
@@ -318,7 +318,7 @@ Action:
 各系列をBlueprint未装着、mode1〜8のそれぞれで加工する。
 
 Expected Result:
-第8章の各標準Ingotを1個生成し、1回51200FE・100ticksとなる。Flux・添加材・Slagを要求・生成しない。鉄3系列はCast Ironとなり、ChromiteはFirmaLife導入時だけChromiumを出力する。 詳細仕様第8章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
+第8章の各標準Ingotを1個生成し、1回51200FE・100ticksとなる。Flux・添加材・Slagを要求・生成しない。鉄3系列はCast Ironとなり、ChromiteはFirmaLifeのChromiumを出力する。 詳細仕様第8章の該当する全表行・条件も合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F005-002: 圧縮前素材と標準製錬の禁止
 
@@ -355,7 +355,7 @@ Pelletのない4系列へ新しいPelletや製錬を追加しない。BoraxはBo
 ##### AC-F006-001: 全合金配合とSteelの確定値
 
 Preconditions:
-FirmaLifeと全対象金属を有効にし、第9章の主入力・添加材・必要modeを満たし、電極3本・FE・Redstone条件を備えるArcを用意する。IE倍率は1とする。
+全対象金属を有効にし、第9章の主入力・添加材・必要modeを満たし、電極3本・FE・Redstone条件を備えるArcを用意する。IE倍率は1とする。
 
 Action:
 合金26件とSteel1件の全行を1回ずつ加工し、消費・出力・FE・進捗を測定する。
@@ -399,7 +399,7 @@ Blueprintは主入力の1枠だけを占め、装着時の材料枠は最大11�
 ##### AC-F006-005: mode別の一意な候補選択
 
 Preconditions:
-FirmaLifeと全対象金属を有効にして合金26件とSteel1件を読み込み、全351組の組合せと、異なる登録順・添加材搬入順を用意する。
+全対象金属を有効にして合金26件とSteel1件を読み込み、全351組の組合せと、異なる登録順・添加材搬入順を用意する。
 
 Action:
 各modeと主入力から候補を照合し、複数配合分の添加材を同居させて新規処理を試す。
@@ -799,13 +799,13 @@ Expected Result:
 ##### AC-F011-005: 布と繊維の互換およびFirmaLifeの人工皮革
 
 Preconditions:
-FirmaLifeあり・なしの環境を用意する。IEのHemp FabricとHemp Fiber、TFCのBurlap ClothとJute Fiber、およびFirmaLife導入時のRaw Honeyを用意する。
+IEのHemp FabricとHemp Fiber、TFCのBurlap ClothとJute Fiber、およびFirmaLifeのRaw Honeyを用意する。
 
 Action:
-布・繊維を要求する第15章の各レシピをIE素材とTFC素材で実行する。FirmaLife導入時にはRaw Honey1個を中央、Fabric8個を周囲へ置き、未導入時には読込済みレシピを調べる。
+布・繊維を要求する第15章の各レシピをIE素材とTFC素材で実行する。Raw Honey1個を中央、Fabric8個を周囲へ置く。
 
 Expected Result:
-`c:fabric_hemp` に `tfc:burlap_cloth`、`c:fiber_hemp` に `tfc:jute_fiber` を追加し、IE既存のタグ値を維持する。対応レシピが両Modの素材を受け付け、素材同士の相互変換レシピを追加しない。FirmaLife導入時だけ `tfie:crafting/ersatz_leather_firmalife` が存在し、固定アイテム `firmalife:food/raw_honey` 1個とFabric8個を消費してIE Ersatz Leather8個を生成する。Honey Fluidをこの入力へ代用しない。未導入時には当該レシピとTFIEによる代替配合を読み込まない。検証方式はGameTestとする。
+`c:fabric_hemp` に `tfc:burlap_cloth`、`c:fiber_hemp` に `tfc:jute_fiber` を追加し、IE既存のタグ値を維持する。対応レシピが両Modの素材を受け付け、素材同士の相互変換レシピを追加しない。`tfie:crafting/ersatz_leather_firmalife` は固定アイテム `firmalife:food/raw_honey` 1個とFabric8個を消費してIE Ersatz Leather8個を生成する。Honey Fluidをこの入力へ代用しない。検証方式はGameTestとする。
 
 ##### AC-F011-006: Components BlueprintとFluorescent Tubeの標準材料
 
@@ -843,13 +843,13 @@ Alloy BrickはBrick2個とSandstone Block2個から2個、Blast BrickはNether B
 ##### AC-F011-009: 一般クラフトの表示
 
 Preconditions:
-JEIを使用する検証環境で、第15章の一般クラフトを読み込む。FirmaLifeあり・なしの両構成を用意する。
+JEIを使用する検証環境で、第15章の一般クラフトを読み込む。
 
 Action:
 IE Crafting Table、Iron Sheetmetal、Engineer's Workbench、Components Blueprint、Fluorescent Tube、Chemthrower、Jerrycan、各Post、Ersatz Leatherのレシピを表示する。
 
 Expected Result:
-材料アイコン、数量、配置、出力が第15章と一致し、Crafting TableのTreated LumberとWorkbenchのTreated Slabを区別して表示する。Components BlueprintはComponents用として表示し、固定BucketをTFC容器の選択入力として表示しない。無効化・非追加対象はTFIEの製造経路として表示せず、FirmaLife未導入時にその専用レシピを表示しない。missing texture、レシピ枠の崩れ、数量文字の欠落を生じない。検証方式はE2Eとする。
+材料アイコン、数量、配置、出力が第15章と一致し、Crafting TableのTreated LumberとWorkbenchのTreated Slabを区別して表示する。Components BlueprintはComponents用として表示し、固定BucketをTFC容器の選択入力として表示しない。無効化・非追加対象はTFIEの製造経路として表示しない。missing texture、レシピ枠の崩れ、数量文字の欠落を生じない。検証方式はE2Eとする。
 
 ### F-012: マルチブロック構造
 
@@ -1035,7 +1035,7 @@ Expected Result:
 ##### AC-F013-008: AFCのLatexとRubberの維持範囲
 
 Preconditions:
-AFC導入時とAFC・FirmaLife併用時の構成を用意し、第23章のLatex・Rubber既存5経路、採液用Tap、Hevea、Rubber Figを用意する。
+AFCを導入し、第23章のLatex・Rubber既存5経路、採液用Tap、Hevea、Rubber Figを用意する。
 
 Action:
 レシピ集合と材料タグを確認し、Pot2経路、FirmaLife Vat、Latex容器からGlue、RubberからSealed Bricks、および採液条件を照合する。
@@ -1235,7 +1235,7 @@ Expected Result:
 ##### AC-F016-003: 連携Mod不在と標準倍率
 
 Preconditions:
-FirmaLifeとAdvanced TFC Tech Unofficialのない基本構成、およびIEの費用・時間倍率を変更した構成を用意する。
+Advanced TFC Tech Unofficialのない基本構成、およびIEの費用・時間倍率を変更した構成を用意する。
 
 Action:
 種子Squeezerの読込と加工を実行する。
@@ -1258,7 +1258,7 @@ Expected Result:
 
 #### Description
 
-TFC食品26種、穀粒タグ1レシピ、およびFirmaLife導入時のRaw HoneyからEthanolを製造する。詳細仕様第21章と第22章の全表行・条件を適用する。
+TFC食品26種、穀粒タグ1レシピ、およびFirmaLifeのRaw HoneyからEthanolを製造する。詳細仕様第21章と第22章の全表行・条件を適用する。
 
 #### Acceptance Criteria
 
@@ -1287,7 +1287,7 @@ Expected Result:
 ##### AC-F017-003: 食品の腐敗
 
 Preconditions:
-対象食品と、FirmaLife導入時のRaw Honeyについて腐敗前後のスタックを用意する。
+対象食品と、FirmaLifeのRaw Honeyについて腐敗前後のスタックを用意する。
 
 Action:
 同じ入力数でFermenterの照合と加工を実行する。
@@ -1298,24 +1298,24 @@ Expected Result:
 ##### AC-F017-004: Raw Honeyと連続加工
 
 Preconditions:
-FirmaLife導入・未導入の構成を用意する。導入構成ではRaw HoneyとWild Honeycombを用意する。
+Raw HoneyとWild Honeycombを用意する。
 
 Action:
 Raw Honeyの発酵、およびWild HoneycombのSqueezer加工に続く発酵を実行する。
 
 Expected Result:
-導入時だけ`tfie:fermenter/raw_honey`を1件登録し、Raw Honey1個からEthanol250mBを6,400 FE・80ticksで生成する。Wild Honeycombからの2工程は合計12,800 FEでEthanol250mBを得る。未導入時に当該レシピを読み込まず、蜂蜜連携による同じ発酵レシピの重複登録も行わない。詳細仕様第21章と第23章の該当条件を合否対象とする。検証方式はGameTestとする。
+`tfie:fermenter/raw_honey`を1件登録し、Raw Honey1個からEthanol250mBを6,400 FE・80ticksで生成する。Wild Honeycombからの2工程は合計12,800 FEでEthanol250mBを得る。詳細仕様第21章と第23章の該当条件を合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F017-005: 発酵の表示
 
 Preconditions:
-JEIを導入し、FirmaLife導入・未導入の構成でFermenterカテゴリを開く。
+JEIを導入し、Fermenterカテゴリを開く。
 
 Action:
 通常食品、穀粒タグ、Raw Honeyの製法画面を撮影する。
 
 Expected Result:
-食品・穀粒の80mBとRaw Honeyの250mBを区別して表示する。Raw HoneyはFirmaLife導入時だけ表示し、種子からPlant Oilを得る旧Fermenterレシピを表示しない。詳細仕様第21章と第32章の表示条件も合否対象とする。検証方式はE2Eとする。
+食品・穀粒の80mBとRaw Honeyの250mBを区別して表示する。種子からPlant Oilを得る旧Fermenterレシピを表示しない。詳細仕様第21章と第32章の表示条件も合否対象とする。検証方式はE2Eとする。
 
 ### F-018: 非金属加工と薬液
 
@@ -1386,37 +1386,37 @@ Preconditions:
 詳細仕様第23章のBarrel・Mixer・Refinery用材料と流体を用意する。
 
 Action:
-Redstone Acid、Herbicide、Limewater、Salt Water、Brine、FirmaLife不在時のMilk Vinegarを各1処理実行する。
+Redstone Acid、Herbicide、Limewater、Salt Water、Brineを各1処理実行する。
 
 Expected Result:
-Redstone Dust1個とWater250mBはBarrelで即時にAcid250mBとなる。HerbicideはSulfur1個、指定銅鉱石Powderのいずれか1個、Ethanol500mBから500mBを3,200 FEで生成する。銅原料を100mBのCopper Dustへ置換しない。LimewaterはFresh Water500mBとFluxまたはLime1個から500mB、Salt WaterはFresh Water125mBとSalt1個から125mBを各800 FEで生成する。BrineとMilk VinegarはVinegar1mBと対応流体9mBから10mBを50 FE・1tickで生成する。Mixerの基礎処理長は出力mB数であり、同じ実経過tick数へ固定しない。詳細仕様第23章の全6行・条件を合否対象とする。検証方式はGameTestとする。
+Redstone Dust1個とWater250mBはBarrelで即時にAcid250mBとなる。HerbicideはSulfur1個、指定銅鉱石Powderのいずれか1個、Ethanol500mBから500mBを3,200 FEで生成する。銅原料を100mBのCopper Dustへ置換しない。LimewaterはFresh Water500mBとFluxまたはLime1個から500mB、Salt WaterはFresh Water125mBとSalt1個から125mBを各800 FEで生成する。BrineはVinegar1mBとSalt Water9mBから10mBを50 FE・1tickで生成する。Mixerの基礎処理長は出力mB数であり、同じ実経過tick数へ固定しない。詳細仕様第23章の基礎薬液と流体の5件・条件を合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F018-007: FirmaLifeのMixer4件
 
 Preconditions:
-FirmaLife導入・未導入の構成を用意する。導入時はOlive Paste、Blubber、Wood Ash、腐敗前後のButterと対応流体を用意する。
+Olive Paste、Blubber、Wood Ash、腐敗前後のButterと対応流体を用意する。
 
 Action:
 Olive Oil Water、Tallow、Lye、CaramelのMixer加工とレシピ読込を検査する。
 
 Expected Result:
-導入時だけ4件を有効にする。前三者は各固体1個とWater200mBから対応流体200mBを800 FE・基礎処理長200で生成する。Caramelは非腐敗Butter1個とSugar Water1,000mBからCaramel1,000mBを3,200 FE・基礎処理長1,000で生成し、腐敗Butterを拒否する。元のVatの300℃・600ticksと燃料条件をMixerへ追加せず、元レシピも維持する。詳細仕様第23章の全4行を合否対象とする。検証方式はGameTestとする。
+前三者は各固体1個とWater200mBから対応流体200mBを800 FE・基礎処理長200で生成する。Caramelは非腐敗Butter1個とSugar Water1,000mBからCaramel1,000mBを3,200 FE・基礎処理長1,000で生成し、腐敗Butterを拒否する。元のVatの300℃・600ticksと燃料条件をMixerへ追加せず、元レシピも維持する。詳細仕様第23章の全4行を合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F018-008: FirmaLifeの蜂蜜と乳
 
 Preconditions:
-FirmaLife導入時にWild Honeycomb、Raw Honey、Milk・Goat Milk・Yak MilkとVinegarを用意し、未導入構成も用意する。
+Wild Honeycomb、Raw Honey、Milk・Goat Milk・Yak MilkとVinegarを用意する。
 
 Action:
 Wild HoneycombのSqueezer加工、Milk VinegarのRefinery加工、条件付き読込を検査する。
 
 Expected Result:
-Wild Honeycomb1個からRaw Honey1個だけを6,400 FE・80ticksで生成し、流体・蜂枠入力・追加副産物を設けない。乳は`#firmalife:milks`9mBとVinegar1mBからMilk Vinegar10mBを50 FE・1tickで生成する。FirmaLife導入用と未導入用のMilk Vinegarレシピを同時に有効にしない。元のCentrifuge・Barrel加工と既存Raw Honey発酵を維持する。詳細仕様第23章の2レシピと導入条件を合否対象とする。検証方式はGameTestとする。
+Wild Honeycomb1個からRaw Honey1個だけを6,400 FE・80ticksで生成し、流体・蜂枠入力・追加副産物を設けない。乳は`#firmalife:milks`9mBとVinegar1mBからMilk Vinegar10mBを50 FE・1tickで生成する。元のCentrifuge・Barrel加工と既存Raw Honey発酵を維持する。詳細仕様第23章の2レシピと導入条件を合否対象とする。検証方式はGameTestとする。
 
 ##### AC-F018-009: AFC LatexとRubberの境界
 
 Preconditions:
-AFCを導入し、FirmaLifeの有無を切り替える。AFCのPot、Vat、Glue、Sealed BricksおよびTapデータを読み込む。
+AFCを導入する。AFCのPot、Vat、Glue、Sealed BricksおよびTapデータを読み込む。
 
 Action:
 TFIE導入前後の対象レシピ・タグ・Tap条件を照合する。
@@ -1427,13 +1427,13 @@ LatexからRubberへのIE機械経路、Rubber使用のConveyor・LV/MV Wire Coi
 ##### AC-F018-010: 非金属レシピの表示
 
 Preconditions:
-JEIを導入し、基本構成とFirmaLife導入構成を用意する。
+基本構成にJEIを追加する。
 
 Action:
 Coke Oven、Crusher、Chisel、Heating、Mixer、Squeezer、Refineryの採用レシピを撮影する。
 
 Expected Result:
-実際の機械カテゴリ、数量、流体、確率副産物、Heating温度を表示する。FirmaLifeの6件は導入構成だけに表示し、Caramelの非腐敗条件とHoneycombの固体のみの出力を識別する。羊毛Crusher、重複Milk Vinegar、AFCのIE代替経路を表示しない。詳細仕様第23章と第32章の表示条件も合否対象とする。検証方式はE2Eとする。
+実際の機械カテゴリ、数量、流体、確率副産物、Heating温度を表示する。FirmaLifeの6件を表示し、Caramelの非腐敗条件とHoneycombの固体のみの出力を識別する。羊毛Crusher、重複Milk Vinegar、AFCのIE代替経路を表示しない。詳細仕様第23章と第32章の表示条件も合否対象とする。検証方式はE2Eとする。
 
 ### F-019: External HeaterによるCrucible加熱
 
@@ -1799,7 +1799,7 @@ Expected Result:
 ##### AC-F026-003: BlueprintのmodeとArcレシピ表示
 
 Preconditions:
-JEIを導入し、全対象金属とFirmaLifeを有効にする。Arc用BlueprintとArcの全27合金・Steelレシピ、PelletとInsulating Glassの基本加工を用意する。
+JEIを導入し、全対象金属を有効にする。Arc用BlueprintとArcの全27合金・Steelレシピ、PelletとInsulating Glassの基本加工を用意する。
 
 Action:
 Blueprintをメインハンドで選択し、空中への右クリックで1〜8を一巡する。各状態のツールチップと切替表示を確認し、JEIで全27レシピと基本加工を開く。
@@ -1821,7 +1821,7 @@ Expected Result:
 ##### AC-F026-005: 連携ModとJEIの有無
 
 Preconditions:
-FirmaLife、Advanced TFC Tech Unofficial、AFC、Overdimsをそれぞれ導入・除外した構成と、JEI未導入の構成を用意する。
+Advanced TFC Tech Unofficial、AFC、Overdimsをそれぞれ導入・除外した構成と、JEI未導入の構成を用意する。
 
 Action:
 各構成でクライアントを起動してワールドへ入り、両ガイドの関連項目とBlueprintの通常表示を開く。
@@ -1981,14 +1981,14 @@ Expected Result:
 
 #### Description
 
-Global Requirementsに全文収録する確定仕様第2・35・36章の全表行・全例外を合否対象とする。基準版はMinecraft1.21.1、NeoForge21.1.267、Java21、TFC4.2.16、IE12.4.2-194、TFCM2.6.8、Patchouli1.21.1-93-NEOFORGEとし、指定Optional・条件付き連携の基準版も使用する。Minecraft1.21.1のRelease/Betaおよび同Minecraft版の将来公開版を保守対象とし、Alpha・別Minecraft版を範囲へ含めない。未公開・未検証の将来版での動作保証を合格実績として記載しない。新規ワールドのクライアント・専用サーバーを実行し、旧版から維持する機能と変更する機能を区別して統合検証する。
+Global Requirementsに全文収録する確定仕様第2・35・36章の全表行・全例外を合否対象とする。基準版はMinecraft1.21.1、NeoForge21.1.269、Java21、TFC4.2.17、IE12.4.2-194、TFCM2.7.1、FirmaLife3.0.16、Patchouli1.21.1-93-NEOFORGEとし、指定Optional・条件付き連携の基準版も使用する。Minecraft1.21.1のRelease/Betaおよび同Minecraft版の将来公開版を保守対象とし、Alpha・別Minecraft版を範囲へ含めない。未公開・未検証の将来版での動作保証を合格実績として記載しない。新規ワールドのクライアント・専用サーバーを実行し、旧版から維持する機能と変更する機能を区別して統合検証する。
 
 #### Acceptance Criteria
 
 ##### AC-F029-001: 基本構成とRequired不足
 
 Preconditions:
-基準版のTFC・IE・TFCM・Patchouliを備えた最小構成、および各Required Modを一つずつ外した構成を用意する。
+基準版のTFC・IE・TFCM・FirmaLife・Patchouliを備えた最小構成、および各Required Modを一つずつ外した構成を用意する。
 
 Action:
 完全構成のGameTestでTFIEの機械加工とアイテム操作を実行する。E2Eではクライアントと専用サーバーを起動し、新規ワールドへ参加した後のTFIE機械・アイテム・表示を撮影する。Required不足の各構成は別の起動検査で起動拒否とログを確認し、E2Eシナリオ用runtimeは完全構成を使用する。
@@ -1999,18 +1999,18 @@ Expected Result:
 ##### AC-F029-002: Optionalと依存宣言なしの連携
 
 Preconditions:
-最小構成、FirmaLife単独追加、Advanced TFC Tech Unofficial単独追加、AFC単独追加、Overdims単独追加、全4Mod追加の6構成を用意する。
+最小構成、Advanced TFC Tech Unofficial単独追加、AFC単独追加、Overdims単独追加、全3Mod追加の5構成を用意する。
 
 Action:
 各構成のクライアントと専用サーバーを起動し、FirmaLifeの素材・追加6加工、Grist MillとPower Loomの構造、AFC14樹種、Overdims2樹種の製材を該当構成で処理する。
 
 Expected Result:
-未導入連携が起動を妨げず、導入した対象だけが有効となる。FirmaLifeと`advancedtfctech`はOptionalとする。AFCとOverdimsは実行時の存在・参照Item確認だけで製材を有効にし、本番用ビルド、ModメタデータのRequired/Optional、配布依存のいずれにも依存宣言を持たない。Beneath木材を追加しない。検証方式: GameTestおよびE2E。
+未導入連携が起動を妨げず、導入した対象だけが有効となる。`advancedtfctech`はOptionalとする。AFCとOverdimsは実行時の存在・参照Item確認だけで製材を有効にし、本番用ビルド、ModメタデータのRequired/Optional、配布依存のいずれにも依存宣言を持たない。Beneath木材を追加しない。検証方式: GameTestおよびE2E。
 
 ##### AC-F029-003: 全対象集合と既定値の一致
 
 Preconditions:
-TFCMの全対象金属・鉱石とFirmaLife、AFC、Overdimsを有効にした標準出荷構成を使用し、利用者による独自レシピを加えない。
+TFCMの全対象金属・鉱石とAFC、Overdimsを有効にした標準出荷構成を使用し、利用者による独自レシピを加えない。
 
 Action:
 有効なレシピ集合を仕様の全表行から生成した期待集合と照合する。各表行の入力を実際のRecipe検索と機械処理へ与え、結果・数量・費用・時間・温度・mode条件を確認する。
@@ -2021,7 +2021,7 @@ Expected Result:
 ##### AC-F029-004: Arcの競合・温度・出力待機の統合
 
 Preconditions:
-FirmaLifeと全対象金属を有効にしてArcの27配合と全8modeを用意し、共有添加材を使う複数主入力、材料不足、余剰添加材、出力満杯、異温度出力という試験状態を用意する。
+全対象金属を有効にしてArcの27配合と全8modeを用意し、共有添加材を使う複数主入力、材料不足、余剰添加材、出力満杯、異温度出力という試験状態を用意する。
 
 Action:
 全351組の候補照合、レシピ登録順・添加材搬入順の変更、Blueprint交換、並列加工、出力欄の開放、チャンク再読込を実施する。
@@ -2044,7 +2044,7 @@ Coke Ovenは6,000ticksで最大4原料を処理してCoke4個とCreosote2,000mB�
 
 #### Description
 
-Immersive EngineeringおよびImmersive Geologyのアイテムへ、TFCのsizeとweightを適用する。対象版のItem Registryに存在する`immersiveengineering`および`immersivegeology`名前空間の全アイテムを、BlockItemを含めて対象とする。素材、鉱石、中間生成物、工具、武器、防具、部品、金型、容器、建材、機械ブロックを含み、Creative専用品、製作レシピのない品、スタック上限1の品という理由だけでは除外しない。IGの対応版と導入条件はF-032に従う。 F-032の完了後に実装し、検証構成はF-032で定義するFirmaLife導入済みに限定する。
+Immersive EngineeringおよびImmersive Geologyのアイテムへ、TFCのsizeとweightを適用する。対象版のItem Registryに存在する`immersiveengineering`および`immersivegeology`名前空間の全アイテムを、BlockItemを含めて対象とする。素材、鉱石、中間生成物、工具、武器、防具、部品、金型、容器、建材、機械ブロックを含み、Creative専用品、製作レシピのない品、スタック上限1の品という理由だけでは除外しない。IGの対応版と導入条件はF-032に従う。 F-032の完了後に実装し。
 
 各対象は、TFIEによる明示分類、採用値と一致する既存定義の継承、理由を記録した特殊例外のいずれか一つへ割り当てる。既存定義を継承する場合も、対象ID、適用元、採用するsize・weightを分類表へ記録する。TFCの既定値が返ることだけを分類済みの根拠としない。未分類、矛盾する重複分類、理由のない例外を残さない。
 
@@ -2058,14 +2058,14 @@ Immersive EngineeringおよびImmersive Geologyのアイテムへ、TFCのsize�
 
 対象件数は採用したIE・IG版の実登録集合から確定する。今後のMinecraft 1.21.1対応版で追加されたアイテムも対象に含め、分類漏れを検出する。参照Modの件数をTFIEの期待件数へ転用しない。
 
-分類方式は[Powered TFCの分類タグ](https://github.com/lau-mods/powered-TFC/tree/eab995f4030d0f83ef57060c8ba4098010c27edc/src/main/resources/data/poweredtfc/tags/item/item_size)と[全数検証](https://github.com/lau-mods/powered-TFC/blob/eab995f4030d0f83ef57060c8ba4098010c27edc/src/main/java/net/claustra01/poweredtfc/gametest/ItemSizeGameTests.java)、金属形状の値は[TFCM v2.2.1のMetalForm](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/common/metal/MetalForm.java)、個別分類は[IaFTFCのTfcCompatData](https://github.com/lau-mods/IaFTFC/blob/c6bee8e29734515379e788620e6ec91401f71204/src/main/java/net/claustra01/iaftfc/datagen/TfcCompatData.java)を参照する。実効値の取得順は[TFC v4.2.16のItemSizeManager](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/component/size/ItemSizeManager.java)に従う。
+分類方式は[Powered TFCの分類タグ](https://github.com/lau-mods/powered-TFC/tree/eab995f4030d0f83ef57060c8ba4098010c27edc/src/main/resources/data/poweredtfc/tags/item/item_size)と[全数検証](https://github.com/lau-mods/powered-TFC/blob/eab995f4030d0f83ef57060c8ba4098010c27edc/src/main/java/net/claustra01/poweredtfc/gametest/ItemSizeGameTests.java)、金属形状の値は[TFCM v2.2.1のMetalForm](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/common/metal/MetalForm.java)、個別分類は[IaFTFCのTfcCompatData](https://github.com/lau-mods/IaFTFC/blob/c6bee8e29734515379e788620e6ec91401f71204/src/main/java/net/claustra01/iaftfc/datagen/TfcCompatData.java)を参照する。実効値の取得順は[TFC v4.2.17のItemSizeManager](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/common/component/size/ItemSizeManager.java)に従う。
 
 #### Acceptance Criteria
 
 ##### AC-F030-001: 全登録アイテムの分類
 
 Preconditions:
-F-032の完了後に作業を始める。FirmaLifeを導入した必須構成と、それに基準IGを追加した構成を用意する。対象版のItem Registryと、採用値・継承元・特殊例外を記録した分類表を用意する。
+F-032の完了後に作業を始める。必須構成と、それに基準IGを追加した構成を用意する。対象版のItem Registryと、採用値・継承元・特殊例外を記録した分類表を用意する。
 
 Action:
 対象名前空間の全ItemをBlockItemも含めて列挙し、分類表と実効定義を照合する。
@@ -2121,7 +2121,7 @@ TFCの重量・サイズ表示が実効値と一致し、未解決翻訳キー�
 
 #### Description
 
-IGの既存液体金属精錬とFoundry鋳造を、TFC・TFCM・FirmaLifeの既存金属流体および形状別金属量へ接続する。Ingot1個相当を100mBとする。適用するIG版、鉱石処理の採否、合金配合はF-032に従う。F-032の完了後に作業を始める。F-031の実装完了をF-032の完了条件には含めない。検証構成はF-032で定義するFirmaLife導入済みに限定する。
+IGの既存液体金属精錬とFoundry鋳造を、TFC・TFCM・FirmaLifeの既存金属流体および形状別金属量へ接続する。Ingot1個相当を100mBとする。適用するIG版、鉱石処理の採否、合金配合はF-032に従う。F-032の完了後に作業を始める。F-031の実装完了をF-032の完了条件には含めない。
 
 対象は、IGに既存の精錬・鋳造経路があり、対応先の金属・流体・出力形状が存在するものとする。TFC既存形状、FirmaLife固有金属の既存形状、TFCM追加金属・追加形状の標準出力は詳細仕様第6章の提供元を維持する。TFC/TFCM体系に対応しないIG固有金属は、IGの液体金属を用いて144mBから100mBにレシピを上書きする。
 
@@ -2253,7 +2253,7 @@ IG連携機能の各FeatureのDescriptionに担当する詳細仕様を収録す
 
 F-032を連携基盤として先に完成させ、F-030とF-031はその完了後に実装する。F-032では担当範囲のみを受入検証し、F-030の重量・サイズおよびF-031の液体精錬・鋳造・Foundry合金の実処理と表示は各FeatureのACで検証する。F-032の完了条件に両Featureの完成を含めない。
 
-F-030〜F-032の全GameTest・E2EおよびDataGen検証はFirmaLife 3.0.16導入済みの構成でのみ実施する。IGの有無と対象素材の無効化は各ACに従って区別する。これは検証構成の限定であり、FirmaLifeのOptional依存宣言およびF-029以前の未導入時の既存仕様・検証条件は変更しない。
+F-030〜F-032では各ACに従い、IGの有無と対象素材の有効・無効を切り替えて検証する。
 
 IGとの接続は本書で指定した範囲に限定する。基準版はMinecraft 1.21.1・NeoForge向けの[Immersive Geology v0.9.1-b5526 Release](https://www.curseforge.com/minecraft/mc-mods/immersive-geology/files/9664029)とし、今後公開されるMinecraft 1.21.1対応IGも保守対象とする。実装・検証では使用した配布版とソースrefを記録し、未公開・未検証の将来版を検証済みとして扱わない。
 
@@ -2287,7 +2287,7 @@ IG合金のうち既存TFIEに対応配合があるものは、詳細仕様第9�
 | Hastelloy | `tfc:metal/nickel`7、`firmalife:metal/chromium`3、`tfcm:metal/molybdenum`2、`tfc:metal/wrought_iron`1、`tfcm:metal/tungsten`1 | `tfcm:metal/hastelloy`14 |
 | Stainless Steel | `tfc:metal/steel`5、`firmalife:metal/chromium`2、`tfc:metal/nickel`1 | `firmalife:metal/stainless_steel`8 |
 
-Stainless SteelはTFIEの既存固定配合表にないため、[FirmaLife v3.0.16の合金範囲](https://github.com/eerussianguy/firmalife/blob/v3.0.16/src/generated/resources/data/firmalife/recipe/alloy/stainless_steel.json)に従い、本Featureの固定配合としてSteel62.5%・Chromium25%・Nickel12.5%を採用する。これはFirmaLifeの許容範囲から採用する値であり、上流の固定配合を引用するものではない。この定義と同じ比率でTFIEのArc合金へStainless Steelレシピを追加する。正規Recipe IDは`tfie:arcfurnace/alloy/stainless_steel`、主入力はSteel Ingot5個、添加材はChromium Ingot2個とNickel Ingot1個、出力は`firmalife:metal/ingot/stainless_steel`8個、Blueprint modeは2、費用は204,800FE・400ticksとする。副産物は発生しない。IGの有無にかかわらずFirmaLife導入時だけ有効とし、素材の有効条件も適用する。
+Stainless SteelはTFIEの既存固定配合表にないため、[FirmaLife v3.0.16の合金範囲](https://github.com/eerussianguy/firmalife/blob/v3.0.16/src/generated/resources/data/firmalife/recipe/alloy/stainless_steel.json)に従い、本Featureの固定配合としてSteel62.5%・Chromium25%・Nickel12.5%を採用する。これはFirmaLifeの許容範囲から採用する値であり、上流の固定配合を引用するものではない。この定義と同じ比率でTFIEのArc合金へStainless Steelレシピを追加する。正規Recipe IDは`tfie:arcfurnace/alloy/stainless_steel`、主入力はSteel Ingot5個、添加材はChromium Ingot2個とNickel Ingot1個、出力は`firmalife:metal/ingot/stainless_steel`8個、Blueprint modeは2、費用は204,800FE・400ticksとする。副産物は発生しない。IGの有無にかかわらず素材の有効条件を適用する。
 
 上記以外のIG合金でも、既存TFIEの対応配合を優先する。対応配合がないものは、TFCMまたは既存の素材提供元に採用済みの合金定義がある場合、その条件へ整合させる。対応する既存定義がないIG固有合金は既存IGの処理を維持し、TFIEに新しい合金・流体・製法を追加しない。
 
@@ -2301,7 +2301,7 @@ IGのマルチブロックに含まれる構造用金属Storage BlockとそのSl
 
 素材無効化やOptional Mod不在では、該当する変更済み連携だけを省略し、IDと理由を記録する。禁止した元レシピを救済経路として有効化しない。上位データパックの有効値を新規処理へ反映し、同じ経路を上書きと追加の両方で登録しない。専用サーバー、保存、同期、再読込にはF-028の共通条件を適用する。
 
-JEI、IE Manual、TFC Field GuideおよびIG構造の材料表示を、実際に有効なレシピと構造へ合わせる。FirmaLife導入済みのIGなし・IGあり・対象素材無効化構成を区別して受入検証する。375 Metal Press、36 Pellet、Stainless Steel追加後の27 Arc配合（合金26件とSteel1件）等はTFIE正規集合として照合し、IGの後段精錬や専用設備レシピを含む総数へ流用しない。F-030・F-031の追加集合は各FeatureのACで別に全数照合する。
+JEI、IE Manual、TFC Field GuideおよびIG構造の材料表示を、実際に有効なレシピと構造へ合わせる。IGなし・IGあり・対象素材無効化構成を区別して受入検証する。375 Metal Press、36 Pellet、Stainless Steel追加後の27 Arc配合（合金26件とSteel1件）等はTFIE正規集合として照合し、IGの後段精錬や専用設備レシピを含む総数へ流用しない。F-030・F-031の追加集合は各FeatureのACで別に全数照合する。
 
 #### Acceptance Criteria
 
@@ -2580,15 +2580,15 @@ TFIEのバージョンは`0.1.0`、Mod IDとデータ名前空間は`tfie`とす
 
 | 構成要素 | Mod ID | 基準版 | 依存関係と動作 |
 |---|---|---|---|
-| NeoForge | `neoforge` | 21.1.267 | 必須のローダーとする。 |
-| TerraFirmaCraft | `tfc` | 4.2.16 | Required依存とする。 |
+| NeoForge | `neoforge` | 21.1.269 | 必須のローダーとする。 |
+| TerraFirmaCraft | `tfc` | 4.2.17 | Required依存とする。 |
 | Immersive Engineering | `immersiveengineering` | 1.21.1-12.4.2-194 | Required依存とする。 |
-| TFC Metallum Overhaul | `tfcm` | 2.6.8 | Required依存へ追加する。 |
+| TFC Metallum Overhaul | `tfcm` | 2.7.1 | Required依存へ追加する。 |
 | Patchouli | `patchouli` | 1.21.1-93-NEOFORGE | TFC系の必須構成として扱う。 |
 | Advanced TFC Tech Unofficial | `advancedtfctech` | 3.3 | Optional依存とし、導入時だけGrist MillとPower Loomの連携を有効にする。 |
-| FirmaLife | `firmalife` | 3.0.16 | Optional依存とし、導入時だけ対応素材とレシピを有効にする。 |
-| ArborFirmaCraft | `afc` | 2.1.3 | 依存宣言を削除し、製材の条件付き互換だけを提供する。 |
-| TFC Overdims | `tfcoverdims` | 0.1.5 Beta | 依存宣言を追加せず、CrimsonとWarpedの条件付き製材を提供する。 |
+| FirmaLife | `firmalife` | 3.0.16 | Required依存とする。 |
+| ArborFirmaCraft | `afc` | 2.1.4 | 依存宣言を削除し、製材の条件付き互換だけを提供する。 |
+| TFC Overdims | `tfcoverdims` | 0.2.0 Beta | 依存宣言を追加せず、CrimsonとWarpedの条件付き製材を提供する。 |
 | Beneath | `beneath` | 対応対象に含めない。 | TFIEが提供するBeneath木材の製材経路を含めない。 |
 
 ArborFirmaCraftとTFC Overdimsは、本番用ビルドの依存、Modメタデータの必須・任意依存、配布ページの依存宣言のいずれにも含めない。対応レシピの読込時だけModの存在と参照アイテムの存在を確認する。どちらも未導入でTFIEが起動することを要求する。
@@ -2597,7 +2597,7 @@ ArborFirmaCraftとTFC Overdimsは、本番用ビルドの依存、Modメタデ�
 
 必須Modの不足は依存関係エラーとして明示する。Optional Mod不在と、TFCMで金属・鉱石を無効化した場合は、その対象を参照する連携だけを読込対象から除外する。欠落した処理をTFIE側の代替レシピで補完しない。
 
-基準版の出典は[NeoForge Maven](https://maven.neoforged.net/releases/net/neoforged/neoforge/)、[TFC](https://www.curseforge.com/minecraft/mc-mods/terrafirmacraft/files/all)、[IE](https://www.curseforge.com/minecraft/mc-mods/immersive-engineering/files/all)、TFCM 2.6.8（`../tfcm`）、[Patchouli](https://www.curseforge.com/minecraft/mc-mods/patchouli)、[Advanced TFC Tech Unofficial](https://www.curseforge.com/minecraft/mc-mods/advanced-tfc-tech-unofficial)、[FirmaLife](https://www.curseforge.com/minecraft/mc-mods/firmalife/files/all)、[ArborFirmaCraft](https://www.curseforge.com/minecraft/mc-mods/arborfirmacraft/files/all)、[TFC Overdims](https://www.curseforge.com/minecraft/mc-mods/tfc-overdims/files/9719778)である。条件付き読込は[NeoForge 1.21.1の条件機構](https://docs.neoforged.net/docs/1.21.1/resources/server/conditions/)を使用する。
+基準版の出典は[NeoForge Maven](https://maven.neoforged.net/releases/net/neoforged/neoforge/)、[TFC](https://www.curseforge.com/minecraft/mc-mods/terrafirmacraft/files/all)、[IE](https://www.curseforge.com/minecraft/mc-mods/immersive-engineering/files/all)、TFCM 2.7.1（`../tfcm`）、[Patchouli](https://www.curseforge.com/minecraft/mc-mods/patchouli)、[Advanced TFC Tech Unofficial](https://www.curseforge.com/minecraft/mc-mods/advanced-tfc-tech-unofficial)、[FirmaLife](https://www.curseforge.com/minecraft/mc-mods/firmalife/files/all)、[ArborFirmaCraft](https://www.curseforge.com/minecraft/mc-mods/arborfirmacraft/files/all)、[TFC Overdims](https://www.curseforge.com/minecraft/mc-mods/tfc-overdims/files/10140066)である。条件付き読込は[NeoForge 1.21.1の条件機構](https://docs.neoforged.net/docs/1.21.1/resources/server/conditions/)を使用する。
 
 ### 3. 用語と共通条件
 
@@ -2768,11 +2768,11 @@ TFCMの追加金属は次の54種である。各金属は設定で有効な場�
 
 TFCMは上表とは別に中間素材 `tfcm:metal/ingot/high_carbon_tungsten_steel` を登録する。このアイテムは `tungsten_steel` が有効な場合に存在するIngot専用素材であり、上表の54種やMetal Pressの対応集合へ加えない。
 
-FirmaLife導入時には `chromium` と `stainless_steel` を追加する。基準融点はそれぞれ1,250℃と1,540℃、基準鍛造tierはともに4とする。
+FirmaLifeから `chromium` と `stainless_steel` を追加する。基準融点はそれぞれ1,250℃と1,540℃、基準鍛造tierはともに4とする。
 
-形状を持つ対応集合は、TFC 19種、TFCM 54種、FirmaLife 2種の最大75種となる。TFCMの全金属を有効にし、FirmaLifeを導入した構成では、Metal Pressの5形状について最大375レシピとなる。未登録の将来金属はこの集合へ自動追加せず、TFIEの更新で個別に対応表へ加える。
+形状を持つ対応集合は、TFC 19種、TFCM 54種、FirmaLife 2種の最大75種となる。TFCMの全金属を有効にした構成では、Metal Pressの5形状について最大375レシピとなる。未登録の将来金属はこの集合へ自動追加せず、TFIEの更新で個別に対応表へ加える。
 
-根拠は[TFCの金属とPartType](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/util/Metal.java)、[TFCMのTFC・FirmaLife金属対応表](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/common/metal/TfcMetal.java)、[TFCM追加金属54種](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/common/metal/Metal.java)、[形状の登録](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/registry/TFCMItems.java)である。
+根拠は[TFCの金属とPartType](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/util/Metal.java)、[TFCMのTFC・FirmaLife金属対応表](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/common/metal/TfcMetal.java)、[TFCM追加金属54種](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/common/metal/Metal.java)、[形状の登録](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/registry/TFCMItems.java)である。
 
 #### アイテムIDと材料タグ
 
@@ -2824,9 +2824,9 @@ TFCMのBlockは100 mBであり、Ingot 9個分の圧縮Blockとして扱わな�
 
 `tfcm-common.toml` の `disabledMetals` に指定した追加金属、および `disabledOres` に指定した鉱石系列を参照するTFIEレシピは読み込まない。TFCMが登録自体を除外したアイテムへの直接参照で読込を失敗させず、Mod導入状態、該当する金属・鉱石の有効状態、参照アイテムの存在を確認する。
 
-合金ではすべての入力金属と出力金属の有効性を要求する。Pellet製錬では鉱石系列と回収金属の双方を要求する。FirmaLifeのChromium・Stainless Steel、Chromite、およびChromiumを材料とする採用レシピにはFirmaLife導入条件を付ける。無効化した対象・レシピ・理由をログへ記録し、他の金属や別機械による代替レシピを追加しない。mode番号を詰め直さず、残る配合の固定番号を維持する。
+合金ではすべての入力金属と出力金属の有効性を要求する。Pellet製錬では鉱石系列と回収金属の双方を要求する。無効化した対象・レシピ・理由をログへ記録し、他の金属や別機械による代替レシピを追加しない。mode番号を詰め直さず、残る配合の固定番号を維持する。
 
-TFCMの無効化設定はゲーム再起動時に登録内容へ反映される。存在する設定条件のIDは `tfcm:metal_enabled` と `tfcm:ore_enabled` であり、FirmaLife導入条件は `neoforge:mod_loaded` の `modid: firmalife` とする。根拠は[TFCMConfig](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/config/TFCMConfig.java)、[TFCMItems](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/registry/TFCMItems.java)、[ContentConditions](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/datagen/ContentConditions.java)である。
+TFCMの無効化設定はゲーム再起動時に登録内容へ反映される。存在する設定条件のIDは `tfcm:metal_enabled` と `tfcm:ore_enabled` とする。根拠は[TFCMConfig](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/config/TFCMConfig.java)、[TFCMItems](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/registry/TFCMItems.java)、[ContentConditions](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/datagen/ContentConditions.java)である。
 
 ### 7. Metal Press
 
@@ -2907,9 +2907,9 @@ PelletはTFCMの鉱石加工物であり、1個が回収金属100 mBに相当す
 
 Cinnabar、Cryolite、Graphite、Sulfurには金属回収流体がなく、Pelletが存在しない。これらの系列にTFIEがPelletや製錬レシピを新設しない。Boraxは非金属鉱石としての加工属性を持つが、回収金属Boronが定義されているため上表に含める。
 
-TFCM 2.6.8ではCreate導入時にPowder 20個（各5 mB）をPellet 1個（100 mB）へ圧縮できる。TFIEはこの圧縮を変更せず、逆変換も追加しない。TFIEが許可するArcの鉱石製錬入力はPelletだけとし、Powder、Chunks、Dirty Dust、Raw Ore、原鉱石、金属DustからのArc製錬を設けない。TFCM自身のTFC HeatingによるPowder・Pelletの加熱溶融は維持する。
+TFCM 2.7.1ではCreate導入時にPowder 20個（各5 mB）をPellet 1個（100 mB）へ圧縮できる。TFIEはこの圧縮を変更せず、逆変換も追加しない。TFIEが許可するArcの鉱石製錬入力はPelletだけとし、Powder、Chunks、Dirty Dust、Raw Ore、原鉱石、金属DustからのArc製錬を設けない。TFCM自身のTFC HeatingによるPowder・Pelletの加熱溶融は維持する。
 
-TFCM 2.6.8の`ProcessingSeries`と`ProcessingDataProvider`を基準とする。
+TFCM 2.7.1の`ProcessingSeries`と`ProcessingDataProvider`を基準とする。
 
 ### 9. Arc Furnaceの加工
 
@@ -2952,7 +2952,7 @@ TFIE標準の鉱石製錬の入力はPelletだけとする。IGの化学処理�
 | Tough Alloy | 1 | Ferroboron 1個 | Lithium 1個 | 2 | 51,200 | 100 |
 | Zircaloy | 1 | Zirconium 7個 | Tin 1個 | 8 | 204,800 | 400 |
 
-金属合金は24種類、Andesite Alloyは2経路とする。HastelloyとStainless SteelはFirmaLifeのChromiumを使用するため、FirmaLife導入時だけ有効にする。各配合に追加のFlux、炭素材、Slag、確率副産物を設けない。
+金属合金は24種類、Andesite Alloyは2経路とする。HastelloyとStainless SteelはFirmaLifeのChromiumを使用する。各配合に追加のFlux、炭素材、Slag、確率副産物を設けない。
 
 Andesite AlloyはLoose Andesite 1個とZincまたはTin Nugget 1個からIngot 1個を生成する。Tungsten Steel、Netherite、Signalum等について、上表にない合金製法をTFIEから追加しない。
 
@@ -3036,7 +3036,7 @@ modeは機械全体へ適用するが、配合の照合は主入力枠ごとに�
 
 新規処理の成立判定では、開始済み処理が予約した主入力と添加材の数量を在庫から控除する。複数の主入力枠が同じ添加材を使用する場合にも、同じ数量を二重に予約しない。
 
-FirmaLife導入・全金属有効時の27配合の全351組のうち、主入力が共通するのは19組となる。添加材が4枠に収まる16組はCopper 10組、Wrought Iron 3組、Gold・Steel・Loose Andesite各1組である。残る3組はHigh Speed SteelとWeak Steel、High Speed SteelとStainless Steel、Weak Blue SteelとWeak Red Steelであり、添加材が4枠を超える。上表は19組すべてを別modeへ分離する。同一mode・同一主入力へ複数候補を置く組合せも0件となる。データパックによってこの一意性が崩れた場合は、登録順で選ばず、不整合のある主入力の新規処理を停止して理由を表示する。
+全金属有効時の27配合の全351組のうち、主入力が共通するのは19組となる。添加材が4枠に収まる16組はCopper 10組、Wrought Iron 3組、Gold・Steel・Loose Andesite各1組である。残る3組はHigh Speed SteelとWeak Steel、High Speed SteelとStainless Steel、Weak Blue SteelとWeak Red Steelであり、添加材が4枠を超える。上表は19組すべてを別modeへ分離する。同一mode・同一主入力へ複数候補を置く組合せも0件となる。データパックによってこの一意性が崩れた場合は、登録順で選ばず、不整合のある主入力の新規処理を停止して理由を表示する。
 
 Copperを主入力とする5配合は、任意の2配合の添加材を4枠以内へ同居させると双方が成立する。このため、主入力割当を維持したまま分離するには最低5modeを要する。採用した8modeはこの条件を満たし、mode 6〜8を未割当として保持する。
 
@@ -3059,7 +3059,7 @@ IE標準のArc JSONには非消費Blueprint入力の概念がないため、通�
 
 両設備を通常プレイで製作・形成・運用する。受け入れる製錬材料は、Hematite、Magnetite、LimoniteのPelletとCast Iron Ingotの4種類とする。各1個から`tfc:raw_iron_bloom`1個を生成し、SlagやPig Ironを出力しない。Cast Iron Ingotの入力IDは`tfc:metal/ingot/cast_iron`、Recipe IDは`tfie:blastfurnace/cast_iron`とする。Pelletの入力IDはPellet全系列表に示す。Pelletの正規Recipe IDは`tfie:blastfurnace/pellet/hematite`、`tfie:blastfurnace/pellet/magnetite`、`tfie:blastfurnace/pellet/limonite`とする。
 
-Raw Iron Bloomは1個100mB、基準融点1,535℃とする。Raw Iron BloomからRefined Iron Bloom、続いてWrought Iron Ingotへ至るTFC金床加工を維持する。PelletをArcへ入れた場合のCast Iron出力と区別する。[Raw Iron Bloomの金属量と融点](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/generated/resources/data/tfc/recipe/heating/raw_iron_bloom.json)、[Refined Iron Bloom](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/generated/resources/data/tfc/recipe/anvil/refined_iron_bloom.json)、[Wrought Iron](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/generated/resources/data/tfc/recipe/anvil/metal/ingot/wrought_iron.json)
+Raw Iron Bloomは1個100mB、基準融点1,535℃とする。Raw Iron BloomからRefined Iron Bloom、続いてWrought Iron Ingotへ至るTFC金床加工を維持する。PelletをArcへ入れた場合のCast Iron出力と区別する。[Raw Iron Bloomの金属量と融点](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/generated/resources/data/tfc/recipe/heating/raw_iron_bloom.json)、[Refined Iron Bloom](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/generated/resources/data/tfc/recipe/anvil/refined_iron_bloom.json)、[Wrought Iron](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/generated/resources/data/tfc/recipe/anvil/metal/ingot/wrought_iron.json)
 
 基礎時間はPelletが1個当たり1,200ticks、Cast Iron Ingotがその1/4の300ticksとする。Improved Blast Furnaceの予熱器による加速と、IEの通常の搬入出・進行規則を維持する。通常高炉の1,200ticksを改良高炉でも必ず同じ実経過時間とする制約は設けない。
 
@@ -3114,7 +3114,7 @@ Coke Block、Charcoal Blockおよびその他の燃料をIE高炉へ追加しな
 
 各HeadはIEのドリルへ装着し、掘削面と命中位置から採掘範囲を決める。奇数幅は対象位置を中心に配置し、2×2の偶数幅は命中した面内の位置で範囲をずらす。追加掘削の候補は、空気でなく、プレイヤーが採取可能で、IEドリルの有効対象であり、主対象の破壊進捗の0.4倍以上の破壊進捗を持つブロックに限定する。
 
-既存5種の性能の根拠は[IE DrillheadItem](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/main/java/blusunrize/immersiveengineering/common/items/DrillheadItem.java)、[TFIEDrillHeadItem](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/java/net/claustra01/tfie/common/TFIEDrillHeadItem.java)、[TFCTiers](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/TFCTiers.java)である。追加4種の速度・攻撃値・範囲はTFIE 0.1.0の採用値であり、耐久だけを[TFCM ToolMetal](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/common/tool/ToolMetal.java)の通常工具耐久の5倍とする。
+既存5種の性能の根拠は[IE DrillheadItem](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/main/java/blusunrize/immersiveengineering/common/items/DrillheadItem.java)、[TFIEDrillHeadItem](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/java/net/claustra01/tfie/common/TFIEDrillHeadItem.java)、[TFCTiers](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/common/TFCTiers.java)である。追加4種の速度・攻撃値・範囲はTFIE 0.1.0の採用値であり、耐久だけを[TFCM ToolMetal](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/common/tool/ToolMetal.java)の通常工具耐久の5倍とする。
 
 #### 金床製法
 
@@ -3215,7 +3215,7 @@ TFIE独自の溶接レシピは追加しない。Double IngotやDouble Sheetの�
 
 完成には、すべての加工規則と加工位置の目標が同時に成立する必要がある。TFC標準の目標位置はワールドのSeedと出力アイテムIDから決まり、40〜113の範囲となる。許容誤差はTFC設定`anvilAcceptableWorkRange`に従い、既定値0では目標位置との一致を要求する。加工位置が0未満または150を超えると入力を破壊する。未加工の位置0で最初に負方向の操作を行った場合だけは、その操作を無視して直ちに材料を破壊することを防ぐ。
 
-根拠は[ForgeStep](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/component/forge/ForgeStep.java)、[ForgeRule](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/component/forge/ForgeRule.java)、[AnvilRecipe](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/recipes/AnvilRecipe.java)、[AnvilBlockEntity](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/blockentities/AnvilBlockEntity.java)である。
+根拠は[ForgeStep](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/common/component/forge/ForgeStep.java)、[ForgeRule](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/common/component/forge/ForgeRule.java)、[AnvilRecipe](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/common/recipes/AnvilRecipe.java)、[AnvilBlockEntity](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/common/blockentities/AnvilBlockEntity.java)である。
 
 #### 金床加工の温度
 
@@ -3223,7 +3223,7 @@ TFIE独自の溶接レシピは追加しない。Double IngotやDouble Sheetの�
 
 完成品にもHeatがある場合、TFCの`setTemperatureIfWarmer`により入力温度を引き継ぐ。完成品が既にそれ以上の温度を持つ場合は下げず、完成品にHeatがなければこの転記を行わない。
 
-根拠は[温度条件](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/component/heat/IHeatView.java)と[金床の操作・熱の引継ぎ](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/blockentities/AnvilBlockEntity.java)である。
+根拠は[温度条件](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/common/component/heat/IHeatView.java)と[金床の操作・熱の引継ぎ](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/common/blockentities/AnvilBlockEntity.java)である。
 
 #### 鍛造品質
 
@@ -3245,7 +3245,7 @@ TFCの既定設定における品質と補正値は次のとおりとする。�
 
 本節ではFaraday防具4件だけに新しい品質評価を適用する。ほかの5件と本書で定義するDrill Head製法の`apply_bonus`は`false`とする。`false`は完成時の新しい品質評価を行わないことを意味し、別の出力処理が既存Componentを明示的に複製する場合まで一律に削除する指定ではない。工具部品から組立品への品質の継承には、TFCの`tfc:copy_forging_bonus`などの明示的な転記が必要となる。IE Drillに装着したHeadの品質が、Drill本体の採掘速度や独自の耐久処理へ自動的に反映されるという仕様は設けない。TFCの遠隔加工処理から新たな品質評価を行う対応も追加しない。
 
-根拠は[ForgingBonus](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/component/forge/ForgingBonus.java)、[ForgingBonusComponent](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/component/forge/ForgingBonusComponent.java)、[TFCサーバー設定](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/config/ServerConfig.java)、[採掘と攻撃の補正](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/ForgeEventHandler.java)、[耐久処理](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/mixin/ItemStackMixin.java)、[品質の転記](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/recipes/outputs/CopyForgingBonusModifier.java)である。
+根拠は[ForgingBonus](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/common/component/forge/ForgingBonus.java)、[ForgingBonusComponent](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/common/component/forge/ForgingBonusComponent.java)、[TFCサーバー設定](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/config/ServerConfig.java)、[採掘と攻撃の補正](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/ForgeEventHandler.java)、[耐久処理](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/mixin/ItemStackMixin.java)、[品質の転記](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/common/recipes/outputs/CopyForgingBonusModifier.java)である。
 
 #### High Carbon SteelのSlag副産物
 
@@ -3255,7 +3255,7 @@ TFC既存レシピ`tfc:anvil/metal/ingot/high_carbon_steel`が、プレイヤー
 
 対象はPig IronからHigh Carbon Steelへの工程だけとする。High Carbon SteelからSteelへの精製、高炭素Black Steel・Blue Steel・Red Steelの加工、機械・遠隔処理による金床加工へ対象を拡張しない。Arc FurnaceのWrought IronからSteelへの配合に含まれるSlagは、本項とは別に定義した機械出力として維持する。
 
-この挙動は[Crossoverの金床副産物処理](https://github.com/NMagpie/TFC-IE-Crossover/blob/41eb5d40bdd9e97152cd400decce4c04f746b902/src/main/java/com/nmagpie/tfc_ie_addon/mixin/AnvilBlockEntityMixin.java)を、[現行TFCレシピID](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/generated/resources/data/tfc/recipe/anvil/metal/ingot/high_carbon_steel.json)へ対応させる仕様である。Crossoverが参照する旧ID`tfc:anvil/high_carbon_steel_ingot`のまま判定しない。
+この挙動は[Crossoverの金床副産物処理](https://github.com/NMagpie/TFC-IE-Crossover/blob/41eb5d40bdd9e97152cd400decce4c04f746b902/src/main/java/com/nmagpie/tfc_ie_addon/mixin/AnvilBlockEntityMixin.java)を、[現行TFCレシピID](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/generated/resources/data/tfc/recipe/anvil/metal/ingot/high_carbon_steel.json)へ対応させる仕様である。Crossoverが参照する旧ID`tfc:anvil/high_carbon_steel_ingot`のまま判定しない。
 
 ### 15. 一般クラフト
 
@@ -3353,7 +3353,7 @@ TFCがMinecraft Bucketの通常クラフトを無効化する状態は維持す�
 
 TFIE独自のSpecial Bullet Blueprintクラフトは追加しない。出荷しない旧追加レシピIDは`tfie:crafting/blueprint_special_bullet`、`tfie:crafting/chemthrower_tfc`、`tfie:crafting/jerrycan_tfc`とする。Special Bullet Blueprintに関係するIE自身の入手手段を、この不追加指定を理由に削除しない。
 
-固定Bucketの条件は上表のIE各レシピ、通常クラフトの無効化は[TFCのBucketレシピ](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/generated/resources/data/minecraft/recipe/bucket.json)、旧追加レシピの識別は[Special Bullet Blueprint](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/crafting/blueprint_special_bullet.json)、[Chemthrower](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/crafting/chemthrower_tfc.json)、[Jerrycan](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/crafting/jerrycan_tfc.json)を根拠とする。
+固定Bucketの条件は上表のIE各レシピ、通常クラフトの無効化は[TFCのBucketレシピ](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/generated/resources/data/minecraft/recipe/bucket.json)、旧追加レシピの識別は[Special Bullet Blueprint](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/crafting/blueprint_special_bullet.json)、[Chemthrower](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/crafting/chemthrower_tfc.json)、[Jerrycan](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/crafting/jerrycan_tfc.json)を根拠とする。
 
 #### FirmaLifeのErsatz Leather
 
@@ -3361,7 +3361,7 @@ TFIE独自のSpecial Bullet Blueprintクラフトは追加しない。出荷し�
 |---|---|---|---|
 | [tfie:crafting/ersatz_leather_firmalife](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/crafting/ersatz_leather_firmalife.json) | `["fff","fcf","fff"]` | `c`=`firmalife:food/raw_honey` ×1、`f`=`#c:fabric_hemp` ×8 | `immersiveengineering:ersatz_leather` ×8 |
 
-この1件はMod ID`firmalife`の導入時だけ読み込む。Raw Honeyの入力は固定アイテム`firmalife:food/raw_honey`であり、Honey Fluidを使うレシピではない。FirmaLife未導入時には参照先が存在しないレシピを残さず、TFIEによる代替材料の配合も追加しない。`#c:fabric_hemp`には後述のTFC Burlap Clothを含める。
+Raw Honeyの入力は固定アイテム`firmalife:food/raw_honey`であり、Honey Fluidを使うレシピではない。`#c:fabric_hemp`には後述のTFC Burlap Clothを含める。
 
 #### 布と繊維の共通タグ
 
@@ -3533,7 +3533,7 @@ TFIE 0.1.0はIE Sawmillへ、TFCの20樹種、ArborFirmaCraftの14樹種、TFC O
 | TFC Overdims | `tfcoverdims` とする。 | `crimson`、`warped` とする。 | 2 | 8 |
 | 合計 | 上記3名前空間を使用する。 | 上記36種を対象とする。 | 36 | 144 |
 
-`N` と `S` は同じ行から組み合わせる。例えばOakでは `N=tfc`、`S=oak`、Heveaでは `N=afc`、`S=hevea`、Crimsonでは `N=tfcoverdims`、`S=crimson` とする。TFCとAFCの136件は、旧TFIEの全製材JSONの入力・出力・副産物・FEと照合した集合である。Overdimsの8件は、以下の同じ数量と処理構造で追加する。[旧TFIEのTFC製材](https://github.com/lau-mods/TFIE/tree/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/sawmill)、[Overdimsの木材定義](https://github.com/lau-mods/TFC-Overdims/blob/d01a4b088802a7dcac9f81b5d601ecf07a15ac62/src/main/java/net/claustra01/tfcoverdims/common/wood/OverdimsWood.java)
+`N` と `S` は同じ行から組み合わせる。例えばOakでは `N=tfc`、`S=oak`、Heveaでは `N=afc`、`S=hevea`、Crimsonでは `N=tfcoverdims`、`S=crimson` とする。TFCとAFCの136件は、旧TFIEの全製材JSONの入力・出力・副産物・FEと照合した集合である。Overdimsの8件は、以下の同じ数量と処理構造で追加する。[旧TFIEのTFC製材](https://github.com/lau-mods/TFIE/tree/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/sawmill)、[Overdimsの木材定義](https://github.com/lau-mods/TFC-Overdims/blob/v0.2.0/src/main/java/net/claustra01/tfcoverdims/common/wood/OverdimsWood.java)
 
 #### 製材する形状とレシピID
 
@@ -3552,9 +3552,9 @@ TFIE 0.1.0はIE Sawmillへ、TFCの20樹種、ArborFirmaCraftの14樹種、TFC O
 
 Wood Dustは出力タグ `#c:dusts/wood` からIEのTagOutput処理で解決する1個とする。基準IEのタグに属するアイテムは `immersiveengineering:dust_wood` である。原木の2個分のDustは、剥皮時の1個と切断時の1個を別々の副産物欄へ定義する。剥皮済み原木に剥皮時のDustを再付与しない。[TFC Log](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/sawmill/oak/log.json)、[TFC Wood](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/sawmill/oak/wood.json)、[AFCの剥皮済み入力](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/sawmill/hevea/stripped_log.json)、[Planks](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/sawmill/oak/planks.json)、[Wood Dustタグ](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/c/tags/item/dusts/wood.json)
 
-Overdimsでも同じItem ID規則を適用する。CrimsonとWarpedの4種類の原木IDは、それぞれ `tfcoverdims:wood/log/{S}`、`tfcoverdims:wood/wood/{S}`、`tfcoverdims:wood/stripped_log/{S}`、`tfcoverdims:wood/stripped_wood/{S}` とする。板材ブロックは `tfcoverdims:wood/planks/{S}`、出力Lumberは `tfcoverdims:wood/lumber/{S}` とする。Vanillaの `minecraft:crimson_stem` や `minecraft:warped_stem` を、この入力IDの代用にしない。[Overdimsの木材登録](https://github.com/lau-mods/TFC-Overdims/blob/d01a4b088802a7dcac9f81b5d601ecf07a15ac62/src/main/java/net/claustra01/tfcoverdims/common/wood/OverdimsWoodBlocks.java)、[Crimson原木タグ](https://github.com/lau-mods/TFC-Overdims/blob/d01a4b088802a7dcac9f81b5d601ecf07a15ac62/src/main/resources/data/tfcoverdims/tags/item/crimson_logs.json)、[Warped原木タグ](https://github.com/lau-mods/TFC-Overdims/blob/d01a4b088802a7dcac9f81b5d601ecf07a15ac62/src/main/resources/data/tfcoverdims/tags/item/warped_logs.json)
+Overdimsでも同じItem ID規則を適用する。CrimsonとWarpedの4種類の原木IDは、それぞれ `tfcoverdims:wood/log/{S}`、`tfcoverdims:wood/wood/{S}`、`tfcoverdims:wood/stripped_log/{S}`、`tfcoverdims:wood/stripped_wood/{S}` とする。板材ブロックは `tfcoverdims:wood/planks/{S}`、出力Lumberは `tfcoverdims:wood/lumber/{S}` とする。Vanillaの `minecraft:crimson_stem` や `minecraft:warped_stem` を、この入力IDの代用にしない。[Overdimsの木材登録](https://github.com/lau-mods/TFC-Overdims/blob/v0.2.0/src/main/java/net/claustra01/tfcoverdims/common/wood/OverdimsWoodBlocks.java)、[Crimson原木タグ](https://github.com/lau-mods/TFC-Overdims/blob/v0.2.0/src/main/resources/data/tfcoverdims/tags/item/crimson_logs.json)、[Warped原木タグ](https://github.com/lau-mods/TFC-Overdims/blob/v0.2.0/src/main/resources/data/tfcoverdims/tags/item/warped_logs.json)
 
-Overdims本体の手鋸加工は原木系1個からLumber 8個、通常クラフトはLumber 4個からPlanks 1個である。TFIEのSawmillは原木系の出力を12個とし、Planksから4個を回収する。手鋸や通常クラフト自体の数量は変更しない。[Crimsonの手鋸加工](https://github.com/lau-mods/TFC-Overdims/blob/d01a4b088802a7dcac9f81b5d601ecf07a15ac62/src/main/resources/data/tfcoverdims/recipe/wood/lumber/crimson_from_logs.json)、[Warpedの手鋸加工](https://github.com/lau-mods/TFC-Overdims/blob/d01a4b088802a7dcac9f81b5d601ecf07a15ac62/src/main/resources/data/tfcoverdims/recipe/wood/lumber/warped_from_logs.json)、[Crimsonの板材クラフト](https://github.com/lau-mods/TFC-Overdims/blob/d01a4b088802a7dcac9f81b5d601ecf07a15ac62/src/main/resources/data/tfcoverdims/recipe/wood/planks/crimson.json)、[Warpedの板材クラフト](https://github.com/lau-mods/TFC-Overdims/blob/d01a4b088802a7dcac9f81b5d601ecf07a15ac62/src/main/resources/data/tfcoverdims/recipe/wood/planks/warped.json)
+Overdims本体の手鋸加工は原木系1個からLumber 8個、通常クラフトはLumber 4個からPlanks 1個である。TFIEのSawmillは原木系の出力を12個とし、Planksから4個を回収する。手鋸や通常クラフト自体の数量は変更しない。[Crimsonの手鋸加工](https://github.com/lau-mods/TFC-Overdims/blob/v0.2.0/src/main/resources/data/tfcoverdims/recipe/wood/lumber/crimson_from_logs.json)、[Warpedの手鋸加工](https://github.com/lau-mods/TFC-Overdims/blob/v0.2.0/src/main/resources/data/tfcoverdims/recipe/wood/lumber/warped_from_logs.json)、[Crimsonの板材クラフト](https://github.com/lau-mods/TFC-Overdims/blob/v0.2.0/src/main/resources/data/tfcoverdims/recipe/wood/planks/crimson.json)、[Warpedの板材クラフト](https://github.com/lau-mods/TFC-Overdims/blob/v0.2.0/src/main/resources/data/tfcoverdims/recipe/wood/planks/warped.json)
 
 #### 製材の費用と進行
 
@@ -3609,7 +3609,7 @@ TFIE 0.1.0にはBeneathの木材を参照する製材レシピを含めない。
 
 材料と流体の消費はTFCの密閉樽の単位配合として扱う。樽に同じ入力アイテムが `n` 個、Creosoteが `f` mBある場合、1回の完了時の加工数は `min(n, floor(f / 50))` とする。その個数のTreated Wood Lumberを生成し、同数のLumberと、その50倍のmBのCreosoteを消費する。例えばLumber 16個とCreosote 800 mBでは、同じ8,000 ticksの配合時間でTreated Wood Lumber 16個を生成する。加工数に応じて処理時間を16倍にしない。余った未加工アイテムとCreosoteは、TFCの通常処理で保持する。
 
-時間管理はTFC密閉樽の標準処理を用いる。レシピ進行の基準時刻、封印・開封、チャンク再読込時の経過処理をTFIE独自の時計へ置換しない。8,000はレシピの `duration` の値であり、IE機械のFE消費を伴う80 ticksとは別の処理体系である。[旧TFIEの密閉樽レシピ](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/barrel/treated_wood_lumber.json)、[TFCの樽の数量計算](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/recipes/BarrelRecipe.java)、[密閉樽レシピ](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/recipes/SealedBarrelRecipe.java)、[TFCの樽の時間処理](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/blockentities/BarrelBlockEntity.java)
+時間管理はTFC密閉樽の標準処理を用いる。レシピ進行の基準時刻、封印・開封、チャンク再読込時の経過処理をTFIE独自の時計へ置換しない。8,000はレシピの `duration` の値であり、IE機械のFE消費を伴う80 ticksとは別の処理体系である。[旧TFIEの密閉樽レシピ](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/barrel/treated_wood_lumber.json)、[TFCの樽の数量計算](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/common/recipes/BarrelRecipe.java)、[密閉樽レシピ](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/common/recipes/SealedBarrelRecipe.java)、[TFCの樽の時間処理](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/common/blockentities/BarrelBlockEntity.java)
 
 #### 処理木材ブロックへの組立
 
@@ -3653,7 +3653,7 @@ N/P/Kは作物が吸収する栄養の基準量であり、各tickにその全�
 
 `minecraft:crops` と `minecraft:mineable/hoe` のブロックタグへ生株・枯死株・野生株を追加する。`tfc:can_be_snow_piled` には野生株だけを追加する。既存のタグ内容は置換しない。
 
-根拠は[Hemp気候データ](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/tfc/climate_range/crop/hemp.json)、[TFCの二段作物](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/blocks/crop/DoubleCropBlock.java)、[TFCの生育計算](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/blocks/crop/CropHelpers.java)、[TFCの成長上限](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/blocks/crop/ICropBlock.java)である。
+根拠は[Hemp気候データ](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/tfc/climate_range/crop/hemp.json)、[TFCの二段作物](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/common/blocks/crop/DoubleCropBlock.java)、[TFCの生育計算](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/common/blocks/crop/CropHelpers.java)、[TFCの成長上限](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/common/blocks/crop/ICropBlock.java)である。
 
 #### 収穫と枯死
 
@@ -3670,7 +3670,7 @@ N/P/Kは作物が吸収する栄養の基準量であり、各tickにその全�
 
 成熟した栽培株の繊維数には `tfc:crop_yield_uniform` を使用する。最小値0、最大値を6〜10の一様分布とし、TFCが保存する収量係数で最小値と抽選した最大値の間を補間して個数を得る。したがって、成熟した全株へ無条件に6〜10個を与える仕様ではない。種の数を繊維数へ連動させない。
 
-根拠は[栽培株のLoot Table](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/loot_table/blocks/crop/hemp.json)、[枯死株のLoot Table](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/loot_table/blocks/dead_crop/hemp.json)、[野生株のLoot Table](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/loot_table/blocks/wild_crop/hemp.json)、[収量補間](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/util/loot/CropYieldProvider.java)である。
+根拠は[栽培株のLoot Table](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/loot_table/blocks/crop/hemp.json)、[枯死株のLoot Table](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/loot_table/blocks/dead_crop/hemp.json)、[野生株のLoot Table](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/loot_table/blocks/wild_crop/hemp.json)、[収量補間](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/util/loot/CropYieldProvider.java)である。
 
 #### 野生生成
 
@@ -3692,7 +3692,7 @@ N/P/Kは作物が吸収する栄養の基準量であり、各tickにその全�
 
 野生株の成熟期はTFCの半球補正済みの暦月と `wildCropMaturityStartMonth`・`wildCropMaturityEndMonth` に従う。基準設定では6月から10月までを両端含みで成熟期とし、設定が年をまたぐ範囲も扱う。成熟期の変更は上下段へ反映する。冬季に雪へ覆われた状態は成熟状態を解除する。
 
-地下水条件は実データの `min_groundwater`・`max_groundwater` を指す。Rainfallという別の条件へ読み替えない。根拠は[個体配置](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/worldgen/placed_feature/plant/wild_crop/hemp.json)、[群落定義](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/worldgen/configured_feature/plant/wild_crop/hemp_patch.json)、[群落配置と気候](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/worldgen/placed_feature/plant/wild_crop/hemp_patch.json)、[TFC野生作物の季節処理](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/blocks/crop/WildCropBlock.java)、[TFC成熟期設定](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/config/ServerConfig.java)である。
+地下水条件は実データの `min_groundwater`・`max_groundwater` を指す。Rainfallという別の条件へ読み替えない。根拠は[個体配置](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/worldgen/placed_feature/plant/wild_crop/hemp.json)、[群落定義](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/worldgen/configured_feature/plant/wild_crop/hemp_patch.json)、[群落配置と気候](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/worldgen/placed_feature/plant/wild_crop/hemp_patch.json)、[TFC野生作物の季節処理](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/common/blocks/crop/WildCropBlock.java)、[TFC成熟期設定](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/config/ServerConfig.java)である。
 
 ### 19. Garden Clocheによる作物栽培
 
@@ -3854,7 +3854,7 @@ TFC-IE Crossover 2.1.3の `SqueezerRecipes` は `FermenterRecipeBuilder` を使�
 
 #### 穀粒の加工
 
-レシピID `tfie:fermenter/grains` は `#c:foods/grain` 1個からEthanol 80 mBを生成する。TFC 4.2.16の当該タグに属するアイテムは次の6種類とする。
+レシピID `tfie:fermenter/grains` は `#c:foods/grain` 1個からEthanol 80 mBを生成する。TFC 4.2.17の当該タグに属するアイテムは次の6種類とする。
 
 | 穀粒 | 入力アイテムID |
 |---|---|
@@ -3865,17 +3865,17 @@ TFC-IE Crossover 2.1.3の `SqueezerRecipes` は `FermenterRecipeBuilder` を使�
 | Rye Grain | `tfc:food/rye_grain` |
 | Wheat Grain | `tfc:food/wheat_grain` |
 
-Clocheの収穫物である `tfc:food/barley` などの未脱穀作物と、`tfc:food/barley_grain` などの穀粒を区別する。レシピ条件は上記6アイテムの固定列挙ではなく `#c:foods/grain` とするため、他Modまたは利用者のデータパックがこのタグへ追加したアイテムも同じレシピ条件に従う。[穀粒レシピ](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/fermenter/grains.json)、[TFC 4.2.16のGrainタグ](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/generated/resources/data/c/tags/item/foods/grain.json)
+Clocheの収穫物である `tfc:food/barley` などの未脱穀作物と、`tfc:food/barley_grain` などの穀粒を区別する。レシピ条件は上記6アイテムの固定列挙ではなく `#c:foods/grain` とするため、他Modまたは利用者のデータパックがこのタグへ追加したアイテムも同じレシピ条件に従う。[穀粒レシピ](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/fermenter/grains.json)、[TFC 4.2.17のGrainタグ](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/generated/resources/data/c/tags/item/foods/grain.json)
 
 #### FirmaLifeのRaw Honey
 
-FirmaLife導入時に限り、レシピID `tfie:fermenter/raw_honey` を有効にする。入力は `firmalife:food/raw_honey` 1個、出力はEthanol 250 mB、消費FEは6,400、時間は80 ticksとする。FirmaLifeが未導入の場合は、このレシピを読み込まない。
+レシピID `tfie:fermenter/raw_honey` を有効にする。入力は `firmalife:food/raw_honey` 1個、出力はEthanol 250 mB、消費FEは6,400、時間は80 ticksとする。
 
 別途採用するWild HoneycombのSqueezer加工は、Wild Honeycomb 1個からRaw Honey 1個を6,400 FE・80 ticksで生成する。両加工を連続して行う場合は、Wild Honeycomb 1個からEthanol 250 mBを得て、合計12,800 FEを消費する。Raw HoneyのFermenter加工は1件だけ登録し、Wild Honeycomb対応によって同じレシピを重複追加しない。[Raw Honeyの既存加工](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/recipe/fermenter/raw_honey.json)
 
 ### 22. 栽培・圧搾・発酵の互換性確認
 
-Clocheの29対象、主出力数量、種子副産物25%、成長目標128,000、8種類の土壌、二段作物の描画条件、およびFermenterの対象と出力・費用は、TFC-IE Crossover 2.1.3と旧TFIE 0.0.3の定義を継承する。圧搾の機械種別だけは前述のとおりSqueezerへ是正する。FirmaLife Raw Honeyの加工は導入時限定とし、通常のTFC食品・作物にはFirmaLifeを要求しない。[CrossoverのCloche生成定義](https://github.com/NMagpie/TFC-IE-Crossover/blob/41eb5d40bdd9e97152cd400decce4c04f746b902/src/data/java/com/nmagpie/tfc_ie_addon/data/recipes/ClocheRecipes.java)、[CrossoverのFermenter生成定義](https://github.com/NMagpie/TFC-IE-Crossover/blob/41eb5d40bdd9e97152cd400decce4c04f746b902/src/data/java/com/nmagpie/tfc_ie_addon/data/recipes/FermenterRecipes.java)
+Clocheの29対象、主出力数量、種子副産物25%、成長目標128,000、8種類の土壌、二段作物の描画条件、およびFermenterの対象と出力・費用は、TFC-IE Crossover 2.1.3と旧TFIE 0.0.3の定義を継承する。圧搾の機械種別だけは前述のとおりSqueezerへ是正する。[CrossoverのCloche生成定義](https://github.com/NMagpie/TFC-IE-Crossover/blob/41eb5d40bdd9e97152cd400decce4c04f746b902/src/data/java/com/nmagpie/tfc_ie_addon/data/recipes/ClocheRecipes.java)、[CrossoverのFermenter生成定義](https://github.com/NMagpie/TFC-IE-Crossover/blob/41eb5d40bdd9e97152cd400decce4c04f746b902/src/data/java/com/nmagpie/tfc_ie_addon/data/recipes/FermenterRecipes.java)
 
 ### 23. 非金属加工と薬液
 
@@ -3994,11 +3994,8 @@ Clinker Brickの入力はレンガのアイテム`minecraft:brick`ではなく�
 | `tfie:mixer/limewater` | IE Mixer、`immersiveengineering:mixer` | `tfc:powder/flux`または`tfc:powder/lime` 1個 | `#tfc:fresh_water` 500mB | `tfc:limewater` 500mB | 800 | 500 | なし |
 | `tfie:mixer/salt_water` | IE Mixer、`immersiveengineering:mixer` | `tfc:powder/salt` 1個 | `#tfc:fresh_water` 125mB | `tfc:salt_water` 125mB | 800 | 125 | なし |
 | `tfie:refinery/brine` | IE Refinery、`immersiveengineering:refinery` | なし | `tfc:vinegar` 1mBと`tfc:salt_water` 9mB | `tfc:brine` 10mB | 50 | 1tick | なし |
-| `tfie:refinery/milk_vinegar` | IE Refinery、`immersiveengineering:refinery` | なし | `tfc:vinegar` 1mBと`#c:milk` 9mB | `tfc:milk_vinegar` 10mB | 50 | 1tick | FirmaLife未導入時だけ有効とする。 |
 
 Herbicideの銅原料は洗浄後の鉱石Powderであり、各1個は金属5mB相当となる。100mBの`tfcm:metal/dust/copper`へ置き換えない。原鉱石から直接Powderを得る旧Quern経路の無効化と、TFCMでの洗浄工程はTFCMが管理する。
-
-Milk Vinegarの不在条件は`neoforge:not`の内側へ`neoforge:mod_loaded`、`modid=firmalife`を指定する。FirmaLife導入時は後述の`#firmalife:milks`を使う別レシピへ切り替え、両方を同時に有効化しない。
 
 `immersiveengineering:crafting/gunpowder_from_dusts`を無効化する。TFIEはその代替レシピを追加しない。
 
@@ -4006,7 +4003,7 @@ Milk Vinegarの不在条件は`neoforge:not`の内側へ`neoforge:mod_loaded`、
 
 #### FirmaLifeの追加加工
 
-以下の6件は全てFirmaLife導入時だけ有効とする。ロード条件は`neoforge:mod_loaded`、`modid=firmalife`とする。元のFirmaLifeのVat、Centrifuge、Barrelレシピは維持する。TFIEのIE機械経路では温度条件を要求せず、加熱用燃料を消費しない。
+元のFirmaLifeのVat、Centrifuge、Barrelレシピは維持する。TFIEのIE機械経路では温度条件を要求せず、加熱用燃料を消費しない。
 
 | Recipe ID | 設備とRecipe type | Item入力 | Fluid入力 | Item出力 | Fluid出力 | 基礎FE | 基礎処理長または時間 |
 |---|---|---|---|---|---|---:|---|
@@ -4033,21 +4030,21 @@ TFIEはArborFirmaCraftを依存関係へ追加しない。ArborFirmaCraft導入�
 
 TFIEはRubberを使うConveyor、LV絶縁Wire Coil、MV絶縁Wire Coilのレシピを追加しない。`afc:rubber_bar`を共通Leather、Fabric、Plasticタグへ追加せず、`afc:latex`をIEのPhenolic Resinと同じ流体として扱わない。IE自身のAcetaldehydeとCreosoteによるResin製造は維持する。
 
-ArborFirmaCraft 2.1.3に存在する次の5経路を上書きせず、TFIEから同じレシピを重複追加しない。
+ArborFirmaCraft 2.1.4に存在する次の5経路を上書きせず、TFIEから同じレシピを重複追加しない。
 
 | 所有ModのRecipe ID | 設備と形式 | 入力 | 出力 | 固有の条件 |
 |---|---|---|---|---|
 | `afc:pot/rubber` | TFC Pot、`tfc:pot` | `afc:latex` 1,000mBと`#c:dusts/sulfur` 1個 | `afc:rubber_bar` 1個 | 600℃・2,000ticks |
 | `afc:pot/rubber_temp` | TFC Pot、`tfc:pot` | `afc:latex` 1,000mBと`tfc:powder/sulfur` 1個 | `afc:rubber_bar` 1個 | 600℃・1,000ticks |
-| `afc:vat/rubber` | FirmaLife Vat、`firmalife:vat` | `afc:latex` 1,000mBと`tfc:powder/sulfur` 1個 | `afc:rubber_bar` 1個 | FirmaLife導入時の互換データを使用し、300℃・600ticksを要求する。 |
+| `afc:vat/rubber` | FirmaLife Vat、`firmalife:vat` | `afc:latex` 1,000mBと`tfc:powder/sulfur` 1個 | `afc:rubber_bar` 1個 | 300℃・600ticksを要求する。 |
 | `afc:crafting/latex_bucket` | 不定形クラフト、`minecraft:crafting_shapeless` | `afc:latex` 1,000mBを含む容器1個 | `tfc:glue` 4個 | AFCの`tfc:fluid_content`判定を使用する。 |
-| `afc:crafting/sealed_bricks_rubber` | 定形クラフト、`minecraft:crafting_shaped` | `#minecraft:stone_bricks` 8個と`afc:rubber_bar` 1個 | `firmalife:sealed_bricks` 8個 | FirmaLife導入時の互換データを使用する。3×3中央へRubber、周囲8枠へStone Bricksを置く。 |
+| `afc:crafting/sealed_bricks_rubber` | 定形クラフト、`minecraft:crafting_shaped` | `#minecraft:stone_bricks` 8個と`afc:rubber_bar` 1個 | `firmalife:sealed_bricks` 8個 | 3×3中央へRubber、周囲8枠へStone Bricksを置く。 |
 
 この5件は全てFEを消費しない。クラフト2件には固定時間や温度を追加しない。採液用Tap、幹、採液容器、温度判定、Latexの取得量はAFCの処理を維持する。上表をTFIE独自レシピの追加指示として扱わない。
 
-AFCの採液は自然状態の原木を要求する。Heveaは14〜50℃で1回2mB、Rubber Figは6〜50℃で1回1mBのLatexを生成し、どちらも春限定とはしない。これらは採液レシピの値を用い、ガイドの旧記述である22℃・12℃へ置き換えない。TFIEは採液量、温度範囲、Tapと幹・容器の構成を変更しない。[Hevea](https://github.com/Therighthon/ArborFirmaCraft/blob/d8d7ca315e6f3fda1ee9a740541c56db92b69cb3/src/main/resources/data/afc/recipe/tree_tapping/hevea_latex.json)、[Rubber Fig](https://github.com/Therighthon/ArborFirmaCraft/blob/d8d7ca315e6f3fda1ee9a740541c56db92b69cb3/src/main/resources/data/afc/recipe/tree_tapping/rubber_fig_latex.json)、[Tapの処理](https://github.com/Therighthon/ArborFirmaCraft/blob/d8d7ca315e6f3fda1ee9a740541c56db92b69cb3/src/main/java/com/therighthon/afc/common/blockentities/TapBlockEntity.java)
+AFCの採液は自然状態の原木を要求する。Heveaは14〜50℃で1回2mB、Rubber Figは6〜50℃で1回1mBのLatexを生成し、どちらも春限定とはしない。これらは採液レシピの値を用い、ガイドの旧記述である22℃・12℃へ置き換えない。TFIEは採液量、温度範囲、Tapと幹・容器の構成を変更しない。[Hevea](https://github.com/Therighthon/ArborFirmaCraft/blob/56e6acd2f6b90b39abeb75249c63151c6b67d9ff/src/main/resources/data/afc/recipe/tree_tapping/hevea_latex.json)、[Rubber Fig](https://github.com/Therighthon/ArborFirmaCraft/blob/56e6acd2f6b90b39abeb75249c63151c6b67d9ff/src/main/resources/data/afc/recipe/tree_tapping/rubber_fig_latex.json)、[Tapの処理](https://github.com/Therighthon/ArborFirmaCraft/blob/56e6acd2f6b90b39abeb75249c63151c6b67d9ff/src/main/java/com/therighthon/afc/common/blockentities/TapBlockEntity.java)
 
-根拠は[AFC Pot](https://github.com/Therighthon/ArborFirmaCraft/blob/d8d7ca315e6f3fda1ee9a740541c56db92b69cb3/src/main/resources/data/afc/recipe/pot/rubber.json)、[TFC Powder版Pot](https://github.com/Therighthon/ArborFirmaCraft/blob/d8d7ca315e6f3fda1ee9a740541c56db92b69cb3/src/main/resources/data/afc/recipe/pot/rubber_temp.json)、[FirmaLife Vat](https://github.com/Therighthon/ArborFirmaCraft/blob/d8d7ca315e6f3fda1ee9a740541c56db92b69cb3/src/main/resources/firmalife_compat_data/data/afc/recipe/vat/rubber.json)、[Glue](https://github.com/Therighthon/ArborFirmaCraft/blob/d8d7ca315e6f3fda1ee9a740541c56db92b69cb3/src/main/resources/data/afc/recipe/crafting/latex_bucket.json)、[Sealed Bricks](https://github.com/Therighthon/ArborFirmaCraft/blob/d8d7ca315e6f3fda1ee9a740541c56db92b69cb3/src/main/resources/firmalife_compat_data/data/afc/recipe/crafting/sealed_bricks_rubber.json)である。
+根拠は[AFC Pot](https://github.com/Therighthon/ArborFirmaCraft/blob/56e6acd2f6b90b39abeb75249c63151c6b67d9ff/src/main/resources/data/afc/recipe/pot/rubber.json)、[TFC Powder版Pot](https://github.com/Therighthon/ArborFirmaCraft/blob/56e6acd2f6b90b39abeb75249c63151c6b67d9ff/src/main/resources/data/afc/recipe/pot/rubber_temp.json)、[FirmaLife Vat](https://github.com/Therighthon/ArborFirmaCraft/blob/56e6acd2f6b90b39abeb75249c63151c6b67d9ff/src/main/resources/firmalife_compat_data/data/afc/recipe/vat/rubber.json)、[Glue](https://github.com/Therighthon/ArborFirmaCraft/blob/56e6acd2f6b90b39abeb75249c63151c6b67d9ff/src/main/resources/data/afc/recipe/crafting/latex_bucket.json)、[Sealed Bricks](https://github.com/Therighthon/ArborFirmaCraft/blob/56e6acd2f6b90b39abeb75249c63151c6b67d9ff/src/main/resources/firmalife_compat_data/data/afc/recipe/crafting/sealed_bricks_rubber.json)である。
 
 ### 24. External HeaterとCrucible
 
@@ -4068,7 +4065,7 @@ IE側のHeaterは32,000 FEを保持し、起動前は蓄電量が3,200 FEを超�
 
 複数のCrucibleを同じHeaterへ隣接させた場合は、各Crucibleへの呼出しごとに電力を消費する。温度を複数台分加算する機能は設けない。
 
-根拠は[TFIEのCrucibleHeater](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/java/net/claustra01/tfie/common/CrucibleHeater.java)、[IEのFurnaceHeaterBlockEntity](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/main/java/blusunrize/immersiveengineering/common/blocks/metal/FurnaceHeaterBlockEntity.java)、[TFCのCrucible温度処理](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/blockentities/CrucibleBlockEntity.java)である。
+根拠は[TFIEのCrucibleHeater](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/java/net/claustra01/tfie/common/CrucibleHeater.java)、[IEのFurnaceHeaterBlockEntity](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/main/java/blusunrize/immersiveengineering/common/blocks/metal/FurnaceHeaterBlockEntity.java)、[TFCのCrucible温度処理](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/common/blockentities/CrucibleBlockEntity.java)である。
 
 ### 25. 回転動力による発電
 
@@ -4092,7 +4089,7 @@ IE標準設定のd = 3
 
 Dynamoはこの電力を隣接する受電先へ配分する。受電先の受入量を超えた分をDynamo内部へ蓄積する機能は持たない。TFIEの倍率はIE設定を置換せず、その前段の回転入力へ作用する。例えば標準設定で `ω=0.04 rad/tick` のときは20 FE/tが供給候補となる。
 
-根拠は[TFIEの回転接続](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/java/net/claustra01/tfie/mixin/DynamoBlockEntityMixin.java)、[TFC回転速度の単位](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/util/rotation/Rotation.java)、[IE側の電力変換と配分](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/main/java/blusunrize/immersiveengineering/common/blocks/metal/DynamoBlockEntity.java)、[IE標準倍率](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/main/java/blusunrize/immersiveengineering/common/config/IEServerConfig.java)である。
+根拠は[TFIEの回転接続](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/java/net/claustra01/tfie/mixin/DynamoBlockEntityMixin.java)、[TFC回転速度の単位](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/util/rotation/Rotation.java)、[IE側の電力変換と配分](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/main/java/blusunrize/immersiveengineering/common/blocks/metal/DynamoBlockEntity.java)、[IE標準倍率](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/main/java/blusunrize/immersiveengineering/common/config/IEServerConfig.java)である。
 
 ### 26. Crateの収納制限
 
@@ -4102,7 +4099,7 @@ IE Wooden CrateとReinforced CrateへTFCのアイテムサイズ制限を適用�
 
 サイズ条件を満たす場合も、IE本体の「コンテナ内収納を許可しないアイテム」と `#immersiveengineering:forbidden_in_crates` による拒否を維持する。TFIEのサイズ条件によってIE側の拒否を解除しない。通常操作と機械搬入で、同じ収納可否を使用する。
 
-根拠は[サイズ制限](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/java/net/claustra01/tfie/mixin/AllowInCrateMixin.java)、[TFCサイズ順序](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/component/size/Size.java)、[IEの追加収納条件](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/api/java/blusunrize/immersiveengineering/api/IEApi.java)である。
+根拠は[サイズ制限](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/java/net/claustra01/tfie/mixin/AllowInCrateMixin.java)、[TFCサイズ順序](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/common/component/size/Size.java)、[IEの追加収納条件](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/api/java/blusunrize/immersiveengineering/api/IEApi.java)である。
 
 ### 27. 流体と容器
 
@@ -4133,7 +4130,7 @@ IEの流体材料 `IngredientFluidStack` に表示する候補は、`#tfc:fluid_
 
 この対応は、材料を固定アイテム `minecraft:bucket` として指定した一般クラフトへ適用しない。したがって、ChemthrowerやJerrycanの固定Bucket材料をTFC Bucketへ置き換える機能にはならない。
 
-根拠は[TFIEの候補列挙](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/java/net/claustra01/tfie/mixin/IngredientFluidStackMixin.java)、[TFC空容器タグ](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/generated/resources/data/tfc/tags/item/fluid_item_ingredient_empty_containers.json)、[IEの流体判定と容器返却](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/main/java/blusunrize/immersiveengineering/common/crafting/fluidaware/IngredientFluidStack.java)である。
+根拠は[TFIEの候補列挙](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/java/net/claustra01/tfie/mixin/IngredientFluidStackMixin.java)、[TFC空容器タグ](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/generated/resources/data/tfc/tags/item/fluid_item_ingredient_empty_containers.json)、[IEの流体判定と容器返却](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/main/java/blusunrize/immersiveengineering/common/crafting/fluidaware/IngredientFluidStack.java)である。
 
 ### 28. 除草剤の作用
 
@@ -4165,7 +4162,7 @@ IEの流体材料 `IngredientFluidStack` に表示する候補は、`#tfc:fluid_
 
 土壌補正倍率は非常に肥沃な農地で1.2、肥沃な農地で1.1、通常で1.0、貧栄養の農地で0.9、非常に貧栄養の農地で0.8とする。通常使用は1個を消費する。Shift使用は、補充対象の栄養ゲージのいずれかを満たすまでの必要数と所持数に従う。補充する全栄養が既に満量であれば、肥料を消費しない。Creativeでは消費しない。
 
-根拠は[Saltpeter](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/tfc/fertilizer/dust_saltpeter.json)、[Fertilizer](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/tfc/fertilizer/fertilizer.json)、[Slag](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/tfc/fertilizer/slag.json)、[TFCの施肥と土壌倍率](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.16/src/main/java/net/dries007/tfc/common/blocks/crop/CropHelpers.java)である。
+根拠は[Saltpeter](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/tfc/fertilizer/dust_saltpeter.json)、[Fertilizer](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/tfc/fertilizer/fertilizer.json)、[Slag](https://github.com/lau-mods/TFIE/blob/83644ef428f483b200a5403d559e37f8311c529e/src/main/resources/data/tfie/tfc/fertilizer/slag.json)、[TFCの施肥と土壌倍率](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/v4.2.17/src/main/java/net/dries007/tfc/common/blocks/crop/CropHelpers.java)である。
 
 #### TFC素材をGarden Clocheへ使用する場合
 
@@ -4459,7 +4456,7 @@ Blueprintのmodeと、ArcのInventory、進捗、予約した材料、待機状�
 
 JEIがある場合は、採用した機械カテゴリと実際のレシピ型を一致させる。Squeezer用種子をFermenterのレシピとして表示しない。Arcの合金・Steelには必要modeを持つ非消費Blueprintを表示し、PelletとInsulating Glassには不要なBlueprint条件を表示しない。機械で処理しない削除済みレシピをJEIへ残さない。JEI自体はTFIEの必須依存へ追加しない。
 
-IE ManualとTFC Field Guideには、本書の対象素材、形成構造、製法、数値および制約を記載する。AFC・Overdimsの未導入状態とFirmaLife・Advanced TFC Tech Unofficialの未導入状態を扱い、未登録アイテムの表示参照で画面を停止させない。実際のサーバー設定値を参照する項目は、その値を表示する。
+IE ManualとTFC Field Guideには、本書の対象素材、形成構造、製法、数値および制約を記載する。AFC・Overdims・Advanced TFC Tech Unofficialの未導入状態を扱い、未登録アイテムの表示参照で画面を停止させない。実際のサーバー設定値を参照する項目は、その値を表示する。
 
 ### 35. 旧TFIEとCrossoverからの変更
 
@@ -4479,7 +4476,7 @@ IE ManualとTFC Field Guideには、本書の対象素材、形成構造、製�
 | Coke Oven | 1原料につきCoke1個とCreosote500mB、最大16原料・6,000ticksという比率を維持する。IE 194の非空出力欄の容量計算を実残容量へ修正する。 |
 | 非金属Crusher・Heating・Chisel | 木炭、Fluxstone、Olive、砂岩21件、Clinker Brick、Slag Glass、Concrete系8件の入出力・数量・温度・確率を継承する。 |
 | Insulating Glass | IE標準のIron DustをTFCM Wrought Iron Dustへ置き換える。出力数とArc・Alloy Kilnの費用は維持する。 |
-| 薬液と基礎流体 | Redstone Acid、Herbicide、Limewater、Salt Water、Brine、FirmaLife不在時のMilk Vinegarの数量・費用を継承する。Herbicideの銅鉱石Powderの入手工程はTFCMへ移る。 |
+| 薬液と基礎流体 | Redstone Acid、Herbicide、Limewater、Salt Water、Brineの数量・費用を継承する。Herbicideの銅鉱石Powderの入手工程はTFCMへ移る。 |
 | FirmaLifeの加工 | Mixer4件、Wild HoneycombのSqueezer1件、FirmaLife乳を対象とするRefinery1件を追加する。既存のRaw Honey発酵を重複追加しない。 |
 | High Carbon SteelのSlag | Crossoverの金床副産物を現行TFCのRecipe IDで復元する。旧TFIEにはこの処理がない。 |
 | 羊毛のCrusher加工 | 羊毛1個からString4個を得るIEレシピを無効化する。 |
@@ -4499,8 +4496,8 @@ FirmaLifeの採用6件は、3.0.16の直前の更新で追加された機能だ�
 
 | 対象 | 合格条件 |
 |---|---|
-| 基本構成 | TFC・IE・TFCM・Patchouliを備えたMinecraft 1.21.1で、クライアントと専用サーバーが起動する。Required不足は該当依存を明示して起動を拒否する。 |
-| Optional構成 | FirmaLifeとAdvanced TFC Tech Unofficialを個別に導入・除外した場合、対応する連携だけが切り替わる。AFCとOverdimsの未導入でも起動し、導入した木材だけが追加される。 |
+| 基本構成 | TFC・IE・TFCM・FirmaLife・Patchouliを備えたMinecraft 1.21.1で、クライアントと専用サーバーが起動する。Required不足は該当依存を明示して起動を拒否する。 |
+| Optional構成 | Advanced TFC Tech Unofficialを導入・除外した場合、対応する連携だけが切り替わる。AFCとOverdimsの未導入でも起動し、導入した木材だけが追加される。 |
 | TFCM設定 | 金属または鉱石を無効化した場合、該当入力・出力を参照する全レシピを読み込まず、理由をログへ記録する。代替レシピとmodeの詰め直しを行わない。 |
 | レシピの件数と対象 | 最大75金属の5形状、Pellet36系列、Arc合金26件とSteel1件、高炉4件、Alloy Kiln合金7件、Head9種、Cloche29種、種子Squeezer23種、製材36樹種の対象集合が各表と一致する。 |
 | 削除 | 台帳の対象レシピが通常一覧、JEI、機械処理、再読込後に残らない。Arc Recyclingの動的生成も再出現しない。 |
@@ -4533,7 +4530,7 @@ FirmaLifeの採用6件は、3.0.16の直前の更新で追加された機能だ�
 | SqueezerとFermenter | 種子23種はSqueezerでPlant Oil80mBを出力する。食品とRaw HoneyはFermenterで指定量のEthanolを出力する。機械カテゴリを取り違えない。 |
 | 腐敗条件 | 既存食品加工へ一律の腐敗除外を追加しない。Caramel用Butterの非腐敗条件だけを、そのレシピの定義どおり要求する。 |
 | 木材 | 36樹種の実在入力から対応するLumberを出力する。刃なしではIEの剥皮・搬送だけを行い、Lumberを生成しない。Beneath木材を追加しない。 |
-| 非金属と流体 | 全入力ID、流体タグ、数量、FE、温度、確率、FirmaLife条件が表と一致する。Milk Vinegarの導入時用と未導入時用を同時有効にしない。 |
+| 非金属と流体 | 全入力ID、流体タグ、数量、FE、温度、確率が表と一致する。Milk Vinegarの乳には`#firmalife:milks`を使う。 |
 | Slag | 対象のHigh Carbon Steel金床加工成功時だけ1個を出力する。加工途中、失敗、他の鋼種、別工程で追加しない。Inventoryが満杯でも消失させない。 |
 | 構造 | 表の材料・数量・座標で形成し、指定Plated Blockを共通storage blockで代用しない。ガイドの形成表示と実際の判定を一致させる。 |
 | 表示と制約 | `en_us`、JEI、両ガイドに採用数値と入手条件を反映する。Components Blueprint、固定Bucket、通常金床の非追加方針を、別の救済レシピで変更しない。 |
@@ -4546,11 +4543,11 @@ FirmaLifeの採用6件は、3.0.16の直前の更新で追加された機能だ�
 |---|---|---|
 | [TFIE](https://github.com/lau-mods/TFIE/tree/83644ef428f483b200a5403d559e37f8311c529e) | 0.0.3、`83644ef428f483b200a5403d559e37f8311c529e` | 栽培、既存連携、レシピ、Head、構造、設定の基準とする。 |
 | [Immersive Engineering](https://github.com/BluSunrize/ImmersiveEngineering/tree/583a182549d284a35c813b55ac2a0d1fddcf945a) | 12.4.2-194、`583a182549d284a35c813b55ac2a0d1fddcf945a` | 機械の数量・費用・入力・処理・削除対象を確認する。 |
-| [TerraFirmaCraft](https://github.com/TerraFirmaCraft/TerraFirmaCraft/tree/v4.2.16) | `v4.2.16` | 金属、温度、作物、金床、データ形式を確認する。 |
-| [TFC Metallum Overhaul](https://github.com/lau-mods/TFC-metallum-overhaul/tree/55888fe3f8ffb73986aa392f09dcb40ba6839715) | 2.6.8、`55888fe3f8ffb73986aa392f09dcb40ba6839715` | 金属54種、形状、設定、工具用金属を確認する。 |
+| [TerraFirmaCraft](https://github.com/TerraFirmaCraft/TerraFirmaCraft/tree/v4.2.17) | `v4.2.17` | 金属、温度、作物、金床、データ形式を確認する。 |
+| [TFC Metallum Overhaul](https://github.com/lau-mods/TFC-metallum-overhaul/tree/v2.7.1) | 2.7.1、`v2.7.1` | 金属54種、形状、設定、工具用金属を確認する。 |
 | [FirmaLife](https://github.com/eerussianguy/firmalife/tree/v3.0.16) | `v3.0.16` | Chromium・Stainless Steel、食材・乳・Vat・蜂蜜加工を確認する。 |
-| [ArborFirmaCraft](https://github.com/Therighthon/ArborFirmaCraft/tree/d8d7ca315e6f3fda1ee9a740541c56db92b69cb3) | 2.1.3、`d8d7ca315e6f3fda1ee9a740541c56db92b69cb3` | 14樹種と、変更しないLatex加工の境界を確認する。 |
-| [TFC Overdims](https://github.com/lau-mods/TFC-Overdims/tree/d01a4b088802a7dcac9f81b5d601ecf07a15ac62) | 0.1.5 Beta、`d01a4b088802a7dcac9f81b5d601ecf07a15ac62` | Crimson・WarpedのIDとLumber数量を確認する。 |
+| [ArborFirmaCraft](https://github.com/Therighthon/ArborFirmaCraft/tree/56e6acd2f6b90b39abeb75249c63151c6b67d9ff) | 2.1.4、`56e6acd2f6b90b39abeb75249c63151c6b67d9ff` | 14樹種と、変更しないLatex加工の境界を確認する。 |
+| [TFC Overdims](https://github.com/lau-mods/TFC-Overdims/tree/v0.2.0) | 0.2.0 Beta、`v0.2.0` | Crimson・WarpedのIDとLumber数量を確認する。 |
 | [Advanced TFC Tech Unofficial](https://github.com/HermitOwO/AdvancedTFCTech/tree/911df3cb4821324c3565d0d0cc59ea14dadd2c52) | 3.3、`911df3cb4821324c3565d0d0cc59ea14dadd2c52` | Grist MillとPower Loomの構造・形成起点を確認する。 |
 | [TFC-IE Crossover](https://github.com/NMagpie/TFC-IE-Crossover/tree/41eb5d40bdd9e97152cd400decce4c04f746b902) | 2.1.3、`41eb5d40bdd9e97152cd400decce4c04f746b902` | 継承レシピとの比較と、High Carbon SteelのSlag復元を確認する。 |
 
@@ -4608,7 +4605,7 @@ harnessが実装と修正へ適用する次の規則を維持する。以下は�
 
 GameTestは指定のJUnit XML reportにtestcaseを出力し、failure・error・skippedが0であることを要求する。任意Modなしの構成で未実行になった試験を、その機能の検証成功として扱わない。必要な実行構成ごとに対応する試験を実施し、構成間の結果を保持する。必須依存不足による起動拒否、ビルド設定、Modメタデータ、配布依存の宣言は、ゲーム内判定に加えて起動ログ・成果物の検査を補助証拠として用いる。
 
-基本構成、FirmaLifeのみ追加、Advanced TFC Tech Unofficialのみ追加、AFCのみ追加、Overdimsのみ追加、採用する任意連携を併用した構成、TFCMの金属・鉱石を無効化した構成を区別して確認する。全構成で無関係な全テストを繰り返す必要はないが、各条件分岐と相互作用を実際の有無に対応する構成で判定する。F-030〜F-032の検証構成はFirmaLife導入済みに限定する。F-029以前の必要構成は維持する。全数の最大構成における75金属、375形状レシピ、36Pellet系列、27Arc配合、7Alloy Kiln合金レシピ、9Head、29Cloche作物、23種子圧搾、36樹種144製材という対象集合を、該当章の有効条件と合わせて照合する。
+基本構成、Advanced TFC Tech Unofficialのみ追加、AFCのみ追加、Overdimsのみ追加、採用する任意連携を併用した構成、TFCMの金属・鉱石を無効化した構成を区別して確認する。全構成で無関係な全テストを繰り返す必要はないが、各条件分岐と相互作用を実際の有無に対応する構成で判定する。全数の最大構成における75金属、375形状レシピ、36Pellet系列、27Arc配合、7Alloy Kiln合金レシピ、9Head、29Cloche作物、23種子圧搾、36樹種144製材という対象集合を、該当章の有効条件と合わせて照合する。
 
 描画ACは対象機能と同じmilestoneで完成させる。未登録アイテム、翻訳キーの露出、missing texture、数量・modeの誤表示、構造表示と形成判定の不一致を残さない。第32章のJEI、IE Manual、TFC Field Guideの確認も、実際のサーバー設定と読み込まれたレシピへ対応させる。
 

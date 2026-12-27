@@ -13,7 +13,6 @@ import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -46,7 +45,7 @@ public final class CraftingRecipes extends RecipeProvider
                 .pattern("fff")
                 .unlockedBy("has_raw_honey", has(BuiltInRegistries.ITEM.get(
                         ResourceLocation.fromNamespaceAndPath("firmalife", "food/raw_honey"))))
-                .save(output.withConditions(new ModLoadedCondition("firmalife")),
+                .save(output,
                         ResourceLocation.fromNamespaceAndPath(TFIE.MOD_ID,
                                 "crafting/ersatz_leather_firmalife"));
 

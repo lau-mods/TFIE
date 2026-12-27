@@ -94,11 +94,9 @@ public final class IGMetallurgyRecipes implements DataProvider
                 entries.add(IGFoundryRecipes.disabled(source.id()));
                 continue;
             }
-            boolean firmalife = fluids.stream()
-                    .anyMatch(fluid -> fluid.getNamespace().equals("firmalife"));
             IGFoundryRecipes.addConditions(json, source.id(),
                     "the liquid smelting target fluid is unavailable", List.of(), fluids,
-                    tfcmMetals, firmalife);
+                    tfcmMetals);
             entries.add(new IGFoundryRecipes.Entry(source.id(), json));
         }
         return entries;
@@ -135,7 +133,7 @@ public final class IGMetallurgyRecipes implements DataProvider
                 tfcmMetals.add(target.metal());
             IGFoundryRecipes.addConditions(json, source.id(),
                     "the calcination target item is unavailable", List.of(output), List.of(),
-                    tfcmMetals, target.namespace() == Namespace.FIRMALIFE);
+                    tfcmMetals);
             entries.add(new IGFoundryRecipes.Entry(source.id(), json));
         }
         return entries;

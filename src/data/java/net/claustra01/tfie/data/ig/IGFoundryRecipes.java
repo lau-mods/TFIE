@@ -80,8 +80,7 @@ public final class IGFoundryRecipes
             addConditions(json, source.id(), "the " + igMetal + " " + shape
                             + " cast has no registered target item or fluid",
                     List.of(output), List.of(fluid), target == null || target.namespace() != Namespace.TFCM
-                            ? List.of() : List.of(target.metal()),
-                    target != null && target.namespace() == Namespace.FIRMALIFE);
+                            ? List.of() : List.of(target.metal()));
             entries.add(new Entry(source.id(), json));
         }
         return entries;
@@ -108,7 +107,6 @@ public final class IGFoundryRecipes
 
             List<ResourceLocation> fluids = new ArrayList<>();
             List<String> tfcmMetals = new ArrayList<>();
-            boolean firmalife = false;
             JsonArray inputs = new JsonArray();
             for(IGAlloyTable.Input input : unit.inputs())
             {
@@ -121,14 +119,12 @@ public final class IGFoundryRecipes
                 Target target = targetOf(fluid);
                 if(target != null && target.namespace() == Namespace.TFCM)
                     tfcmMetals.add(target.metal());
-                firmalife |= target != null && target.namespace() == Namespace.FIRMALIFE;
             }
             ResourceLocation output = ResourceLocation.parse(unit.outputFluid());
             fluids.add(output);
             Target outputTarget = targetOf(output);
             if(outputTarget != null && outputTarget.namespace() == Namespace.TFCM)
                 tfcmMetals.add(outputTarget.metal());
-            firmalife |= outputTarget != null && outputTarget.namespace() == Namespace.FIRMALIFE;
 
             boolean missing = false;
             for(ResourceLocation fluid : fluids)
@@ -153,7 +149,7 @@ public final class IGFoundryRecipes
             result.addProperty("id", output.toString());
             json.add("result", result);
             addConditions(json, id, "the " + name + " Foundry alloy has no registered target fluid",
-                    List.of(), fluids, tfcmMetals, firmalife);
+                    List.of(), fluids, tfcmMetals);
             entries.add(new Entry(id, json));
         }
         return entries;
@@ -172,8 +168,7 @@ public final class IGFoundryRecipes
     }
 
     static void addConditions(JsonObject json, ResourceLocation recipe, String reason,
-            List<ResourceLocation> items, List<ResourceLocation> fluids, List<String> tfcmMetals,
-            boolean firmalife)
+            List<ResourceLocation> items, List<ResourceLocation> fluids, List<String> tfcmMetals)
     {
         JsonArray nested = json.has("neoforge:conditions")
                 ? json.getAsJsonArray("neoforge:conditions") : new JsonArray();
@@ -182,9 +177,10 @@ public final class IGFoundryRecipes
         condition.addProperty("recipe", recipe.toString());
         condition.addProperty("reason", reason);
         JsonArray checks = new JsonArray();
-        loaded(checks, "immersivegeology");
-        if(firmalife)
-            loaded(checks, "firmalife");
+        JsonObject ig = new JsonObject();
+        ig.addProperty("type", "neoforge:mod_loaded");
+        ig.addProperty("modid", "immersivegeology");
+        checks.add(ig);
         for(ResourceLocation item : items)
         {
             JsonObject exists = new JsonObject();
@@ -212,14 +208,6 @@ public final class IGFoundryRecipes
         condition.add("conditions", checks);
         nested.add(condition);
         json.add("neoforge:conditions", nested);
-    }
-
-    private static void loaded(JsonArray checks, String modId)
-    {
-        JsonObject condition = new JsonObject();
-        condition.addProperty("type", "neoforge:mod_loaded");
-        condition.addProperty("modid", modId);
-        checks.add(condition);
     }
 
     /**

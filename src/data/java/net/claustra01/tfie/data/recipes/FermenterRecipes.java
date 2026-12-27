@@ -8,7 +8,6 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
-import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -47,7 +46,6 @@ public final class FermenterRecipes extends RecipeProvider
                 .input(BuiltInRegistries.ITEM.get(id("firmalife:food/raw_honey")), 1)
                 .output(ethanol, 250)
                 .setEnergy(6400)
-                .addCondition(new ModLoadedCondition("firmalife"))
                 .build(output, id("tfie:fermenter/raw_honey"));
     }
 

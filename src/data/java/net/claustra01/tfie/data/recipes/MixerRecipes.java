@@ -16,7 +16,6 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
@@ -65,7 +64,7 @@ public final class MixerRecipes extends RecipeProvider
         Ingredient butter = AndIngredient.of(
                 Ingredient.of(BuiltInRegistries.ITEM.get(id("firmalife:food/butter"))),
                 NotRottenIngredient.INSTANCE);
-        output.withConditions(new ModLoadedCondition("firmalife")).accept(
+        output.accept(
                 id("tfie:mixer/firmalife/caramel"),
                 new MixerRecipe(
                         new FluidStack(fluid("firmalife:caramel"), 1000),
@@ -82,7 +81,6 @@ public final class MixerRecipes extends RecipeProvider
                 .fluidInput(FluidTags.WATER, 200)
                 .output(fluid(result), 200)
                 .setEnergy(800)
-                .addCondition(new ModLoadedCondition("firmalife"))
                 .build(output, id("tfie:mixer/firmalife/" + path));
     }
 

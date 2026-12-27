@@ -5,6 +5,10 @@
       "required": false
     },
     {
+      "id": "immersivegeology:nugget_chromium",
+      "required": false
+    },
+    {
       "id": "immersivegeology:nugget_cobalt",
       "required": false
     },
@@ -42,6 +46,10 @@
     },
     {
       "id": "immersivegeology:nugget_sodium",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:nugget_stainless_steel",
       "required": false
     },
     {

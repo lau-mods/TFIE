@@ -7,7 +7,6 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -39,7 +38,6 @@ public final class SqueezerRecipes extends RecipeProvider
                 .input(BuiltInRegistries.ITEM.get(id("firmalife:wild_honeycomb")), 1)
                 .output(BuiltInRegistries.ITEM.get(id("firmalife:food/raw_honey")), 1)
                 .setEnergy(6400)
-                .addCondition(new ModLoadedCondition("firmalife"))
                 .build(output, id("tfie:squeezer/firmalife/wild_honeycomb"));
     }
 

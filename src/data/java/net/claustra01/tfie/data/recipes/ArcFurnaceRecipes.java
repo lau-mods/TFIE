@@ -5,7 +5,6 @@ import blusunrize.immersiveengineering.api.crafting.StackWithChance;
 import blusunrize.immersiveengineering.api.crafting.TagOutput;
 import blusunrize.immersiveengineering.api.crafting.TagOutputList;
 import net.claustra01.tfcm.common.metal.Metal;
-import net.claustra01.tfie.TFIE;
 import net.claustra01.tfie.common.condition.TFIEConditions;
 import net.claustra01.tfie.common.recipes.ModeAwareArcFurnaceRecipe;
 import net.claustra01.tfie.compat.ig.IGCatalog;
@@ -18,7 +17,6 @@ import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.ArrayList;
@@ -28,47 +26,47 @@ import java.util.concurrent.CompletableFuture;
 
 public final class ArcFurnaceRecipes extends RecipeProvider
 {
-    private record Pellet(String ore, String output, String metal, boolean firmalife)
+    private record Pellet(String ore, String output, String metal)
     {
     }
 
     private static final List<Pellet> PELLETS = List.of(
-            new Pellet("native_copper", "tfc:metal/ingot/copper", null, false),
-            new Pellet("native_gold", "tfc:metal/ingot/gold", null, false),
-            new Pellet("hematite", "tfc:metal/ingot/cast_iron", null, false),
-            new Pellet("native_silver", "tfc:metal/ingot/silver", null, false),
-            new Pellet("cassiterite", "tfc:metal/ingot/tin", null, false),
-            new Pellet("bismuthinite", "tfc:metal/ingot/bismuth", null, false),
-            new Pellet("garnierite", "tfc:metal/ingot/nickel", null, false),
-            new Pellet("malachite", "tfc:metal/ingot/copper", null, false),
-            new Pellet("magnetite", "tfc:metal/ingot/cast_iron", null, false),
-            new Pellet("limonite", "tfc:metal/ingot/cast_iron", null, false),
-            new Pellet("sphalerite", "tfc:metal/ingot/zinc", null, false),
-            new Pellet("tetrahedrite", "tfc:metal/ingot/copper", null, false),
-            new Pellet("galena", "tfcm:metal/ingot/lead", "lead", false),
-            new Pellet("magnesite", "tfcm:metal/ingot/magnesium", "magnesium", false),
-            new Pellet("bauxite", "tfcm:metal/ingot/aluminum", "aluminum", false),
-            new Pellet("uraninite", "tfcm:metal/ingot/uranium", "uranium", false),
-            new Pellet("chromite", "firmalife:metal/ingot/chromium", null, true),
-            new Pellet("rutile", "tfcm:metal/ingot/titanium", "titanium", false),
-            new Pellet("zircon", "tfcm:metal/ingot/zirconium", "zirconium", false),
-            new Pellet("cobaltite", "tfcm:metal/ingot/cobalt", "cobalt", false),
-            new Pellet("stibnite", "tfcm:metal/ingot/antimony", "antimony", false),
-            new Pellet("native_platinum", "tfcm:metal/ingot/platinum", "platinum", false),
-            new Pellet("wolframite", "tfcm:metal/ingot/tungsten", "tungsten", false),
-            new Pellet("pyrolusite", "tfcm:metal/ingot/manganese", "manganese", false),
-            new Pellet("monazite", "tfcm:metal/ingot/neodymium", "neodymium", false),
-            new Pellet("thorianite", "tfcm:metal/ingot/thorium", "thorium", false),
-            new Pellet("native_iridium", "tfcm:metal/ingot/iridium", "iridium", false),
-            new Pellet("native_osmium", "tfcm:metal/ingot/osmium", "osmium", false),
-            new Pellet("spodumene", "tfcm:metal/ingot/lithium", "lithium", false),
-            new Pellet("carobbiite", "tfcm:metal/ingot/beryllium", "beryllium", false),
-            new Pellet("native_naquadah", "tfcm:metal/ingot/naquadah", "naquadah", false),
-            new Pellet("mithril_matrix", "tfcm:metal/ingot/mithril", "mithril", false),
-            new Pellet("borax", "tfcm:metal/ingot/boron", "boron", false),
-            new Pellet("desh", "tfcm:metal/ingot/desh", "desh", false),
-            new Pellet("ostrum", "tfcm:metal/ingot/ostrum", "ostrum", false),
-            new Pellet("calorite", "tfcm:metal/ingot/calorite", "calorite", false));
+            new Pellet("native_copper", "tfc:metal/ingot/copper", null),
+            new Pellet("native_gold", "tfc:metal/ingot/gold", null),
+            new Pellet("hematite", "tfc:metal/ingot/cast_iron", null),
+            new Pellet("native_silver", "tfc:metal/ingot/silver", null),
+            new Pellet("cassiterite", "tfc:metal/ingot/tin", null),
+            new Pellet("bismuthinite", "tfc:metal/ingot/bismuth", null),
+            new Pellet("garnierite", "tfc:metal/ingot/nickel", null),
+            new Pellet("malachite", "tfc:metal/ingot/copper", null),
+            new Pellet("magnetite", "tfc:metal/ingot/cast_iron", null),
+            new Pellet("limonite", "tfc:metal/ingot/cast_iron", null),
+            new Pellet("sphalerite", "tfc:metal/ingot/zinc", null),
+            new Pellet("tetrahedrite", "tfc:metal/ingot/copper", null),
+            new Pellet("galena", "tfcm:metal/ingot/lead", "lead"),
+            new Pellet("magnesite", "tfcm:metal/ingot/magnesium", "magnesium"),
+            new Pellet("bauxite", "tfcm:metal/ingot/aluminum", "aluminum"),
+            new Pellet("uraninite", "tfcm:metal/ingot/uranium", "uranium"),
+            new Pellet("chromite", "firmalife:metal/ingot/chromium", null),
+            new Pellet("rutile", "tfcm:metal/ingot/titanium", "titanium"),
+            new Pellet("zircon", "tfcm:metal/ingot/zirconium", "zirconium"),
+            new Pellet("cobaltite", "tfcm:metal/ingot/cobalt", "cobalt"),
+            new Pellet("stibnite", "tfcm:metal/ingot/antimony", "antimony"),
+            new Pellet("native_platinum", "tfcm:metal/ingot/platinum", "platinum"),
+            new Pellet("wolframite", "tfcm:metal/ingot/tungsten", "tungsten"),
+            new Pellet("pyrolusite", "tfcm:metal/ingot/manganese", "manganese"),
+            new Pellet("monazite", "tfcm:metal/ingot/neodymium", "neodymium"),
+            new Pellet("thorianite", "tfcm:metal/ingot/thorium", "thorium"),
+            new Pellet("native_iridium", "tfcm:metal/ingot/iridium", "iridium"),
+            new Pellet("native_osmium", "tfcm:metal/ingot/osmium", "osmium"),
+            new Pellet("spodumene", "tfcm:metal/ingot/lithium", "lithium"),
+            new Pellet("carobbiite", "tfcm:metal/ingot/beryllium", "beryllium"),
+            new Pellet("native_naquadah", "tfcm:metal/ingot/naquadah", "naquadah"),
+            new Pellet("mithril_matrix", "tfcm:metal/ingot/mithril", "mithril"),
+            new Pellet("borax", "tfcm:metal/ingot/boron", "boron"),
+            new Pellet("desh", "tfcm:metal/ingot/desh", "desh"),
+            new Pellet("ostrum", "tfcm:metal/ingot/ostrum", "ostrum"),
+            new Pellet("calorite", "tfcm:metal/ingot/calorite", "calorite"));
 
     public ArcFurnaceRecipes(PackOutput output, CompletableFuture<HolderLookup.Provider> registries)
     {
@@ -84,7 +82,7 @@ public final class ArcFurnaceRecipes extends RecipeProvider
             ResourceLocation result = id(row.output);
             ResourceLocation recipeId = id("tfie:arcfurnace/pellet/" + row.ore);
             add(output, recipeId, 0, input(input, 1), List.of(), result, 1,
-                    TagOutput.EMPTY, 51200, 100, row.firmalife ? "firmalife" : null,
+                    TagOutput.EMPTY, 51200, 100,
                     List.of(input, result), metals(row.metal), row.ore);
         }
 
@@ -138,12 +136,12 @@ public final class ArcFurnaceRecipes extends RecipeProvider
 
         add(output, id("tfie:arcfurnace/steel"), 1, tag("ingots/wrought_iron", 1),
                 List.of(tag("dusts/coal_coke", 1)), id("tfc:metal/ingot/steel"), 1,
-                new TagOutput(item("immersiveengineering:slag")), 204800, 400, null,
+                new TagOutput(item("immersiveengineering:slag")), 204800, 400,
                 List.of(id("tfc:metal/ingot/steel"), id("immersiveengineering:slag")), List.of(), null);
         add(output, id("tfie:arcfurnace/insulating_glass"), 0, tag("glass_blocks", 2),
                 List.of(input(id("tfcm:metal/dust/wrought_iron"), 1)),
                 id("immersiveengineering:insulating_glass"), 2, TagOutput.EMPTY, 51200, 100,
-                null, List.of(id("tfcm:metal/dust/wrought_iron"), id("immersiveengineering:insulating_glass")),
+                List.of(id("tfcm:metal/dust/wrought_iron"), id("immersiveengineering:insulating_glass")),
                 List.of(), null);
     }
 
@@ -154,7 +152,6 @@ public final class ArcFurnaceRecipes extends RecipeProvider
         String namespace = List.of("weak_steel", "weak_blue_steel", "weak_red_steel", "bismuth_bronze",
                 "black_bronze", "brass", "bronze", "rose_gold", "sterling_silver").contains(resultMetal)
                 ? "tfc" : resultMetal.equals("stainless_steel") ? "firmalife" : "tfcm";
-        String mod = List.of("hastelloy", "stainless_steel").contains(resultMetal) ? "firmalife" : null;
         ResourceLocation result = id(namespace + ":metal/ingot/" + resultMetal);
         List<ResourceLocation> items = new ArrayList<>();
         items.add(result);
@@ -179,7 +176,7 @@ public final class ArcFurnaceRecipes extends RecipeProvider
             default -> List.of();
         });
         add(output, id("tfie:arcfurnace/alloy/" + resultMetal), mode, tag("ingots/" + mainMetal, mainCount),
-                additives, result, resultCount, TagOutput.EMPTY, energy, time, mod, items,
+                additives, result, resultCount, TagOutput.EMPTY, energy, time, items,
                 metals(enabledMetals.toArray(String[]::new)), null);
     }
 
@@ -189,19 +186,19 @@ public final class ArcFurnaceRecipes extends RecipeProvider
         ResourceLocation result = id("tfcm:metal/ingot/andesite_alloy");
         add(output, id("tfie:arcfurnace/alloy/" + path), mode, input(loose, 1),
                 List.of(tag("nuggets/" + additive, 1)), result, 1, TagOutput.EMPTY, 25600, 50,
-                null, List.of(loose, result), metals("andesite_alloy", additive), null);
+                List.of(loose, result), metals("andesite_alloy", additive), null);
     }
 
     private static void add(RecipeOutput output, ResourceLocation id, int mode,
                             IngredientWithSize input, List<IngredientWithSize> additives,
                             ResourceLocation result, int count, TagOutput slag, int energy, int time,
-                            String mod, List<ResourceLocation> items, List<Metal> metals, String ore)
+                            List<ResourceLocation> items, List<Metal> metals, String ore)
     {
         ModeAwareArcFurnaceRecipe recipe = new ModeAwareArcFurnaceRecipe(
                 new TagOutputList(new TagOutput(item(result.toString()), count)), slag, List.of(),
                 time, energy, input, additives, "", mode);
         output.accept(id, recipe, null, TFIEConditions.recipeForMetals(id,
-                "Arc Furnace materials are unavailable", mod, items, List.of(), metals, ore));
+                "Arc Furnace materials are unavailable", null, items, List.of(), metals, ore));
     }
 
     private static IngredientWithSize add(String metal, int count)

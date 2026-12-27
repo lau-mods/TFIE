@@ -519,11 +519,6 @@ public final class FurnaceGameTests
                         "A Pellet with a disabled ore or output metal must not have an Arc recipe: " + ore);
                 continue;
             }
-            if(ore.equals("chromite") && !ModList.get().isLoaded("firmalife"))
-            {
-                helper.assertTrue(value == null, "Chromite Arc smelting must require FirmaLife");
-                continue;
-            }
             ModeAwareArcFurnaceRecipe recipe = cast(helper, value, ModeAwareArcFurnaceRecipe.class, ore);
             ItemStack input = item("tfcm:ore_processing/pellet/" + ore);
             ItemStack output = recipe.getBaseOutputs().getFirst();
@@ -598,12 +593,6 @@ public final class FurnaceGameTests
                 helper.assertTrue(value == null, "Super Alloy must require enabled Titanium");
                 continue;
             }
-            if((expected.path.equals("hastelloy") || expected.path.equals("stainless_steel"))
-                    && !ModList.get().isLoaded("firmalife"))
-            {
-                helper.assertTrue(value == null, expected.path + " must require FirmaLife");
-                continue;
-            }
             ModeAwareArcFurnaceRecipe recipe = cast(helper, value, ModeAwareArcFurnaceRecipe.class,
                     expected.path);
             ItemStack output = recipe.getBaseOutputs().getFirst();
@@ -672,8 +661,6 @@ public final class FurnaceGameTests
 
         List<ArcExpected> allRoutes = ARC_ALLOYS.stream()
                 .filter(route -> !isDisabledMaterialsRun() || !route.path.equals("super_alloy"))
-                .filter(route -> ModList.get().isLoaded("firmalife")
-                        || !route.path.equals("stainless_steel"))
                 .collect(java.util.stream.Collectors.toCollection(ArrayList::new));
         allRoutes.add(arc("steel", 1, "wrought_iron", 1, 1, 204800, 400));
         int combinations = 0;
@@ -709,8 +696,7 @@ public final class FurnaceGameTests
                 }
                 RecipeHolder<ArcFurnaceRecipe> selected = ArcFurnaceRecipeSelection.find(helper.getLevel(),
                         mainInput, additives, inventory);
-                if(expectedPath == null || expectedPath.equals("hastelloy")
-                        && !ModList.get().isLoaded("firmalife"))
+                if(expectedPath == null)
                     helper.assertTrue(selected == null,
                             "Mode " + mode + " unexpectedly selects " + route.main);
                 else
@@ -2034,8 +2020,6 @@ public final class FurnaceGameTests
         if(main.equals("wrought_iron") && mode == 1)
             return "steel";
         return ARC_ALLOYS.stream()
-                .filter(row -> ModList.get().isLoaded("firmalife")
-                        || !row.path.equals("stainless_steel"))
                 .filter(row -> row.main.equals(main) && row.mode == mode)
                 .map(ArcExpected::path).findFirst().orElse(null);
     }

@@ -140,14 +140,14 @@ public final class IntegrationAcceptanceGameTests
         helper.assertTrue(SharedConstants.getCurrentVersion().getName().equals("1.21.1"),
                 "The integration runtime must use Minecraft 1.21.1");
         helper.assertTrue(ModList.get().getModContainerById("neoforge").orElseThrow()
-                        .getModInfo().getVersion().toString().equals("21.1.267"),
-                "The integration runtime must use NeoForge 21.1.267");
+                        .getModInfo().getVersion().toString().equals("21.1.269"),
+                "The integration runtime must use NeoForge 21.1.269");
 
         Set<String> required = tfie.getDependencies().stream()
                 .filter(dependency -> dependency.getType() == IModInfo.DependencyType.REQUIRED)
                 .map(IModInfo.ModVersion::getModId).collect(Collectors.toSet());
         helper.assertTrue(required.equals(Set.of(
-                        "neoforge", "minecraft", "tfc", "immersiveengineering", "tfcm", "patchouli")),
+                        "neoforge", "minecraft", "tfc", "immersiveengineering", "tfcm", "patchouli", "firmalife")),
                 "Every baseline dependency must be declared required so a partial TFIE cannot start");
         for(String dependency : required)
             helper.assertTrue(ModList.get().isLoaded(dependency),
@@ -172,15 +172,14 @@ public final class IntegrationAcceptanceGameTests
         String configuration = GameTestConfig.expectedMod();
         Set<String> expected = switch(configuration)
         {
-            case "firmalife" -> Set.of("firmalife");
-            case "firmalife-ig", "disabled-materials-ig" -> Set.of("firmalife", "immersivegeology");
+            case "immersivegeology", "disabled-materials-ig" -> Set.of("immersivegeology");
             case "advancedtfctech" -> Set.of("advancedtfctech");
             case "afc" -> Set.of("afc");
             case "tfcoverdims" -> Set.of("tfcoverdims");
-            case "all" -> Set.of("firmalife", "advancedtfctech", "afc", "tfcoverdims");
+            case "all" -> Set.of("advancedtfctech", "afc", "tfcoverdims");
             default -> Set.of();
         };
-        Set<String> loaded = Set.of("firmalife", "advancedtfctech", "afc", "tfcoverdims",
+        Set<String> loaded = Set.of("advancedtfctech", "afc", "tfcoverdims",
                         "immersivegeology").stream()
                 .filter(mod -> ModList.get().isLoaded(mod)).collect(Collectors.toSet());
         helper.assertTrue(loaded.equals(expected),
@@ -190,9 +189,9 @@ public final class IntegrationAcceptanceGameTests
                 .getModInfo().getDependencies().stream()
                 .filter(dependency -> dependency.getType() == IModInfo.DependencyType.OPTIONAL)
                 .map(IModInfo.ModVersion::getModId).collect(Collectors.toSet());
-        helper.assertTrue(optionalMetadata.equals(Set.of("firmalife", "advancedtfctech",
+        helper.assertTrue(optionalMetadata.equals(Set.of("advancedtfctech",
                         "immersivegeology")),
-                "Only FirmaLife, Advanced TFC Tech and Immersive Geology may be optional metadata dependencies");
+                "Only Advanced TFC Tech and Immersive Geology may be optional metadata dependencies");
         helper.assertTrue(optionalMetadata.stream().noneMatch(Set.of("afc", "tfcoverdims")::contains),
                 "AFC and Overdims must remain runtime-only recipe conditions");
 
@@ -200,7 +199,8 @@ public final class IntegrationAcceptanceGameTests
                 "mixer/firmalife/olive_oil_water", "mixer/firmalife/tallow", "mixer/firmalife/lye",
                 "mixer/firmalife/caramel", "squeezer/firmalife/wild_honeycomb",
                 "refinery/firmalife/milk_vinegar"))
-            assertPresentExactlyWhen(helper, "tfie:" + recipe, loaded.contains("firmalife"));
+            helper.assertTrue(helper.getLevel().getRecipeManager().byKey(id("tfie:" + recipe)).isPresent(),
+                    "Missing FirmaLife recipe " + recipe);
 
         Set<String> expectedSawmills = sawmillPaths(TFC_WOODS);
         if(loaded.contains("afc"))
@@ -229,8 +229,7 @@ public final class IntegrationAcceptanceGameTests
         assertRecipeSet(helper, "metalpress/", pressExpected);
 
         Set<String> pelletExpected = PELLETS.stream().filter(ore ->
-                        !(ore.equals("chromite") && !ModList.get().isLoaded("firmalife"))
-                                && !(ore.equals("hematite") && disabledMaterials())
+                        !(ore.equals("hematite") && disabledMaterials())
                                 && !(ore.equals("rutile") && disabledMaterials()))
                 .map(ore -> "arcfurnace/pellet/" + ore)
                 .collect(Collectors.toCollection(LinkedHashSet::new));
@@ -239,8 +238,6 @@ public final class IntegrationAcceptanceGameTests
         Set<String> alloyExpected = ARC_ROUTES.stream()
                 .filter(route -> !route.path().equals("steel"))
                 .filter(route -> !disabledMaterials() || !route.path().equals("super_alloy"))
-                .filter(route -> ModList.get().isLoaded("firmalife")
-                        || !Set.of("hastelloy", "stainless_steel").contains(route.path()))
                 .map(route -> "arcfurnace/alloy/" + route.path())
                 .collect(Collectors.toCollection(LinkedHashSet::new));
         assertRecipeSet(helper, "arcfurnace/alloy/", alloyExpected);
@@ -298,8 +295,6 @@ public final class IntegrationAcceptanceGameTests
     {
         List<ArcRoute> enabled = ARC_ROUTES.stream()
                 .filter(route -> !disabledMaterials() || !route.path().equals("super_alloy"))
-                .filter(route -> ModList.get().isLoaded("firmalife")
-                        || !Set.of("hastelloy", "stainless_steel").contains(route.path()))
                 .toList();
         Set<String> keys = new HashSet<>();
         for(ArcRoute route : enabled)
@@ -510,12 +505,6 @@ public final class IntegrationAcceptanceGameTests
                         && recipeId.getPath().startsWith(prefix))
                 .map(ResourceLocation::getPath)
                 .collect(Collectors.toCollection(LinkedHashSet::new));
-    }
-
-    private static void assertPresentExactlyWhen(GameTestHelper helper, String recipeId, boolean expected)
-    {
-        helper.assertTrue(helper.getLevel().getRecipeManager().byKey(id(recipeId)).isPresent() == expected,
-                recipeId + " did not follow its optional integration condition");
     }
 
     private static boolean disabledMaterials()

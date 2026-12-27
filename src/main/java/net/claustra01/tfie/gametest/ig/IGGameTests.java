@@ -222,8 +222,7 @@ public final class IGGameTests
                 Set<String> expectedRecipes = new HashSet<>();
                 for(var id : catalog.getAsJsonArray("recipes"))
                     expectedRecipes.add(id.getAsString());
-                IGCatalog.disabledRecipeIds().stream()
-                        .filter(id -> !IGCatalog.requiresFirmalifeForDisable(id))
+                IGCatalog.disabledRecipeIds()
                         .forEach(id -> expectedRecipes.remove(id.toString()));
                 IGMetallurgyLedger.disabledCastingIds()
                         .forEach(id -> expectedRecipes.remove(id.toString()));

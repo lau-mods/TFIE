@@ -4,7 +4,6 @@ import net.claustra01.tfcm.common.condition.MetalEnabledCondition;
 import net.claustra01.tfcm.common.metal.Metal;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.conditions.ICondition;
 
 import java.util.ArrayList;
@@ -70,13 +69,12 @@ public final class ExpectedMetals
             if(outputExists(entry))
                 entries.add(entry);
         }
-        if(ModList.get().isLoaded("firmalife"))
-            for(String id : FIRMALIFE)
-            {
-                Entry entry = new Entry(id, Origin.FIRMALIFE);
-                if(outputExists(entry))
-                    entries.add(entry);
-            }
+        for(String id : FIRMALIFE)
+        {
+            Entry entry = new Entry(id, Origin.FIRMALIFE);
+            if(outputExists(entry))
+                entries.add(entry);
+        }
         return entries;
     }
 

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { captureJeiRecipes } from './open-jei-recipes.mjs';
-import { hasFirmaLife, hasImmersiveGeology } from './ig-runtime.mjs';
+import { hasImmersiveGeology } from './ig-runtime.mjs';
 
 const { scenario, command, camera, screenshot } = await import(process.env.HARNESS_E2E_LIB);
 
@@ -13,9 +13,8 @@ await scenario(async ({ clients }) => {
     throw new Error(`${options} must set lang:en_us; set MCT_CLIENT_LANGUAGE=en_us in the ${client} client environment`);
   }
 
-  if (!hasImmersiveGeology(client) || !hasFirmaLife(client)) {
-    // AC-F031-007 is verified only in the FirmaLife plus IG configuration required by F-032.
-    console.log(`AC-F031-007 skipped: ${client} does not load the FirmaLife plus Immersive Geology configuration`);
+  if (!hasImmersiveGeology(client)) {
+    console.log(`AC-F031-007 skipped: ${client} does not load Immersive Geology`);
     return;
   }
 

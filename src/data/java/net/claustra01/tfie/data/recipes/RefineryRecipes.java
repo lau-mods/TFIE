@@ -9,8 +9,6 @@ import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
-import net.neoforged.neoforge.common.conditions.NotCondition;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 import java.util.concurrent.CompletableFuture;
@@ -33,17 +31,9 @@ public final class RefineryRecipes extends RecipeProvider
                 .build(output, id("tfie:refinery/brine"));
         RefineryRecipeBuilder.builder()
                 .input(SizedFluidIngredient.of(fluid("tfc:vinegar"), 1))
-                .input(fluidTag("c:milk"), 9)
-                .output(fluid("tfc:milk_vinegar"), 10)
-                .setEnergy(50)
-                .addCondition(new NotCondition(new ModLoadedCondition("firmalife")))
-                .build(output, id("tfie:refinery/milk_vinegar"));
-        RefineryRecipeBuilder.builder()
-                .input(SizedFluidIngredient.of(fluid("tfc:vinegar"), 1))
                 .input(fluidTag("firmalife:milks"), 9)
                 .output(fluid("tfc:milk_vinegar"), 10)
                 .setEnergy(50)
-                .addCondition(new ModLoadedCondition("firmalife"))
                 .build(output, id("tfie:refinery/firmalife/milk_vinegar"));
     }
 

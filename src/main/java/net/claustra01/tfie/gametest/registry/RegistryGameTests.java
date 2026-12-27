@@ -87,18 +87,18 @@ public final class RegistryGameTests
                 .collect(Collectors.toSet());
 
         helper.assertTrue(required.equals(Set.of(
-                "neoforge", "minecraft", "tfc", "immersiveengineering", "tfcm", "patchouli")),
+                "neoforge", "minecraft", "tfc", "immersiveengineering", "tfcm", "patchouli", "firmalife")),
                 "Exactly the baseline mods must be required");
-        helper.assertTrue(optional.equals(Set.of("firmalife", "advancedtfctech", "immersivegeology")),
-                "Only FirmaLife, Advanced TFC Tech and Immersive Geology may be optional metadata dependencies");
+        helper.assertTrue(optional.equals(Set.of("advancedtfctech", "immersivegeology")),
+                "Only Advanced TFC Tech and Immersive Geology may be optional metadata dependencies");
         helper.assertTrue(dependencies.stream().noneMatch(dependency ->
                         Set.of("afc", "tfcoverdims", "jei").contains(dependency.getModId())),
                 "AFC, Overdims and JEI must not be metadata dependencies");
 
         Map<String, String> minimumVersions = Map.of(
-                "tfc", "[4.2.16,)",
+                "tfc", "[4.2.17,)",
                 "immersiveengineering", "[12.4.2-194,)",
-                "tfcm", "[2.6.8,)",
+                "tfcm", "[2.7.1,)",
                 "patchouli", "[1.21.1-93,)",
                 "firmalife", "[3.0.16,)",
                 "advancedtfctech", "[3.3,)",
@@ -232,7 +232,7 @@ public final class RegistryGameTests
         helper.assertTrue(!new ItemExistsCondition(ResourceLocation.fromNamespaceAndPath("tfie", "missing"))
                         .test(net.neoforged.neoforge.common.conditions.ICondition.IContext.EMPTY),
                 "Missing referenced items must fail instead of being substituted");
-        for(String modId : List.of("firmalife", "advancedtfctech", "afc", "tfcoverdims"))
+        for(String modId : List.of("advancedtfctech", "afc", "tfcoverdims"))
             helper.assertTrue(new ModLoadedCondition(modId)
                             .test(net.neoforged.neoforge.common.conditions.ICondition.IContext.EMPTY)
                             == ModList.get().isLoaded(modId),
@@ -240,13 +240,8 @@ public final class RegistryGameTests
         String expectedMod = GameTestConfig.expectedMod();
         if(!Set.of("minimal", "all", "disabled-materials", "disabled-materials-ig").contains(expectedMod))
         {
-            if(expectedMod.equals("firmalife-ig"))
-                helper.assertTrue(ModList.get().isLoaded("firmalife")
-                                && ModList.get().isLoaded("immersivegeology"),
-                        "The FirmaLife+IG GameTest run must load both integrations");
-            else
-                helper.assertTrue(ModList.get().isLoaded(expectedMod),
-                        "The optional GameTest run must load " + expectedMod);
+            helper.assertTrue(ModList.get().isLoaded(expectedMod),
+                    "The optional GameTest run must load " + expectedMod);
         }
         for(String itemId : List.of("afc:wood/lumber/hevea", "tfcoverdims:wood/lumber/crimson"))
         {
@@ -327,18 +322,6 @@ public final class RegistryGameTests
                                 && log.toString().contains("Arc Furnace materials are unavailable"),
                         "Reload logging must use the shipped disabled-metal and disabled-ore reasons");
             }
-            else
-            {
-                if(!ModList.get().isLoaded("firmalife"))
-                {
-                    helper.assertTrue(helper.getLevel().getRecipeManager().byKey(
-                                    ResourceLocation.parse("tfie:arcfurnace/alloy/hastelloy")).isEmpty(),
-                            "An absent optional mod must omit only its integration recipe");
-                    helper.assertTrue(log.toString().contains("tfie:arcfurnace/alloy/hastelloy")
-                                    && log.toString().contains("Arc Furnace materials are unavailable"),
-                            "Reload logging must use the shipped optional-integration reason");
-                }
-            }
 
             for(String recipeId : List.of("example:arcfurnace/missing_item",
                     "example:arcfurnace/missing_fluid"))
@@ -363,7 +346,7 @@ public final class RegistryGameTests
                     .getDependencies().stream()
                     .filter(dependency -> dependency.getType() == IModInfo.DependencyType.REQUIRED)
                     .map(IModInfo.ModVersion::getModId).collect(Collectors.toSet());
-            helper.assertTrue(required.containsAll(Set.of("tfc", "immersiveengineering", "tfcm", "patchouli"))
+            helper.assertTrue(required.containsAll(Set.of("tfc", "immersiveengineering", "tfcm", "patchouli", "firmalife"))
                             && required.stream().allMatch(mod -> ModList.get().isLoaded(mod)
                             || Set.of("minecraft", "neoforge").contains(mod)),
                     "Required mods must remain hard dependencies instead of optional recipe skips");

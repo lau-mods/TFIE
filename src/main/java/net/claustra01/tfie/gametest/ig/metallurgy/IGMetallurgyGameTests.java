@@ -63,7 +63,7 @@ public final class IGMetallurgyGameTests
 
     private static boolean unavailable()
     {
-        return !ModList.get().isLoaded(IGCatalog.MOD_ID) || !ModList.get().isLoaded("firmalife");
+        return !ModList.get().isLoaded(IGCatalog.MOD_ID);
     }
 
     /**
@@ -275,7 +275,7 @@ public final class IGMetallurgyGameTests
                 List<String> metals = targetNamespace(fluid).equals("tfcm")
                         ? List.of(targetMetal(fluid)) : List.of();
                 assertConditions(helper, generated, recipe.id(), List.of(output), List.of(fluid),
-                        metals, targetNamespace(fluid).equals("firmalife"));
+                        metals);
                 helper.assertTrue(helper.getLevel().getRecipeManager().byKey(recipe.id()).isPresent(),
                         "An adopted IG cast must load: " + recipe.id());
                 checked++;
@@ -337,8 +337,7 @@ public final class IGMetallurgyGameTests
                                 "DataGen liquid input mismatch for " + recipe.id());
                     }
                 }
-                assertConditions(helper, generated, recipe.id(), List.of(), fluids, metals,
-                        fluids.stream().anyMatch(fluid -> targetNamespace(fluid).equals("firmalife")));
+                assertConditions(helper, generated, recipe.id(), List.of(), fluids, metals);
                 helper.assertTrue(helper.getLevel().getRecipeManager().byKey(recipe.id()).isPresent(),
                         "An adopted liquid smelting recipe must load: " + recipe.id());
                 checked++;
@@ -355,7 +354,7 @@ public final class IGMetallurgyGameTests
                                 .equals("tfcm:metal/ingot/uranium"),
                         "DataGen must map the uranium calcination result to TFCM");
                 assertConditions(helper, generated, recipe.id(),
-                        List.of("tfcm:metal/ingot/uranium"), List.of(), List.of("uranium"), false);
+                        List.of("tfcm:metal/ingot/uranium"), List.of(), List.of("uranium"));
                 checked++;
             }
         }
@@ -391,8 +390,7 @@ public final class IGMetallurgyGameTests
             fluids.add(alloy.output());
             if(targetNamespace(alloy.output()).equals("tfcm"))
                 metals.add(targetMetal(alloy.output()));
-            assertConditions(helper, generated, id, List.of(), fluids, metals,
-                    fluids.stream().anyMatch(fluid -> targetNamespace(fluid).equals("firmalife")));
+            assertConditions(helper, generated, id, List.of(), fluids, metals);
 
             Object loaded = helper.getLevel().getRecipeManager().byKey(id).orElseThrow().value();
             List<SizedFluidIngredient> actual = alloyInputs(loaded);
@@ -522,14 +520,11 @@ public final class IGMetallurgyGameTests
     }
 
     private static void assertConditions(GameTestHelper helper, JsonObject generated,
-            ResourceLocation id, List<String> items, List<String> fluids, List<String> metals,
-            boolean firmalife)
+            ResourceLocation id, List<String> items, List<String> fluids, List<String> metals)
     {
         List<String> expected = new ArrayList<>();
         expected.add("logged:" + id);
         expected.add("mod:immersivegeology");
-        if(firmalife)
-            expected.add("mod:firmalife");
         for(String item : items)
             expected.add("item:" + item);
         for(String fluid : fluids)

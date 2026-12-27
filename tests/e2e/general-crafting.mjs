@@ -63,7 +63,7 @@ await scenario(async ({ clients }) => {
 
   const mods = resolve(process.env.MCT_HOME, 'clients', client, 'minecraft', 'mods');
   const firmalifeJar = readdirSync(mods).find(file => /^firmalife.*\.jar$/i.test(file));
-  const hasFirmalife = firmalifeJar !== undefined;
+  if (!firmalifeJar) throw new Error('Required FirmaLife jar not found');
   const categoryOrder = resolve(process.env.MCT_HOME, 'clients', client, 'minecraft',
       'config/jei/client/recipe-category-sort-order.ini');
   const firstCategory = readFileSync(categoryOrder, 'utf8')
@@ -83,71 +83,67 @@ await scenario(async ({ clients }) => {
   const status = await waitFor(() => mct(client, 'status', 'all'), isRecipes, 10_000);
   if (!isRecipes(status)) throw new Error('JEI did not open the Ersatz Leather crafting recipe');
   await new Promise(resolve => setTimeout(resolve, 800));
-  if (hasFirmalife) {
-    const jeiConfig = readFileSync(resolve(process.env.MCT_HOME, 'clients', client, 'minecraft',
-        'config/jei/client/default/jei-client.ini'), 'utf8');
-    if (!/centerSearch = STANDARD/.test(jeiConfig)
-        || !/\[recipes\][\s\S]*navigationMode = PAGED/.test(jeiConfig)
-        || !/recipeGuiHeight = 350/.test(jeiConfig)
-        || !/recipeGuiWidth = 198/.test(jeiConfig)) {
-      throw new Error('The Ersatz Leather review requires JEI\'s standard paged recipe layout');
-    }
-    const { width, height, scaleFactor } = await mct(client, 'screen', 'size');
-    const recipeGuiTop = 45 + Math.max(0, height - 58 - 350) / 2;
-    await mct(client, 'input', 'click', String(Math.round(width / 2 + 86)),
-        String(Math.round(recipeGuiTop + 25)));
-    await new Promise(resolve => setTimeout(resolve, 800));
-    const evidenceDirectory = mkdtempSync(join(tmpdir(), 'tfie-ersatz-'));
-    const rawHoneyTexture = join(evidenceDirectory, 'raw_honey.png');
-    const recipeCapture = join(evidenceDirectory, 'recipe.png');
-    try {
-      const yauzlPath = resolve(process.env.MCT_HOME, '../pilot/node_modules/yauzl/index.js');
-      const { default: yauzl } = await import(pathToFileURL(yauzlPath));
-      await new Promise((resolveEntry, reject) => {
-        yauzl.open(resolve(mods, firmalifeJar), { lazyEntries: true }, (openError, zip) => {
-          if (openError) return reject(openError);
-          zip.readEntry();
-          zip.on('entry', entry => {
-            if (!/assets\/firmalife\/textures\/item\/.*raw_honey\.png$/.test(entry.fileName)) {
-              zip.readEntry();
-              return;
-            }
-            zip.openReadStream(entry, async (streamError, stream) => {
-              if (streamError) return reject(streamError);
-              try {
-                await pipeline(stream, createWriteStream(rawHoneyTexture));
-                zip.close();
-                resolveEntry();
-              } catch (error) {
-                reject(error);
-              }
-            });
-          });
-          zip.on('end', () => reject(new Error('FirmaLife Raw Honey texture is unavailable')));
-          zip.on('error', reject);
-        });
-      });
-      await mct(client, 'screenshot', '--gui', '--output', recipeCapture);
-      const recipeRegion = [width / 2 - 70, height / 2 - 100, 75, 200]
-          .map(value => Math.round(value * scaleFactor))
-          .join(',');
-      const rawHoney = await mct(client, 'image', 'locate-template', recipeCapture, rawHoneyTexture,
-          '--region', recipeRegion,
-          '--scale', String(scaleFactor), '--stride', '1', '--alpha-threshold', '240');
-      if (!rawHoney.match || rawHoney.match.score > 12) {
-        throw new Error('JEI did not select tfie:crafting/ersatz_leather_firmalife');
-      }
-      await mct(client, 'input', 'mouse-move',
-          String(Math.round(rawHoney.match.center.x / scaleFactor)),
-          String(Math.round(rawHoney.match.center.y / scaleFactor)));
-      await new Promise(resolve => setTimeout(resolve, 500));
-    } finally {
-      rmSync(evidenceDirectory, { recursive: true, force: true });
-    }
+  const jeiConfig = readFileSync(resolve(process.env.MCT_HOME, 'clients', client, 'minecraft',
+      'config/jei/client/default/jei-client.ini'), 'utf8');
+  if (!/centerSearch = STANDARD/.test(jeiConfig)
+      || !/\[recipes\][\s\S]*navigationMode = PAGED/.test(jeiConfig)
+      || !/recipeGuiHeight = 350/.test(jeiConfig)
+      || !/recipeGuiWidth = 198/.test(jeiConfig)) {
+    throw new Error('The Ersatz Leather review requires JEI\'s standard paged recipe layout');
   }
-  screenshot(client, 'AC-F011-009', hasFirmalife
-    ? 'ersatz-leather-raw-honey'
-    : 'ersatz-leather-without-firmalife');
+  const { width, height, scaleFactor } = await mct(client, 'screen', 'size');
+  const recipeGuiTop = 45 + Math.max(0, height - 58 - 350) / 2;
+  await mct(client, 'input', 'click', String(Math.round(width / 2 + 86)),
+      String(Math.round(recipeGuiTop + 25)));
+  await new Promise(resolve => setTimeout(resolve, 800));
+  const evidenceDirectory = mkdtempSync(join(tmpdir(), 'tfie-ersatz-'));
+  const rawHoneyTexture = join(evidenceDirectory, 'raw_honey.png');
+  const recipeCapture = join(evidenceDirectory, 'recipe.png');
+  try {
+    const yauzlPath = resolve(process.env.MCT_HOME, '../pilot/node_modules/yauzl/index.js');
+    const { default: yauzl } = await import(pathToFileURL(yauzlPath));
+    await new Promise((resolveEntry, reject) => {
+      yauzl.open(resolve(mods, firmalifeJar), { lazyEntries: true }, (openError, zip) => {
+        if (openError) return reject(openError);
+        zip.readEntry();
+        zip.on('entry', entry => {
+          if (!/assets\/firmalife\/textures\/item\/.*raw_honey\.png$/.test(entry.fileName)) {
+            zip.readEntry();
+            return;
+          }
+          zip.openReadStream(entry, async (streamError, stream) => {
+            if (streamError) return reject(streamError);
+            try {
+              await pipeline(stream, createWriteStream(rawHoneyTexture));
+              zip.close();
+              resolveEntry();
+            } catch (error) {
+              reject(error);
+            }
+          });
+        });
+        zip.on('end', () => reject(new Error('FirmaLife Raw Honey texture is unavailable')));
+        zip.on('error', reject);
+      });
+    });
+    await mct(client, 'screenshot', '--gui', '--output', recipeCapture);
+    const recipeRegion = [width / 2 - 70, height / 2 - 100, 75, 200]
+        .map(value => Math.round(value * scaleFactor))
+        .join(',');
+    const rawHoney = await mct(client, 'image', 'locate-template', recipeCapture, rawHoneyTexture,
+        '--region', recipeRegion,
+        '--scale', String(scaleFactor), '--stride', '1', '--alpha-threshold', '240');
+    if (!rawHoney.match || rawHoney.match.score > 12) {
+      throw new Error('JEI did not select tfie:crafting/ersatz_leather_firmalife');
+    }
+    await mct(client, 'input', 'mouse-move',
+        String(Math.round(rawHoney.match.center.x / scaleFactor)),
+        String(Math.round(rawHoney.match.center.y / scaleFactor)));
+    await new Promise(resolve => setTimeout(resolve, 500));
+  } finally {
+    rmSync(evidenceDirectory, { recursive: true, force: true });
+  }
+  screenshot(client, 'AC-F011-009', 'ersatz-leather-raw-honey');
   await mct(client, 'input', 'key', 'press', 'escape');
 
   await mct(client, 'input', 'key', 'press', 'escape');

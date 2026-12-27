@@ -5,6 +5,10 @@
       "required": false
     },
     {
+      "id": "immersivegeology:plate_chromium",
+      "required": false
+    },
+    {
       "id": "immersivegeology:plate_cobalt",
       "required": false
     },
@@ -46,6 +50,10 @@
     },
     {
       "id": "immersivegeology:plate_rusty_metal",
+      "required": false
+    },
+    {
+      "id": "immersivegeology:plate_stainless_steel",
       "required": false
     },
     {

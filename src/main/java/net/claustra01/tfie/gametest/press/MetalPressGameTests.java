@@ -92,7 +92,7 @@ public final class MetalPressGameTests
         helper.assertTrue(checked == metals.size() * 5,
                 "Every available metal must provide all five shapes");
         if(!GameTestConfig.disabledMaterials())
-            helper.assertTrue(checked == (net.neoforged.fml.ModList.get().isLoaded("firmalife") ? 375 : 365),
+            helper.assertTrue(checked == 375,
                     "The full metal set must yield five recipes per metal, found " + checked);
         helper.succeed();
     }

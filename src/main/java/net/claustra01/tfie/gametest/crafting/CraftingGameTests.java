@@ -14,7 +14,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.ShapedRecipe;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -307,24 +306,18 @@ public final class CraftingGameTests
             }
 
         ResourceLocation ersatzId = id("tfie:crafting/ersatz_leather_firmalife");
-        if(ModList.get().isLoaded("firmalife"))
-        {
-            ShapedRecipe ersatz = shaped(helper, ersatzId.toString());
-            Map<Character, String> ieFabric = keys(
-                    'c', "firmalife:food/raw_honey", 'f', "immersiveengineering:hemp_fabric");
-            Map<Character, String> burlap = keys(
-                    'c', "firmalife:food/raw_honey", 'f', "tfc:burlap_cloth");
-            String[] pattern = rows("fff", "fcf", "fff");
-            helper.assertTrue(ersatz.matches(input(pattern, ieFabric), helper.getLevel())
-                            && ersatz.matches(input(pattern, burlap), helper.getLevel()),
-                    "FirmaLife ersatz leather must accept IE fabric and TFC burlap");
-            ItemStack result = ersatz.getResultItem(helper.getLevel().registryAccess());
-            helper.assertTrue(result.is(item("immersiveengineering:ersatz_leather")) && result.getCount() == 8,
-                    "One raw honey and eight fabric must produce eight ersatz leather");
-        }
-        else
-            helper.assertTrue(helper.getLevel().getRecipeManager().byKey(ersatzId).isEmpty(),
-                    "FirmaLife ersatz leather must not load without FirmaLife");
+        ShapedRecipe ersatz = shaped(helper, ersatzId.toString());
+        Map<Character, String> ieFabric = keys(
+                'c', "firmalife:food/raw_honey", 'f', "immersiveengineering:hemp_fabric");
+        Map<Character, String> burlap = keys(
+                'c', "firmalife:food/raw_honey", 'f', "tfc:burlap_cloth");
+        String[] pattern = rows("fff", "fcf", "fff");
+        helper.assertTrue(ersatz.matches(input(pattern, ieFabric), helper.getLevel())
+                        && ersatz.matches(input(pattern, burlap), helper.getLevel()),
+                "FirmaLife ersatz leather must accept IE fabric and TFC burlap");
+        ItemStack result = ersatz.getResultItem(helper.getLevel().registryAccess());
+        helper.assertTrue(result.is(item("immersiveengineering:ersatz_leather")) && result.getCount() == 8,
+                "One raw honey and eight fabric must produce eight ersatz leather");
         helper.succeed();
     }
 

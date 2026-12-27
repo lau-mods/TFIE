@@ -4,10 +4,6 @@
       "type": "tfie:logged_recipe",
       "conditions": [
         {
-          "type": "neoforge:mod_loaded",
-          "modid": "firmalife"
-        },
-        {
           "type": "neoforge:item_exists",
           "item": "tfcm:ore_processing/pellet/chromite"
         },

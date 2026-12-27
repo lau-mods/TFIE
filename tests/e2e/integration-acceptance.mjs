@@ -39,21 +39,22 @@ await scenario(async ({ clients }) => {
   screenshot(client, 'AC-F029-001', 'tfie-alloy-kiln-screen-and-items');
   await mct(client, 'input', 'key', 'press', 'escape');
 
-  const optionalItems = [['tfie:treated_wood_lumber', 0]];
-  if (configuration === 'firmalife' || configuration === 'all') {
-    optionalItems.push(['firmalife:food/raw_honey', 1], ['firmalife:metal/ingot/chromium', 2]);
-  }
+  const items = [
+    ['tfie:treated_wood_lumber', 0],
+    ['firmalife:food/raw_honey', 1],
+    ['firmalife:metal/ingot/chromium', 2],
+  ];
   if (configuration === 'advancedtfctech' || configuration === 'all') {
-    optionalItems.push(['tfc:metal/block/steel', 3], ['immersiveengineering:light_engineering', 4]);
+    items.push(['tfc:metal/block/steel', 3], ['immersiveengineering:light_engineering', 4]);
   }
   if (configuration === 'afc' || configuration === 'all') {
-    optionalItems.push(['afc:wood/lumber/hevea', 5], ['afc:wood/lumber/fig', 6]);
+    items.push(['afc:wood/lumber/hevea', 5], ['afc:wood/lumber/fig', 6]);
   }
   if (configuration === 'tfcoverdims' || configuration === 'all') {
-    optionalItems.push(['tfcoverdims:wood/lumber/crimson', 7], ['tfcoverdims:wood/lumber/warped', 8]);
+    items.push(['tfcoverdims:wood/lumber/crimson', 7], ['tfcoverdims:wood/lumber/warped', 8]);
   }
   command(client, 'clear @s');
-  for (const [item, slot] of optionalItems) {
+  for (const [item, slot] of items) {
     command(client, `item replace entity @s hotbar.${slot} with ${item}`);
   }
   await mct(client, 'input', 'key', 'press', 'e');

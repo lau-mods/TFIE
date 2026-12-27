@@ -22,7 +22,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.conditions.ICondition;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.apache.logging.log4j.LogManager;
@@ -62,17 +61,16 @@ public final class MetalGameTests
     public static void metal_table_and_standard_outputs(GameTestHelper helper)
     {
         List<ExpectedMetals.Entry> metals = ExpectedMetals.available();
-        boolean firmalifeLoaded = net.neoforged.fml.ModList.get().isLoaded("firmalife");
         long firmalife = metals.stream()
                 .filter(entry -> entry.origin() == ExpectedMetals.Origin.FIRMALIFE).count();
         long enabledTfcm = ExpectedMetals.TFCM.stream().filter(ExpectedMetals::metalEnabled).count();
         helper.assertTrue(metals.stream()
                         .filter(entry -> entry.origin() == ExpectedMetals.Origin.TFC).count() == 19,
                 "All nineteen TFC shaped metals must be present");
-        helper.assertTrue(firmalife == (firmalifeLoaded ? 2 : 0),
+        helper.assertTrue(firmalife == 2,
                 "FirmaLife must contribute exactly two metals");
         helper.assertTrue(metals.size() == 19 + enabledTfcm + firmalife,
-                "The metal set must be exactly the TFC, enabled TFCM and installed FirmaLife metals");
+                "The metal set must be exactly the TFC, enabled TFCM and FirmaLife metals");
         if(!GameTestConfig.disabledMaterials())
             helper.assertTrue(enabledTfcm == 54, "Every TFCM shaped metal must be available by default");
 
@@ -212,7 +210,7 @@ public final class MetalGameTests
                     .filter(id -> id.getNamespace().equals(TFIE.MOD_ID)
                             && id.getPath().startsWith("metalpress/"))
                     .count();
-            helper.assertTrue(presses == (ModList.get().isLoaded("firmalife") ? 74L : 72L) * 5,
+            helper.assertTrue(presses == 74L * 5,
                     "Disabling one metal must drop only its five recipes, found " + presses);
             helper.succeed();
         });

@@ -51,7 +51,7 @@ public final class MetalPressRecipes extends RecipeProvider
                         .setEnergy(2400)
                         .addCondition(TFIEConditions.recipe(id,
                                 shape.id + " shape for " + metal.id() + " is unavailable",
-                                metal.origin() == MetalTable.Origin.FIRMALIFE ? "firmalife" : null,
+                                null,
                                 List.of(ingot, result), List.of(), metal.tfcmMetal(), null))
                         .build(output, id);
             }

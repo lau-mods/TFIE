@@ -31,7 +31,7 @@ side="BOTH"
 [[dependencies.${mod_id}]]
 modId="tfc"
 type="required"
-versionRange="[4.2.16,)"
+versionRange="[4.2.17,)"
 ordering="AFTER"
 side="BOTH"
 
@@ -58,7 +58,7 @@ side="BOTH"
 
 [[dependencies.${mod_id}]]
 modId="firmalife"
-type="optional"
+type="required"
 versionRange="[3.0.16,)"
 ordering="AFTER"
 side="BOTH"

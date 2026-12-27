@@ -38,7 +38,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.capabilities.BlockCapability;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -78,9 +77,8 @@ public final class NonMetalRecipeGameTests
     @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID)
     public static void squeezer_seed_table(GameTestHelper helper)
     {
-        long expectedCount = 23 + (ModList.get().isLoaded("firmalife") ? 1 : 0);
-        helper.assertTrue(tfieRecipeCount(helper, "squeezer/") == expectedCount,
-                "The loaded configuration has the wrong number of Squeezer recipes");
+        helper.assertTrue(tfieRecipeCount(helper, "squeezer/") == 24,
+                "Expected 23 seed recipes and one Wild Honeycomb recipe");
         for(String crop : SQUEEZER_CROPS)
         {
             SqueezerRecipe recipe = recipe(helper, "tfie:squeezer/" + crop, SqueezerRecipe.class);
@@ -135,25 +133,17 @@ public final class NonMetalRecipeGameTests
     @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID)
     public static void firmalife_fermentation_chain(GameTestHelper helper)
     {
-        boolean loaded = ModList.get().isLoaded("firmalife");
-        helper.assertTrue((optionalRecipe(helper, "tfie:fermenter/raw_honey") != null) == loaded,
-                "Raw Honey fermentation must follow the FirmaLife load condition");
-        helper.assertTrue((optionalRecipe(helper, "tfie:squeezer/firmalife/wild_honeycomb") != null) == loaded,
-                "Wild Honeycomb squeezing must follow the FirmaLife load condition");
-        if(loaded)
-        {
-            FermenterRecipe fermenter = recipe(helper, "tfie:fermenter/raw_honey", FermenterRecipe.class);
-            assertFermenter(helper, fermenter, "firmalife:food/raw_honey", 250, "Raw Honey");
-            SqueezerRecipe squeezer = recipe(helper, "tfie:squeezer/firmalife/wild_honeycomb",
-                    SqueezerRecipe.class);
-            assertMachineValues(helper, squeezer.getBaseEnergy(), squeezer.getBaseTime(), 6400, 80,
-                    "Wild Honeycomb Squeezer");
-            ItemStack result = squeezer.itemOutput.get();
-            helper.assertTrue(squeezer.input.test(item("firmalife:wild_honeycomb"))
-                            && result.is(item("firmalife:food/raw_honey").getItem()) && result.getCount() == 1
-                            && squeezer.fluidOutput.isEmpty(),
-                    "Wild Honeycomb must yield one solid Raw Honey and no fluid");
-        }
+        FermenterRecipe fermenter = recipe(helper, "tfie:fermenter/raw_honey", FermenterRecipe.class);
+        assertFermenter(helper, fermenter, "firmalife:food/raw_honey", 250, "Raw Honey");
+        SqueezerRecipe squeezer = recipe(helper, "tfie:squeezer/firmalife/wild_honeycomb",
+                SqueezerRecipe.class);
+        assertMachineValues(helper, squeezer.getBaseEnergy(), squeezer.getBaseTime(), 6400, 80,
+                "Wild Honeycomb Squeezer");
+        ItemStack result = squeezer.itemOutput.get();
+        helper.assertTrue(squeezer.input.test(item("firmalife:wild_honeycomb"))
+                        && result.is(item("firmalife:food/raw_honey").getItem()) && result.getCount() == 1
+                        && squeezer.fluidOutput.isEmpty(),
+                "Wild Honeycomb must yield one solid Raw Honey and no fluid");
         helper.succeed();
     }
 
@@ -365,12 +355,6 @@ public final class NonMetalRecipeGameTests
                 new String[]{"tfc:powder/salt"});
         assertRefinery(helper, "tfie:refinery/brine", "tfc:vinegar", 1, "tfc:salt_water", 9,
                 "tfc:brine", 10);
-        boolean firmalife = ModList.get().isLoaded("firmalife");
-        helper.assertTrue((optionalRecipe(helper, "tfie:refinery/milk_vinegar") == null) == firmalife,
-                "Base Milk Vinegar must load only without FirmaLife");
-        if(!firmalife)
-            assertRefinery(helper, "tfie:refinery/milk_vinegar", "tfc:vinegar", 1, "minecraft:milk", 9,
-                    "tfc:milk_vinegar", 10);
         helper.assertTrue(fluid("immersiveengineering:redstone_acid").is(TagKey.create(
                         net.minecraft.core.registries.Registries.FLUID, id("tfc:usable_in_barrel"))),
                 "Redstone Acid must remain in a barrel after the instant reaction");
@@ -380,33 +364,24 @@ public final class NonMetalRecipeGameTests
     @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID)
     public static void firmalife_chemical_table(GameTestHelper helper)
     {
-        boolean loaded = ModList.get().isLoaded("firmalife");
-        for(String path : new String[]{"olive_oil_water", "tallow", "lye", "caramel"})
-            helper.assertTrue((optionalRecipe(helper, "tfie:mixer/firmalife/" + path) != null) == loaded,
-                    path + " must follow the FirmaLife load condition");
-        helper.assertTrue((optionalRecipe(helper, "tfie:refinery/firmalife/milk_vinegar") != null) == loaded,
-                "FirmaLife Milk Vinegar must follow the FirmaLife load condition");
-        if(loaded)
-        {
-            assertMixer(helper, "firmalife/olive_oil_water", 1, "minecraft:water", 200,
-                    "tfc:olive_oil_water", 200, 800, new String[]{"tfc:olive_paste"});
-            assertMixer(helper, "firmalife/tallow", 1, "minecraft:water", 200, "tfc:tallow", 200, 800,
-                    new String[]{"tfc:blubber"});
-            assertMixer(helper, "firmalife/lye", 1, "minecraft:water", 200, "tfc:lye", 200, 800,
-                    new String[]{"tfc:powder/wood_ash"});
-            assertMixer(helper, "firmalife/caramel", 1, "firmalife:sugar_water", 1000,
-                    "firmalife:caramel", 1000, 3200, new String[]{"firmalife:food/butter"});
-            MixerRecipe caramel = recipe(helper, "tfie:mixer/firmalife/caramel", MixerRecipe.class);
-            helper.assertTrue(caramel.itemInputs.getFirst().test(item("firmalife:food/butter")),
-                    "Fresh Butter must match the Caramel recipe");
-            helper.assertTrue(!caramel.itemInputs.getFirst().test(
-                            FoodCapability.setRotten(item("firmalife:food/butter"))),
-                    "Rotten Butter must not match the Caramel recipe");
-            assertRefinery(helper, "tfie:refinery/firmalife/milk_vinegar", "tfc:vinegar", 1,
-                    "firmalife:goat_milk", 9, "tfc:milk_vinegar", 10);
-            helper.assertTrue(optionalRecipe(helper, "tfie:refinery/milk_vinegar") == null,
-                    "Base and FirmaLife Milk Vinegar recipes must never load together");
-        }
+        assertMixer(helper, "firmalife/olive_oil_water", 1, "minecraft:water", 200,
+                "tfc:olive_oil_water", 200, 800, new String[]{"tfc:olive_paste"});
+        assertMixer(helper, "firmalife/tallow", 1, "minecraft:water", 200, "tfc:tallow", 200, 800,
+                new String[]{"tfc:blubber"});
+        assertMixer(helper, "firmalife/lye", 1, "minecraft:water", 200, "tfc:lye", 200, 800,
+                new String[]{"tfc:powder/wood_ash"});
+        assertMixer(helper, "firmalife/caramel", 1, "firmalife:sugar_water", 1000,
+                "firmalife:caramel", 1000, 3200, new String[]{"firmalife:food/butter"});
+        MixerRecipe caramel = recipe(helper, "tfie:mixer/firmalife/caramel", MixerRecipe.class);
+        helper.assertTrue(caramel.itemInputs.getFirst().test(item("firmalife:food/butter")),
+                "Fresh Butter must match the Caramel recipe");
+        helper.assertTrue(!caramel.itemInputs.getFirst().test(
+                        FoodCapability.setRotten(item("firmalife:food/butter"))),
+                "Rotten Butter must not match the Caramel recipe");
+        assertRefinery(helper, "tfie:refinery/firmalife/milk_vinegar", "tfc:vinegar", 1,
+                "firmalife:goat_milk", 9, "tfc:milk_vinegar", 10);
+        helper.assertTrue(optionalRecipe(helper, "tfie:refinery/milk_vinegar") == null,
+                "Base and FirmaLife Milk Vinegar recipes must never load together");
         helper.succeed();
     }
 

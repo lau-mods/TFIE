@@ -7714,9 +7714,9 @@
         },
         {
             "id": "immersivegeology:gear_chromium",
-            "kind": "inherited",
-            "category": "inherited",
-            "source": "tfcm:tfc/item_size/chromium/gear.json",
+            "kind": "explicit",
+            "category": "gear",
+            "source": "tfie:explicit",
             "size": "large",
             "weight": "heavy"
         },
@@ -7834,9 +7834,9 @@
         },
         {
             "id": "immersivegeology:gear_stainless_steel",
-            "kind": "inherited",
-            "category": "inherited",
-            "source": "tfcm:tfc/item_size/stainless_steel/gear.json",
+            "kind": "explicit",
+            "category": "gear",
+            "source": "tfie:explicit",
             "size": "large",
             "weight": "heavy"
         },
@@ -13594,9 +13594,9 @@
         },
         {
             "id": "immersivegeology:nugget_chromium",
-            "kind": "inherited",
-            "category": "inherited",
-            "source": "tfcm:tfc/item_size/chromium/nugget.json",
+            "kind": "explicit",
+            "category": "nugget",
+            "source": "tfie:explicit",
             "size": "tiny",
             "weight": "very_light"
         },
@@ -13682,9 +13682,9 @@
         },
         {
             "id": "immersivegeology:nugget_stainless_steel",
-            "kind": "inherited",
-            "category": "inherited",
-            "source": "tfcm:tfc/item_size/stainless_steel/nugget.json",
+            "kind": "explicit",
+            "category": "nugget",
+            "source": "tfie:explicit",
             "size": "tiny",
             "weight": "very_light"
         },
@@ -13986,9 +13986,9 @@
         },
         {
             "id": "immersivegeology:plate_chromium",
-            "kind": "inherited",
-            "category": "inherited",
-            "source": "tfcm:tfc/item_size/chromium/plate.json",
+            "kind": "explicit",
+            "category": "plate",
+            "source": "tfie:explicit",
             "size": "normal",
             "weight": "medium"
         },
@@ -14082,9 +14082,9 @@
         },
         {
             "id": "immersivegeology:plate_stainless_steel",
-            "kind": "inherited",
-            "category": "inherited",
-            "source": "tfcm:tfc/item_size/stainless_steel/plate.json",
+            "kind": "explicit",
+            "category": "plate",
+            "source": "tfie:explicit",
             "size": "normal",
             "weight": "medium"
         },
@@ -23370,9 +23370,9 @@
         },
         {
             "id": "immersivegeology:wire_stainless_steel",
-            "kind": "inherited",
-            "category": "inherited",
-            "source": "tfcm:tfc/item_size/stainless_steel/wire.json",
+            "kind": "explicit",
+            "category": "wire",
+            "source": "tfie:explicit",
             "size": "small",
             "weight": "light"
         },

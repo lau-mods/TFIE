@@ -33,6 +33,10 @@
       "required": false
     },
     {
+      "id": "immersivegeology:wire_stainless_steel",
+      "required": false
+    },
+    {
       "id": "immersivegeology:wire_tin",
       "required": false
     },

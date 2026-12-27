@@ -519,6 +519,33 @@
         "tests/acceptance.json",
         "tests/e2e/ig-metallurgy.mjs"
       ]
+    },
+    {
+      "id": "M19",
+      "features": [
+        "F-033"
+      ],
+      "dependsOn": [
+        "M01",
+        "M05"
+      ],
+      "approach": "**Server config and startup snapshot.** Extend the existing SERVER config with `excavator.replaceMineralDeposits` (boolean, default true) and `excavator.minimumVeinSize` (integer, default 20, range 0..Integer.MAX_VALUE), and update the ConfigGameTests schema check from four to six keys with their defaults and ranges. Snapshot these values and the YAML inputs at server start; config and YAML edits take effect only after a restart and are not reread on `/reload`. Keep ore/worldgen registration and the existing IG mineral-generation defaults untouched.\n\n**TFCM YAML candidates.** Reuse TFCM's loaded and validated vein definitions instead of duplicating YAML parsing. Resolve dimension files exactly as specified: `config/tfcm/overworld.yaml`, `config/tfcm/minecraft/the_nether.yaml`, `config/tfcm/minecraft/the_end.yaml`, and `config/tfcm/<namespace>/<path>.yaml` for mod dimensions. Filter out geodes, disabled ores, definitions with unresolved blocks, and entries below `minimumVeinSize` (0 accepts all). Use `size` for Cluster/Disc and `radius` for Pipe. Keep each YAML vein entry as an individual candidate even when the ore is shared or differs only by Surface/Normal/Rich, and assign weight `1 / rarity`. Missing, empty, or fully filtered files produce zero candidates for that dimension. Cache the startup snapshot per dimension.\n\n**Effective Mineral Mix and persistence.** Use narrow IE mixins/accessors to intercept Mineral Mix visibility/reload and Excavator deposit lookup/selection. When replacement is enabled, hide all upstream Mineral Mixes (IE's 23 standards, Super Mineral Vein, other mods and data packs) on initial load and after datapack reload, exposing only the TFIE definitions derived from the startup YAML snapshot. On reload, reapply that snapshot and suppression rather than rereading YAML. When replacement is disabled, leave or restore IE's original definitions and generation/mining rules unchanged, including all upstream and third-party definitions. Continue using IE for deposit positions, radius, frequency, FE, reserves, initial consumption, and depletion. Identify TFIE deposits by dimension ID plus YAML vein ID and persist that key with IE's position, radius, YAML vein ID, consumed reserves, and depleted state. Resolve the current definition dynamically during core sampling and mining so ore/grade/rock/density changes apply to existing same-ID deposits, `rarity` changes affect only new deposits, and removed/filtered/replacement-disabled deposits remain saved but untargetable. Present the YAML `name` as a translated component through TFIE/TFCM's translation key convention in IE's standard Core Sample Drill/Core Sample display; add en_us entries only for TFIE-owned keys, never hard-coded display text.\n\n**Mining and drops.** Supply `density` as the base success chance on IE's existing roll so IE's distance-based failure check still applies. Pick one host rock uniformly from `rocks`, falling back to the same dimension file's `hostrocks`. On success, select one block using TFCM's host-rock-aware expansion of `blocks` weight and tier, then evaluate that block's loot table each time with an unenchanted Netherite Pickaxe in a server-side loot context. Emit all rolled item stacks unchanged with no XP and no block mutation, covering graded ores, ungraded ores, and Ancient Debris uniformly. On failure, evaluate the selected host rock's block loot table with the same tool through a helper that omits TFC's `TFCLoot.ISOLATED` condition, keep only item stacks matching `c:stones/loose` or the four `tfc:stones/loose/*` rock-type tags, and emit their rolled counts as junk; yield an empty bucket when no loose rock is rolled. The tag filter naturally supports Overdims loose rocks without a host-rock mapping table. Feed results into IE's existing excavator output/bucket handling and leave IE's power, storage, and depletion rules intact.\n\n**Tests and acceptance.** Add GameTest run profiles and fixtures for the three vanilla dimensions plus a custom-dimension path, a test datapack/foreign-namespace Mineral Mix, replace-on with minimum 20, minimum 0, replace-off, base and Overdims configurations, and real prepare/verify server-restart pairs that mutate YAML/config between processes. GameTests cover AC-F033-001 through AC-F033-005: replacement and reload suppression/restoration; dimension-specific candidates, size boundaries, exclusions, empty cases, and seeded 4:1 and 3:1 selection checks; density and distance-based success, weighted ore/grade rolls, repeated loot-table comparison, zero XP, and untouched world blocks; equal host-rock odds and ISOLATED-free loose-rock drops with and without Overdims; saved position/radius/id/reserves/depletion across restarts and config/YAML mutations. Add `tests/e2e/excavator-veins.mjs` for AC-F033-006 with dedicated server/client, a translated fixture vein, Core Sample Drill, Excavator, Bucket Wheel, power and output, verifying the translated Core Sample name, success/failure output, FE consumption, reserve depletion, and exhaustion behavior with screenshots. Register every AC in `tests/acceptance.json`. Verify with `./gradlew build` and the relevant GameTest and E2E profiles.",
+      "scope": [
+        "src/main/java/net/claustra01/tfie/config/TFIEConfig.java",
+        "src/main/java/net/claustra01/tfie/TFIE.java",
+        "src/main/java/net/claustra01/tfie/common/excavator/",
+        "src/main/java/net/claustra01/tfie/mixin/excavator/",
+        "src/main/resources/tfie.mixins.json",
+        "src/data/java/net/claustra01/tfie/data/LangProvider.java",
+        "src/generated/resources/assets/tfie/lang/en_us.json",
+        "src/main/java/net/claustra01/tfie/gametest/GameTestConfig.java",
+        "src/main/java/net/claustra01/tfie/gametest/config/ConfigGameTests.java",
+        "src/main/java/net/claustra01/tfie/gametest/excavator/",
+        "tests/fixtures/excavator/",
+        "build.gradle (excavator GameTest/restart profiles and fixture staging only)",
+        "tests/acceptance.json",
+        "tests/e2e/excavator-veins.mjs"
+      ]
     }
   ]
 }

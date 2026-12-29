@@ -45,8 +45,9 @@ public final class ExpectedMetals
     public static final List<String> FIRMALIFE = List.of("chromium", "stainless_steel");
 
     public static final List<String> INGOT_ONLY = List.of(
-            "pig_iron", "weak_steel", "weak_blue_steel", "weak_red_steel", "high_carbon_steel",
-            "high_carbon_black_steel", "high_carbon_blue_steel", "high_carbon_red_steel", "unknown");
+            "pig_iron", "weak_steel", "weak_blue_steel", "weak_red_steel", "weak_tungsten_steel",
+            "high_carbon_steel", "high_carbon_black_steel", "high_carbon_blue_steel",
+            "high_carbon_red_steel", "high_carbon_tungsten_steel", "unknown");
 
     public static final List<String> SHAPES = List.of("plate", "sheet", "rod", "wire", "gear");
 

@@ -67,6 +67,8 @@ public final class IntegrationAcceptanceGameTests
             arc("weak_red_steel", 2, "tfc:metal/ingot/black_steel", 10,
                     ingredient("tfc:metal/ingot/steel", 5), ingredient("tfc:metal/ingot/brass", 2),
                     ingredient("tfc:metal/ingot/rose_gold", 3)),
+            arc("weak_tungsten_steel", 3, "tfc:metal/ingot/black_steel", 1,
+                    ingredient("tfcm:metal/ingot/tungsten", 1)),
             arc("constantan", 5, "tfc:metal/ingot/copper", 1, ingredient("tfc:metal/ingot/nickel", 1)),
             arc("electrum", 2, "tfc:metal/ingot/gold", 1, ingredient("tfc:metal/ingot/silver", 1)),
             arc("invar", 2, "tfc:metal/ingot/wrought_iron", 2, ingredient("tfc:metal/ingot/nickel", 1)),
@@ -279,8 +281,8 @@ public final class IntegrationAcceptanceGameTests
         assertRecipeSet(helper, "sawmill/", woodExpected);
         if("all".equals(System.getProperty("tfie.gametest.expectedMod")))
             helper.assertTrue(pressExpected.size() == 375 && pelletExpected.size() == 38
-                            && alloyExpected.size() == 26 && woodExpected.size() == 144,
-                    "The all-mod configuration must reach the 375/38/26/144 maxima");
+                            && alloyExpected.size() == 27 && woodExpected.size() == 144,
+                    "The all-mod configuration must reach the 375/38/27/144 maxima");
         if(disabledMaterials())
         {
             helper.assertTrue(pressExpected.stream().noneMatch(path -> path.endsWith("/titanium"))

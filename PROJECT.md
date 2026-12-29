@@ -2766,7 +2766,7 @@ TFCMの追加金属は次の54種である。各金属は設定で有効な場�
 | Extreme Alloy | `extreme_alloy` | 2000 | 6 |
 | Hard Carbon | `hard_carbon` | 1600 | 5 |
 
-TFCMは上表とは別に中間素材 `tfcm:metal/ingot/high_carbon_tungsten_steel` を登録する。このアイテムは `tungsten_steel` が有効な場合に存在するIngot専用素材であり、上表の54種やMetal Pressの対応集合へ加えない。
+TFCMは上表とは別に中間素材 `tfcm:metal/ingot/weak_tungsten_steel` と `tfcm:metal/ingot/high_carbon_tungsten_steel` を登録する。これらは `tungsten_steel` が有効な場合に存在するIngot専用素材であり、上表の54種やMetal Pressの対応集合へ加えない。`weak_tungsten_steel` はArc Furnaceの配合出力として使用する。
 
 FirmaLifeから `chromium` と `stainless_steel` を追加する。基準融点はそれぞれ1,250℃と1,540℃、基準鍛造tierはともに4とする。
 
@@ -2936,6 +2936,7 @@ TFIE標準の鉱石製錬の入力はPelletだけとする。IGの化学処理�
 | Weak Steel | 1 | Steel 6個 | Nickel 2個、Black Bronze 2個 | 10 | 256,000 | 500 |
 | Weak Blue Steel | 1 | Black Steel 10個 | Steel 5個、Bismuth Bronze 2個、Sterling Silver 3個 | 20 | 512,000 | 1,000 |
 | Weak Red Steel | 2 | Black Steel 10個 | Steel 5個、Brass 2個、Rose Gold 3個 | 20 | 512,000 | 1,000 |
+| Weak Tungsten Steel | 3 | Black Steel 1個 | Tungsten 1個 | 2 | 51,200 | 100 |
 | Constantan | 5 | Copper 1個 | Nickel 1個 | 2 | 51,200 | 100 |
 | Electrum | 2 | Gold 1個 | Silver 1個 | 2 | 51,200 | 100 |
 | Invar | 2 | Wrought Iron 2個 | Nickel 1個 | 3 | 51,200 | 100 |
@@ -2954,7 +2955,7 @@ TFIE標準の鉱石製錬の入力はPelletだけとする。IGの化学処理�
 | Tough Alloy | 1 | Ferroboron 1個 | Lithium 1個 | 2 | 51,200 | 100 |
 | Zircaloy | 1 | Zirconium 7個 | Tin 1個 | 8 | 204,800 | 400 |
 
-金属合金は24種類、Andesite Alloyは2経路とする。HastelloyとStainless SteelはFirmaLifeのChromiumを使用する。各配合に追加のFlux、炭素材、Slag、確率副産物を設けない。
+金属合金は25種類、Andesite Alloyは2経路とする。HastelloyとStainless SteelはFirmaLifeのChromiumを使用する。各配合に追加のFlux、炭素材、Slag、確率副産物を設けない。
 
 Andesite AlloyはLoose Andesite 1個とZincまたはTin Nugget 1個からIngot 1個を生成する。Tungsten Steel、Netherite、Signalum等について、上表にない合金製法をTFIEから追加しない。
 
@@ -3015,7 +3016,7 @@ Arc Furnaceの主入力0〜11の任意の1枠へBlueprintを置く。専用ス�
 | Gold | Rose Gold | Electrum | 対象なし | 対象なし | 対象なし |
 | Silver | Sterling Silver | 対象なし | 対象なし | 対象なし | 対象なし |
 | Steel | Weak Steel | Stainless Steel | High Speed Steel | 対象なし | 対象なし |
-| Black Steel | Weak Blue Steel | Weak Red Steel | 対象なし | 対象なし | 対象なし |
+| Black Steel | Weak Blue Steel | Weak Red Steel | Weak Tungsten Steel | 対象なし | 対象なし |
 | Nickel | 対象なし | Hastelloy | 対象なし | 対象なし | 対象なし |
 | Wrought Iron | Steel | Invar | HSLA Steel | 対象なし | 対象なし |
 | Osmium | Osmiridium | 対象なし | 対象なし | 対象なし | 対象なし |

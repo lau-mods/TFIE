@@ -175,6 +175,7 @@ public final class FurnaceGameTests
             arc("weak_steel", 1, "steel", 6, 10, 256000, 500),
             arc("weak_blue_steel", 1, "black_steel", 10, 20, 512000, 1000),
             arc("weak_red_steel", 2, "black_steel", 10, 20, 512000, 1000),
+            arc("weak_tungsten_steel", 3, "black_steel", 1, 2, 51200, 100),
             arc("constantan", 5, "copper", 1, 2, 51200, 100),
             arc("electrum", 2, "gold", 1, 2, 51200, 100),
             arc("invar", 2, "wrought_iron", 2, 3, 51200, 100),
@@ -1951,6 +1952,7 @@ public final class FurnaceGameTests
             case "weak_blue_steel" -> additives("steel", 5, "bismuth_bronze", 2,
                     "sterling_silver", 3);
             case "weak_red_steel" -> additives("steel", 5, "brass", 2, "rose_gold", 3);
+            case "weak_tungsten_steel" -> additives("tungsten", 1);
             case "constantan" -> additives("nickel", 1);
             case "electrum" -> additives("silver", 1);
             case "invar" -> additives("nickel", 1);

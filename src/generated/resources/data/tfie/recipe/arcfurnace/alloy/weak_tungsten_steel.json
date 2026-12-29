@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/weak_tungsten_steel"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "tungsten_steel"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "tungsten"
+        }
+      ],
+      "reason": "Arc Furnace materials are unavailable",
+      "recipe": "tfie:arcfurnace/alloy/weak_tungsten_steel"
+    }
+  ],
+  "type": "tfie:arc_furnace",
+  "additives": [
+    {
+      "tag": "c:ingots/tungsten"
+    }
+  ],
+  "energy": 51200,
+  "input": {
+    "tag": "c:ingots/black_steel"
+  },
+  "mode": 3,
+  "results": [
+    {
+      "count": 2,
+      "id": "tfcm:metal/ingot/weak_tungsten_steel"
+    }
+  ],
+  "time": 100
+}

@@ -105,6 +105,8 @@ public final class ArcFurnaceRecipes extends RecipeProvider
         alloy(output, "weak_red_steel", 2, "black_steel", 10,
                 List.of(add("steel", 5), add("brass", 2), add("rose_gold", 3)),
                 20, 512000, 1000);
+        alloy(output, "weak_tungsten_steel", 3, "black_steel", 1,
+                List.of(add("tungsten", 1)), 2, 51200, 100);
         alloy(output, "constantan", 5, "copper", 1, List.of(add("nickel", 1)), 2, 51200, 100);
         alloy(output, "electrum", 2, "gold", 1, List.of(add("silver", 1)), 2, 51200, 100);
         alloy(output, "invar", 2, "wrought_iron", 2, List.of(add("nickel", 1)), 3, 51200, 100);
@@ -168,6 +170,7 @@ public final class ArcFurnaceRecipes extends RecipeProvider
             case "weak_steel" -> List.of("nickel", "black_bronze");
             case "weak_blue_steel" -> List.of("steel", "bismuth_bronze", "sterling_silver");
             case "weak_red_steel" -> List.of("steel", "brass", "rose_gold");
+            case "weak_tungsten_steel" -> List.of("tungsten_steel", "tungsten");
             case "constantan", "invar" -> List.of("nickel");
             case "electrum" -> List.of("silver");
             case "osmiridium" -> List.of("iridium");

@@ -4172,6 +4172,7 @@ IEの流体材料 `IngredientFluidStack` に表示する候補は、`#tfc:fluid_
 
 | レシピID | 材料ID | 成長倍率 |
 |---|---|---:|
+| `tfie:fertilizer/apatite` | `tfcm:powder/apatite` | 1.2 |
 | `tfie:fertilizer/compost` | `tfc:compost` | 1.2 |
 | `tfie:fertilizer/guano` | `tfc:groundcover/guano` | 1.3 |
 | `tfie:fertilizer/pure_nitrogen` | `tfc:pure_nitrogen` | 1.2 |

@@ -142,6 +142,7 @@ public final class FertilizerGameTests
     public static void cloche_fertilizer_modifiers(GameTestHelper helper)
     {
         Map<String, Float> expected = Map.of(
+                "apatite", 1.2F,
                 "compost", 1.2F,
                 "guano", 1.3F,
                 "pure_nitrogen", 1.2F,
@@ -151,6 +152,7 @@ public final class FertilizerGameTests
                 "sylvite", 1.2F,
                 "wood_ash", 1.1F);
         Map<String, String> items = Map.of(
+                "apatite", "tfcm:powder/apatite",
                 "compost", "tfc:compost",
                 "guano", "tfc:groundcover/guano",
                 "pure_nitrogen", "tfc:pure_nitrogen",

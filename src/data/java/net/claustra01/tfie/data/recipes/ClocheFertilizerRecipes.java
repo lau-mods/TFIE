@@ -16,6 +16,7 @@ import java.util.concurrent.CompletableFuture;
 public final class ClocheFertilizerRecipes extends RecipeProvider
 {
     private static final List<FertilizerEntry> FERTILIZERS = List.of(
+            new FertilizerEntry("apatite", "tfcm:powder/apatite", 1.2F),
             new FertilizerEntry("compost", "tfc:compost", 1.2F),
             new FertilizerEntry("guano", "tfc:groundcover/guano", 1.3F),
             new FertilizerEntry("pure_nitrogen", "tfc:pure_nitrogen", 1.2F),

@@ -152,7 +152,7 @@ public final class IGMachineGameTests
             helper.assertTrue(level.getRecipeManager()
                             .byKey(ResourceLocation.fromNamespaceAndPath(TFIE.MOD_ID, "pelletizer/" + ore))
                             .isPresent(),
-                    "TFCM 2.8.0 Pelletizer recipe must be loaded: " + ore);
+                    "TFCM 2.8.1 Pelletizer recipe must be loaded: " + ore);
         long count = level.getRecipeManager().getRecipes().stream()
                 .filter(holder -> holder.id().getNamespace().equals(TFIE.MOD_ID)
                         && holder.id().getPath().startsWith("pelletizer/"))

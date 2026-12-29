@@ -3,7 +3,7 @@
   "energy": 4100,
   "input": {
     "basePredicate": {
-      "item": "tfc:powder/emerald"
+      "tag": "c:metal/powder/beryl"
     },
     "count": 20
   },
@@ -21,12 +21,8 @@
       "modid": "tfcm"
     },
     {
-      "type": "neoforge:item_exists",
-      "item": "tfcm:ore_processing/pellet/beryl"
-    },
-    {
-      "type": "tfcm:metal_enabled",
-      "metal": "beryllium"
+      "type": "tfcm:ore_enabled",
+      "ore": "beryl"
     }
   ]
 }

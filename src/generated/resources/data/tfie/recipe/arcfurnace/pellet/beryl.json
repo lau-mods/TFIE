@@ -14,6 +14,10 @@
         {
           "type": "tfcm:metal_enabled",
           "metal": "beryllium"
+        },
+        {
+          "type": "tfcm:ore_enabled",
+          "ore": "beryl"
         }
       ],
       "reason": "Arc Furnace materials are unavailable",

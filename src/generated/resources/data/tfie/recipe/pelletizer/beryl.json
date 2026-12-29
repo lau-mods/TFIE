@@ -3,12 +3,12 @@
   "energy": 4100,
   "input": {
     "basePredicate": {
-      "tag": "c:metal/powder/carobbiite"
+      "item": "tfc:powder/emerald"
     },
     "count": 20
   },
   "result": {
-    "id": "tfcm:ore_processing/pellet/carobbiite"
+    "id": "tfcm:ore_processing/pellet/beryl"
   },
   "time": 600,
   "neoforge:conditions": [
@@ -21,8 +21,12 @@
       "modid": "tfcm"
     },
     {
-      "type": "tfcm:ore_enabled",
-      "ore": "carobbiite"
+      "type": "neoforge:item_exists",
+      "item": "tfcm:ore_processing/pellet/beryl"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "beryllium"
     }
   ]
 }

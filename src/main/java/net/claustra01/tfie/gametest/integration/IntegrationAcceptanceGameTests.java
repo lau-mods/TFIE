@@ -46,8 +46,9 @@ public final class IntegrationAcceptanceGameTests
             "bismuthinite", "garnierite", "malachite", "magnetite", "limonite", "sphalerite",
             "tetrahedrite", "galena", "magnesite", "bauxite", "uraninite", "chromite", "rutile",
             "zircon", "cobaltite", "stibnite", "native_platinum", "wolframite", "pyrolusite",
-            "monazite", "thorianite", "native_iridium", "native_osmium", "spodumene", "carobbiite",
-            "native_naquadah", "mithril_matrix", "borax", "desh", "ostrum", "calorite");
+            "monazite", "molybdenite", "vanadinite", "thorianite", "native_iridium", "native_osmium",
+            "spodumene", "beryl", "native_naquadah", "mithril_matrix", "borax", "desh", "ostrum",
+            "calorite");
     private static final List<ArcRoute> ARC_ROUTES = List.of(
             arc("bismuth_bronze", 3, "tfc:metal/ingot/copper", 3,
                     ingredient("tfc:metal/ingot/zinc", 1), ingredient("tfc:metal/ingot/bismuth", 1)),
@@ -277,9 +278,9 @@ public final class IntegrationAcceptanceGameTests
             woodExpected.addAll(sawmillPaths(OVERDIMS_WOODS));
         assertRecipeSet(helper, "sawmill/", woodExpected);
         if("all".equals(System.getProperty("tfie.gametest.expectedMod")))
-            helper.assertTrue(pressExpected.size() == 375 && pelletExpected.size() == 36
+            helper.assertTrue(pressExpected.size() == 375 && pelletExpected.size() == 38
                             && alloyExpected.size() == 26 && woodExpected.size() == 144,
-                    "The all-mod configuration must reach the 375/36/26/144 maxima");
+                    "The all-mod configuration must reach the 375/38/26/144 maxima");
         if(disabledMaterials())
         {
             helper.assertTrue(pressExpected.stream().noneMatch(path -> path.endsWith("/titanium"))

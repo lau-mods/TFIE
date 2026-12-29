@@ -303,16 +303,16 @@ Expected Result:
 
 #### Description
 
-TFCMの36鉱石系列について最終圧縮物Pelletから標準Ingotを得るArc製錬を提供する。鉄3系列のArc出力はCast Ironとし、高炉のRaw Iron Bloomと区別する。
+TFCMの38鉱石系列について最終圧縮物Pelletから標準Ingotを得るArc製錬を提供する。鉄3系列のArc出力はCast Ironとし、高炉のRaw Iron Bloomと区別する。
 
 本Featureは詳細仕様第8章を担当する。該当章の全表行、本文の条件、例外および参照する共通要求を合否対象とする。次のACで取り上げる具体例だけへ実装範囲を縮小しない。
 
 #### Acceptance Criteria
 
-##### AC-F005-001: 全36系列の数量と加工費
+##### AC-F005-001: 全38系列の数量と加工費
 
 Preconditions:
-第8章の36系列が有効な構成で、各Pellet1個と稼働条件を満たすArcを用意する。
+第8章の38系列が有効な構成で、各Pellet1個と稼働条件を満たすArcを用意する。
 
 Action:
 各系列をBlueprint未装着、mode1〜8のそれぞれで加工する。
@@ -1981,7 +1981,7 @@ Expected Result:
 
 #### Description
 
-Global Requirementsに全文収録する確定仕様第2・35・36章の全表行・全例外を合否対象とする。基準版はMinecraft1.21.1、NeoForge21.1.269、Java21、TFC4.2.17、IE12.4.2-194、TFCM2.7.1、FirmaLife3.0.16、Patchouli1.21.1-93-NEOFORGEとし、指定Optional・条件付き連携の基準版も使用する。Minecraft1.21.1のRelease/Betaおよび同Minecraft版の将来公開版を保守対象とし、Alpha・別Minecraft版を範囲へ含めない。未公開・未検証の将来版での動作保証を合格実績として記載しない。新規ワールドのクライアント・専用サーバーを実行し、旧版から維持する機能と変更する機能を区別して統合検証する。
+Global Requirementsに全文収録する確定仕様第2・35・36章の全表行・全例外を合否対象とする。基準版はMinecraft1.21.1、NeoForge21.1.269、Java21、TFC4.2.17、IE12.4.2-194、TFCM2.8.0、FirmaLife3.0.16、Patchouli1.21.1-93-NEOFORGEとし、指定Optional・条件付き連携の基準版も使用する。Minecraft1.21.1のRelease/Betaおよび同Minecraft版の将来公開版を保守対象とし、Alpha・別Minecraft版を範囲へ含めない。未公開・未検証の将来版での動作保証を合格実績として記載しない。新規ワールドのクライアント・専用サーバーを実行し、旧版から維持する機能と変更する機能を区別して統合検証する。
 
 #### Acceptance Criteria
 
@@ -2016,7 +2016,7 @@ Action:
 有効なレシピ集合を仕様の全表行から生成した期待集合と照合する。各表行の入力を実際のRecipe検索と機械処理へ与え、結果・数量・費用・時間・温度・mode条件を確認する。
 
 Expected Result:
-最大75金属のMetal Press5形状375件、Pellet36系列、Arc合金26件とSteel1件、高炉4件、Alloy Kiln合金7件とGlass1件、Head9種、Cloche29種、種子Squeezer23種、製材36樹種144件が一致する。ID違い・余分な対象・欠けた表行を総件数の一致で許容しない。金属・鉱石を無効化した別構成では該当集合だけを省略し、代替とmode詰め直しを行わない。検証方式: GameTest。
+最大75金属のMetal Press5形状375件、Pellet38系列、Arc合金26件とSteel1件、高炉4件、Alloy Kiln合金7件とGlass1件、Head9種、Cloche29種、種子Squeezer23種、製材36樹種144件が一致する。ID違い・余分な対象・欠けた表行を総件数の一致で許容しない。金属・鉱石を無効化した別構成では該当集合だけを省略し、代替とmode詰め直しを行わない。検証方式: GameTest。
 
 ##### AC-F029-004: Arcの競合・温度・出力待機の統合
 
@@ -2273,7 +2273,7 @@ IGは任意連携とする。IGなしでも既存の必須構成で起動し、I
 
 IGのRotary Kilnが`c:metal_oxide/uranium`からIngotを生成する終端処理は、IGの加熱温度・処理時間・入力条件を維持し、出力だけを`tfcm:metal/ingot/uranium`へ置換する。`tungsten_carbide`のようにTFC/TFCMへ対応する金属がないIG固有素材は、IGの出力を維持する。
 
-IG Pelletizerには、TFCMが`c:metal/pellet/<ore>`タグを持つ全36鉱石系列について、`c:metal/powder/<ore>`20個から`tfcm:ore_processing/pellet/<ore>`1個を得る圧縮レシピを追加する。レシピは`immersivegeology:pelletizer`種別とし、IGの既存1:1ペレット化とは入力タグを分ける。TFCMの`ore_enabled`条件を適用し、Createの圧縮レシピとTFCMのPellet製錬は変更しない。
+IG Pelletizerには、TFCMが`c:metal/pellet/<ore>`タグを持つ鉱石系列（37系列）について`c:metal/powder/<ore>`20個から`tfcm:ore_processing/pellet/<ore>`1個を得る圧縮レシピを追加し、加えて`beryl`については`tfc:powder/emerald`20個から`tfcm:ore_processing/pellet/beryl`1個を得る個別レシピを追加する（計38系列）。レシピは`immersivegeology:pelletizer`種別とし、IGの既存1:1ペレット化とは入力タグを分ける。通常系列にはTFCMの`ore_enabled`条件を、`beryl`には`item_exists`と`metal_enabled("beryllium")`を適用し、Createの圧縮レシピとTFCMのPellet製錬は変更しない。
 
 IG化学処理後のArc精錬は、Pellet・Insulating Glassと同様に、Blueprint未装着時および全modeで許可する基本加工へ追加する。TFIEが引き継ぐAluminum・Vanadiumの終端精錬は、IGの元レシピを無効化し、`tfcm:metal/ingot/aluminum`・`tfcm:metal/ingot/vanadium`を出力するTFIEレシピだけを残す。IG由来の合金はこの例外に含めない。既存TFIEに対応するIE Arc合金にはF-006の固定modeを適用し、同じ配合のmode不要経路を残さない。対応する既存配合がないIG固有合金は、後述の採用規則に従う。F-004のArc出力容量・確定処理を維持する。
 
@@ -2583,7 +2583,7 @@ TFIEのバージョンは`0.1.0`、Mod IDとデータ名前空間は`tfie`とす
 | NeoForge | `neoforge` | 21.1.269 | 必須のローダーとする。 |
 | TerraFirmaCraft | `tfc` | 4.2.17 | Required依存とする。 |
 | Immersive Engineering | `immersiveengineering` | 1.21.1-12.4.2-194 | Required依存とする。 |
-| TFC Metallum Overhaul | `tfcm` | 2.7.1 | Required依存へ追加する。 |
+| TFC Metallum Overhaul | `tfcm` | 2.8.0 | Required依存へ追加する。 |
 | Patchouli | `patchouli` | 1.21.1-93-NEOFORGE | TFC系の必須構成として扱う。 |
 | Advanced TFC Tech Unofficial | `advancedtfctech` | 3.3 | Optional依存とし、導入時だけGrist MillとPower Loomの連携を有効にする。 |
 | FirmaLife | `firmalife` | 3.0.16 | Required依存とする。 |
@@ -2597,7 +2597,7 @@ ArborFirmaCraftとTFC Overdimsは、本番用ビルドの依存、Modメタデ�
 
 必須Modの不足は依存関係エラーとして明示する。Optional Mod不在と、TFCMで金属・鉱石を無効化した場合は、その対象を参照する連携だけを読込対象から除外する。欠落した処理をTFIE側の代替レシピで補完しない。
 
-基準版の出典は[NeoForge Maven](https://maven.neoforged.net/releases/net/neoforged/neoforge/)、[TFC](https://www.curseforge.com/minecraft/mc-mods/terrafirmacraft/files/all)、[IE](https://www.curseforge.com/minecraft/mc-mods/immersive-engineering/files/all)、TFCM 2.7.1（`../tfcm`）、[Patchouli](https://www.curseforge.com/minecraft/mc-mods/patchouli)、[Advanced TFC Tech Unofficial](https://www.curseforge.com/minecraft/mc-mods/advanced-tfc-tech-unofficial)、[FirmaLife](https://www.curseforge.com/minecraft/mc-mods/firmalife/files/all)、[ArborFirmaCraft](https://www.curseforge.com/minecraft/mc-mods/arborfirmacraft/files/all)、[TFC Overdims](https://www.curseforge.com/minecraft/mc-mods/tfc-overdims/files/10140066)である。条件付き読込は[NeoForge 1.21.1の条件機構](https://docs.neoforged.net/docs/1.21.1/resources/server/conditions/)を使用する。
+基準版の出典は[NeoForge Maven](https://maven.neoforged.net/releases/net/neoforged/neoforge/)、[TFC](https://www.curseforge.com/minecraft/mc-mods/terrafirmacraft/files/all)、[IE](https://www.curseforge.com/minecraft/mc-mods/immersive-engineering/files/all)、TFCM 2.8.0（`../tfcm`）、[Patchouli](https://www.curseforge.com/minecraft/mc-mods/patchouli)、[Advanced TFC Tech Unofficial](https://www.curseforge.com/minecraft/mc-mods/advanced-tfc-tech-unofficial)、[FirmaLife](https://www.curseforge.com/minecraft/mc-mods/firmalife/files/all)、[ArborFirmaCraft](https://www.curseforge.com/minecraft/mc-mods/arborfirmacraft/files/all)、[TFC Overdims](https://www.curseforge.com/minecraft/mc-mods/tfc-overdims/files/10140066)である。条件付き読込は[NeoForge 1.21.1の条件機構](https://docs.neoforged.net/docs/1.21.1/resources/server/conditions/)を使用する。
 
 ### 3. 用語と共通条件
 
@@ -2891,11 +2891,13 @@ PelletはTFCMの鉱石加工物であり、1個が回収金属100 mBに相当す
 | `wolframite` | `tfcm:ore_processing/pellet/wolframite` | `tfcm:metal/ingot/tungsten` | 共通の有効条件を適用する。 |
 | `pyrolusite` | `tfcm:ore_processing/pellet/pyrolusite` | `tfcm:metal/ingot/manganese` | 共通の有効条件を適用する。 |
 | `monazite` | `tfcm:ore_processing/pellet/monazite` | `tfcm:metal/ingot/neodymium` | 共通の有効条件を適用する。 |
+| `molybdenite` | `tfcm:ore_processing/pellet/molybdenite` | `tfcm:metal/ingot/molybdenum` | 共通の有効条件を適用する。 |
+| `vanadinite` | `tfcm:ore_processing/pellet/vanadinite` | `tfcm:metal/ingot/vanadium` | 共通の有効条件を適用する。 |
 | `thorianite` | `tfcm:ore_processing/pellet/thorianite` | `tfcm:metal/ingot/thorium` | 共通の有効条件を適用する。 |
 | `native_iridium` | `tfcm:ore_processing/pellet/native_iridium` | `tfcm:metal/ingot/iridium` | 共通の有効条件を適用する。 |
 | `native_osmium` | `tfcm:ore_processing/pellet/native_osmium` | `tfcm:metal/ingot/osmium` | 共通の有効条件を適用する。 |
 | `spodumene` | `tfcm:ore_processing/pellet/spodumene` | `tfcm:metal/ingot/lithium` | 共通の有効条件を適用する。 |
-| `carobbiite` | `tfcm:ore_processing/pellet/carobbiite` | `tfcm:metal/ingot/beryllium` | 共通の有効条件を適用する。 |
+| `beryl` | `tfcm:ore_processing/pellet/beryl` | `tfcm:metal/ingot/beryllium` | `beryllium`の有効条件とアイテム存在条件を適用する。 |
 | `native_naquadah` | `tfcm:ore_processing/pellet/native_naquadah` | `tfcm:metal/ingot/naquadah` | 共通の有効条件を適用する。 |
 | `mithril_matrix` | `tfcm:ore_processing/pellet/mithril_matrix` | `tfcm:metal/ingot/mithril` | 共通の有効条件を適用する。 |
 | `borax` | `tfcm:ore_processing/pellet/borax` | `tfcm:metal/ingot/boron` | 共通の有効条件を適用する。 |
@@ -2903,13 +2905,13 @@ PelletはTFCMの鉱石加工物であり、1個が回収金属100 mBに相当す
 | `ostrum` | `tfcm:ore_processing/pellet/ostrum` | `tfcm:metal/ingot/ostrum` | 共通の有効条件を適用する。 |
 | `calorite` | `tfcm:ore_processing/pellet/calorite` | `tfcm:metal/ingot/calorite` | 共通の有効条件を適用する。 |
 
-全36系列のうちHematite・Magnetite・LimoniteはCast Ironを出力する。Blast FurnaceとImproved Blast FurnaceではPelletのうち同じ鉄3系列だけを受け入れ、Pellet 1個から `tfc:raw_iron_bloom` 1個を生成する。ArcのCast Iron出力と高炉のRaw Iron Bloom出力を区別する。
+全38系列のうちHematite・Magnetite・LimoniteはCast Ironを出力する。Blast FurnaceとImproved Blast FurnaceではPelletのうち同じ鉄3系列だけを受け入れ、Pellet 1個から `tfc:raw_iron_bloom` 1個を生成する。ArcのCast Iron出力と高炉のRaw Iron Bloom出力を区別する。
 
 Cinnabar、Cryolite、Graphite、Sulfurには金属回収流体がなく、Pelletが存在しない。これらの系列にTFIEがPelletや製錬レシピを新設しない。Boraxは非金属鉱石としての加工属性を持つが、回収金属Boronが定義されているため上表に含める。
 
-TFCM 2.7.1ではCreate導入時にPowder 20個（各5 mB）をPellet 1個（100 mB）へ圧縮できる。TFIEはこの圧縮を変更せず、逆変換も追加しない。TFIEが許可するArcの鉱石製錬入力はPelletだけとし、Powder、Chunks、Dirty Dust、Raw Ore、原鉱石、金属DustからのArc製錬を設けない。TFCM自身のTFC HeatingによるPowder・Pelletの加熱溶融は維持する。
+TFCM 2.8.0ではCreate導入時にPowder 20個（各5 mB）をPellet 1個（100 mB）へ圧縮できる。TFIEはこの圧縮を変更せず、逆変換も追加しない。TFIEが許可するArcの鉱石製錬入力はPelletだけとし、Powder、Chunks、Dirty Dust、Raw Ore、原鉱石、金属DustからのArc製錬を設けない。TFCM自身のTFC HeatingによるPowder・Pelletの加熱溶融は維持する。
 
-TFCM 2.7.1の`ProcessingSeries`と`ProcessingDataProvider`を基準とする。
+TFCM 2.8.0の`ProcessingSeries`と`ProcessingDataProvider`を基準とする。
 
 ### 9. Arc Furnaceの加工
 
@@ -2917,7 +2919,7 @@ TFCM 2.7.1の`ProcessingSeries`と`ProcessingDataProvider`を基準とする。
 
 TFIE標準の鉱石製錬の入力はPelletだけとする。IGの化学処理後の終端精錬にはF-032の例外を適用する。原鉱石、Raw Ore、Raw Ore Block、Rocky Chunks、Chunks、Dirty Dust、Powder、100mBの金属Dust、Netherite Scrapの製造用入力を使うIE標準製錬経路は無効化する。金属製品のArc Recyclingも、起動時とデータ再読込時の動的生成を含めて無効化する。
 
-金属Ingotは下表の合金とSteel製造に使用する。Pellet限定という規則を、合金のIngot入力の禁止へ拡張しない。TFCM自身のTFC Heatingによる鉱石加工物の溶融は変更しない。Pelletの全36系列と数量はPellet製錬の章に定義する。
+金属Ingotは下表の合金とSteel製造に使用する。Pellet限定という規則を、合金のIngot入力の禁止へ拡張しない。TFCM自身のTFC Heatingによる鉱石加工物の溶融は変更しない。Pelletの全38系列と数量はPellet製錬の章に定義する。
 
 #### 合金の全配合
 
@@ -2956,7 +2958,7 @@ TFIE標準の鉱石製錬の入力はPelletだけとする。IGの化学処理�
 
 Andesite AlloyはLoose Andesite 1個とZincまたはTin Nugget 1個からIngot 1個を生成する。Tungsten Steel、Netherite、Signalum等について、上表にない合金製法をTFIEから追加しない。
 
-正規レシピIDは`tfie:arcfurnace/alloy/M`とする。`M`は各出力合金の末尾IDであり、Andesite Alloyだけは`andesite_alloy_from_zinc`と`andesite_alloy_from_tin`を使用する。Pelletは`tfie:arcfurnace/pellet/S`とし、`S`へ全36系列の系列IDを代入する。
+正規レシピIDは`tfie:arcfurnace/alloy/M`とする。`M`は各出力合金の末尾IDであり、Andesite Alloyだけは`andesite_alloy_from_zinc`と`andesite_alloy_from_tin`を使用する。Pelletは`tfie:arcfurnace/pellet/S`とし、`S`へ全38系列の系列IDを代入する。
 
 Constantan、Electrum、Brass、Bronze、Rose Gold、Invarの費用は、IEに存在する同名合金のIngot1個当たり費用へ合わせる。他の金属合金とAndesite Alloyは出力Ingot1個当たり25,600FE・50ticksとする。この計算規則よりも上表の確定値を実装の基準とし、IEの他の製錬種別へ同じ単価を拡張しない。[IE合金生成](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/datagen/java/blusunrize/immersiveengineering/data/recipes/OreRecipes.java)、[IE出力数量](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/datagen/java/blusunrize/immersiveengineering/data/resources/RecipeMetals.java)、[TFCM配合範囲](https://github.com/lau-mods/TFC-metallum-overhaul/blob/v2.2.1/src/main/java/net/claustra01/tfcm/datagen/MetalDataProvider.java)
 
@@ -4303,7 +4305,7 @@ Nether Quartz Oreは `ore_quartz` の入力タグに含まれるため、このI
 
 Dust23種の集合は、`aluminum`、`ardite`、`brass`、`bronze`、`cobalt`、`constantan`、`copper`、`electrum`、`gold`、`invar`、`iron`、`lead`、`manyullyn`、`nickel`、`osmium`、`platinum`、`rose_gold`、`silver`、`steel`、`tin`、`tungsten`、`uranium`、`zinc` とする。
 
-採用したPellet製錬36系列と合金・Steel製造20レシピを、この削除後の標準配合へ重複して重ねない。Pelletの出力は各系列の対応Ingotとし、鉄3系列はCast Ironとする。Insulating GlassはBlueprint未装着時および全modeで許可する。TFIEによるArcの鉱石製錬制限は、TFCMが提供するTFC Heatingの削除を意味しない。
+採用したPellet製錬38系列と合金・Steel製造20レシピを、この削除後の標準配合へ重複して重ねない。Pelletの出力は各系列の対応Ingotとし、鉄3系列はCast Ironとする。Insulating GlassはBlueprint未装着時および全modeで許可する。TFIEによるArcの鉱石製錬制限は、TFCMが提供するTFC Heatingの削除を意味しない。
 
 根拠は[IEのArc鉱石・Dust・合金生成](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/datagen/java/blusunrize/immersiveengineering/data/recipes/OreRecipes.java)、[Netherite Scrapと非金属Arc加工](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/datagen/java/blusunrize/immersiveengineering/data/recipes/MultiblockRecipes.java)、[Steel](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/arcfurnace/steel.json)、[Insulating Glass](https://github.com/BluSunrize/ImmersiveEngineering/blob/583a182549d284a35c813b55ac2a0d1fddcf945a/src/generated/resources/data/immersiveengineering/recipe/arcfurnace/insulating_glass.json)とする。
 
@@ -4499,7 +4501,7 @@ FirmaLifeの採用6件は、3.0.16の直前の更新で追加された機能だ�
 | 基本構成 | TFC・IE・TFCM・FirmaLife・Patchouliを備えたMinecraft 1.21.1で、クライアントと専用サーバーが起動する。Required不足は該当依存を明示して起動を拒否する。 |
 | Optional構成 | Advanced TFC Tech Unofficialを導入・除外した場合、対応する連携だけが切り替わる。AFCとOverdimsの未導入でも起動し、導入した木材だけが追加される。 |
 | TFCM設定 | 金属または鉱石を無効化した場合、該当入力・出力を参照する全レシピを読み込まず、理由をログへ記録する。代替レシピとmodeの詰め直しを行わない。 |
-| レシピの件数と対象 | 最大75金属の5形状、Pellet36系列、Arc合金26件とSteel1件、高炉4件、Alloy Kiln合金7件、Head9種、Cloche29種、種子Squeezer23種、製材36樹種の対象集合が各表と一致する。 |
+| レシピの件数と対象 | 最大75金属の5形状、Pellet38系列、Arc合金26件とSteel1件、高炉4件、Alloy Kiln合金7件、Head9種、Cloche29種、種子Squeezer23種、製材36樹種の対象集合が各表と一致する。 |
 | 削除 | 台帳の対象レシピが通常一覧、JEI、機械処理、再読込後に残らない。Arc Recyclingの動的生成も再出現しない。 |
 | データ上書き | 上位データパックによる数量・FE・時間・条件の変更を再読込後の新規処理へ反映する。変更されたArcの開始済み処理は、本書の待機規則で保持する。 |
 
@@ -4544,7 +4546,7 @@ FirmaLifeの採用6件は、3.0.16の直前の更新で追加された機能だ�
 | [TFIE](https://github.com/lau-mods/TFIE/tree/83644ef428f483b200a5403d559e37f8311c529e) | 0.0.3、`83644ef428f483b200a5403d559e37f8311c529e` | 栽培、既存連携、レシピ、Head、構造、設定の基準とする。 |
 | [Immersive Engineering](https://github.com/BluSunrize/ImmersiveEngineering/tree/583a182549d284a35c813b55ac2a0d1fddcf945a) | 12.4.2-194、`583a182549d284a35c813b55ac2a0d1fddcf945a` | 機械の数量・費用・入力・処理・削除対象を確認する。 |
 | [TerraFirmaCraft](https://github.com/TerraFirmaCraft/TerraFirmaCraft/tree/v4.2.17) | `v4.2.17` | 金属、温度、作物、金床、データ形式を確認する。 |
-| [TFC Metallum Overhaul](https://github.com/lau-mods/TFC-metallum-overhaul/tree/v2.7.1) | 2.7.1、`v2.7.1` | 金属54種、形状、設定、工具用金属を確認する。 |
+| [TFC Metallum Overhaul](https://github.com/lau-mods/TFC-metallum-overhaul/tree/v2.8.0) | 2.8.0、`v2.8.0` | 金属54種、形状、設定、工具用金属を確認する。 |
 | [FirmaLife](https://github.com/eerussianguy/firmalife/tree/v3.0.16) | `v3.0.16` | Chromium・Stainless Steel、食材・乳・Vat・蜂蜜加工を確認する。 |
 | [ArborFirmaCraft](https://github.com/Therighthon/ArborFirmaCraft/tree/56e6acd2f6b90b39abeb75249c63151c6b67d9ff) | 2.1.4、`56e6acd2f6b90b39abeb75249c63151c6b67d9ff` | 14樹種と、変更しないLatex加工の境界を確認する。 |
 | [TFC Overdims](https://github.com/lau-mods/TFC-Overdims/tree/v0.2.0) | 0.2.0 Beta、`v0.2.0` | Crimson・WarpedのIDとLumber数量を確認する。 |

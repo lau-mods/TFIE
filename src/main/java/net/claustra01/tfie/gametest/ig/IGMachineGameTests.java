@@ -129,6 +129,40 @@ public final class IGMachineGameTests
         return ResourceLocation.fromNamespaceAndPath(TFIE.MOD_ID, "bloomery/pellet/" + ore);
     }
 
+    @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID)
+    public static void ig_pelletizer_tfcm_recipes(GameTestHelper helper)
+    {
+        Level level = helper.getLevel();
+        List<String> added = List.of("beryl", "molybdenite", "vanadinite");
+        if(!ModList.get().isLoaded(IGCatalog.MOD_ID))
+        {
+            for(String ore : added)
+                helper.assertTrue(level.getRecipeManager()
+                                .byKey(ResourceLocation.fromNamespaceAndPath(TFIE.MOD_ID, "pelletizer/" + ore))
+                                .isEmpty(),
+                        "Pelletizer recipes must require Immersive Geology: " + ore);
+            helper.succeed();
+            return;
+        }
+        helper.assertTrue(level.getRecipeManager()
+                        .byKey(ResourceLocation.fromNamespaceAndPath(TFIE.MOD_ID, "pelletizer/carobbiite"))
+                        .isEmpty(),
+                "Removed carobbiite Pelletizer recipe must not exist");
+        for(String ore : added)
+            helper.assertTrue(level.getRecipeManager()
+                            .byKey(ResourceLocation.fromNamespaceAndPath(TFIE.MOD_ID, "pelletizer/" + ore))
+                            .isPresent(),
+                    "TFCM 2.8.0 Pelletizer recipe must be loaded: " + ore);
+        long count = level.getRecipeManager().getRecipes().stream()
+                .filter(holder -> holder.id().getNamespace().equals(TFIE.MOD_ID)
+                        && holder.id().getPath().startsWith("pelletizer/"))
+                .count();
+        long expected = net.claustra01.tfie.gametest.GameTestConfig.disabledMaterials() ? 37 : 38;
+        helper.assertTrue(count == expected,
+                "Expected " + expected + " TFIE Pelletizer recipes, found " + count);
+        helper.succeed();
+    }
+
     @GameTest(template = TEMPLATE, templateNamespace = TFIE.MOD_ID, timeoutTicks = 400)
     public static void ig_retained_processing_routes(GameTestHelper helper)
     {

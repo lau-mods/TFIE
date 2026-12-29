@@ -5,34 +5,34 @@
       "conditions": [
         {
           "type": "neoforge:item_exists",
-          "item": "tfcm:ore_processing/pellet/carobbiite"
+          "item": "tfcm:ore_processing/pellet/molybdenite"
         },
         {
           "type": "neoforge:item_exists",
-          "item": "tfcm:metal/ingot/beryllium"
+          "item": "tfcm:metal/ingot/molybdenum"
         },
         {
           "type": "tfcm:metal_enabled",
-          "metal": "beryllium"
+          "metal": "molybdenum"
         },
         {
           "type": "tfcm:ore_enabled",
-          "ore": "carobbiite"
+          "ore": "molybdenite"
         }
       ],
       "reason": "Arc Furnace materials are unavailable",
-      "recipe": "tfie:arcfurnace/pellet/carobbiite"
+      "recipe": "tfie:arcfurnace/pellet/molybdenite"
     }
   ],
   "type": "tfie:arc_furnace",
   "additives": [],
   "energy": 51200,
   "input": {
-    "item": "tfcm:ore_processing/pellet/carobbiite"
+    "item": "tfcm:ore_processing/pellet/molybdenite"
   },
   "results": [
     {
-      "id": "tfcm:metal/ingot/beryllium"
+      "id": "tfcm:metal/ingot/molybdenum"
     }
   ],
   "time": 100

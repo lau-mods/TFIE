@@ -26,8 +26,12 @@ import java.util.concurrent.CompletableFuture;
 
 public final class ArcFurnaceRecipes extends RecipeProvider
 {
-    private record Pellet(String ore, String output, String metal)
+    private record Pellet(String ore, String output, String metal, boolean oreCondition)
     {
+        Pellet(String ore, String output, String metal)
+        {
+            this(ore, output, metal, true);
+        }
     }
 
     private static final List<Pellet> PELLETS = List.of(
@@ -56,11 +60,13 @@ public final class ArcFurnaceRecipes extends RecipeProvider
             new Pellet("wolframite", "tfcm:metal/ingot/tungsten", "tungsten"),
             new Pellet("pyrolusite", "tfcm:metal/ingot/manganese", "manganese"),
             new Pellet("monazite", "tfcm:metal/ingot/neodymium", "neodymium"),
+            new Pellet("molybdenite", "tfcm:metal/ingot/molybdenum", "molybdenum"),
+            new Pellet("vanadinite", "tfcm:metal/ingot/vanadium", "vanadium"),
             new Pellet("thorianite", "tfcm:metal/ingot/thorium", "thorium"),
             new Pellet("native_iridium", "tfcm:metal/ingot/iridium", "iridium"),
             new Pellet("native_osmium", "tfcm:metal/ingot/osmium", "osmium"),
             new Pellet("spodumene", "tfcm:metal/ingot/lithium", "lithium"),
-            new Pellet("carobbiite", "tfcm:metal/ingot/beryllium", "beryllium"),
+            new Pellet("beryl", "tfcm:metal/ingot/beryllium", "beryllium", false),
             new Pellet("native_naquadah", "tfcm:metal/ingot/naquadah", "naquadah"),
             new Pellet("mithril_matrix", "tfcm:metal/ingot/mithril", "mithril"),
             new Pellet("borax", "tfcm:metal/ingot/boron", "boron"),
@@ -83,7 +89,7 @@ public final class ArcFurnaceRecipes extends RecipeProvider
             ResourceLocation recipeId = id("tfie:arcfurnace/pellet/" + row.ore);
             add(output, recipeId, 0, input(input, 1), List.of(), result, 1,
                     TagOutput.EMPTY, 51200, 100,
-                    List.of(input, result), metals(row.metal), row.ore);
+                    List.of(input, result), metals(row.metal), row.oreCondition ? row.ore : null);
         }
 
         alloy(output, "bismuth_bronze", 3, "copper", 3,

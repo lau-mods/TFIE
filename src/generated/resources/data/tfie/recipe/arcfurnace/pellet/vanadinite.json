@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfie:logged_recipe",
+      "conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:ore_processing/pellet/vanadinite"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "tfcm:metal/ingot/vanadium"
+        },
+        {
+          "type": "tfcm:metal_enabled",
+          "metal": "vanadium"
+        },
+        {
+          "type": "tfcm:ore_enabled",
+          "ore": "vanadinite"
+        }
+      ],
+      "reason": "Arc Furnace materials are unavailable",
+      "recipe": "tfie:arcfurnace/pellet/vanadinite"
+    }
+  ],
+  "type": "tfie:arc_furnace",
+  "additives": [],
+  "energy": 51200,
+  "input": {
+    "item": "tfcm:ore_processing/pellet/vanadinite"
+  },
+  "results": [
+    {
+      "id": "tfcm:metal/ingot/vanadium"
+    }
+  ],
+  "time": 100
+}

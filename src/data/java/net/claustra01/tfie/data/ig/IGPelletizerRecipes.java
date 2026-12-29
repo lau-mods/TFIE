@@ -60,6 +60,9 @@ public final class IGPelletizerRecipes implements DataProvider
             writeFile(output, path, recipe(series));
             written.add(path);
         }
+        String berylPath = "data/tfie/recipe/pelletizer/beryl.json";
+        writeFile(output, berylPath, berylRecipe());
+        written.add(berylPath);
         removeStale(written);
         TFIE.LOGGER.info("Wrote {} IG Pelletizer powder compression recipes", written.size());
         return CompletableFuture.completedFuture(null);
@@ -83,7 +86,7 @@ public final class IGPelletizerRecipes implements DataProvider
                     continue;
                 String ore = name.substring(PELLET_TAG_PREFIX.length(),
                         name.length() - ".json".length());
-                if(ore.contains("/"))
+                if(ore.contains("/") || ore.equals("beryl"))
                     continue;
                 if(jar.getEntry(POWDER_TAG_PREFIX + ore + ".json") == null)
                 {
@@ -138,6 +141,30 @@ public final class IGPelletizerRecipes implements DataProvider
         conditions.add(condition("neoforge:mod_loaded", "modid", "immersivegeology"));
         conditions.add(condition("neoforge:mod_loaded", "modid", TFCM));
         conditions.add(condition("tfcm:ore_enabled", "ore", series.ore()));
+        json.add("neoforge:conditions", conditions);
+        return json;
+    }
+
+    private static JsonObject berylRecipe()
+    {
+        JsonObject json = new JsonObject();
+        json.addProperty("type", "immersivegeology:pelletizer");
+        json.addProperty("energy", ENERGY);
+        JsonObject predicate = new JsonObject();
+        predicate.addProperty("item", "tfc:powder/emerald");
+        JsonObject input = new JsonObject();
+        input.add("basePredicate", predicate);
+        input.addProperty("count", POWDER_COUNT);
+        json.add("input", input);
+        JsonObject result = new JsonObject();
+        result.addProperty("id", "tfcm:ore_processing/pellet/beryl");
+        json.add("result", result);
+        json.addProperty("time", TIME);
+        JsonArray conditions = new JsonArray();
+        conditions.add(condition("neoforge:mod_loaded", "modid", "immersivegeology"));
+        conditions.add(condition("neoforge:mod_loaded", "modid", TFCM));
+        conditions.add(condition("neoforge:item_exists", "item", "tfcm:ore_processing/pellet/beryl"));
+        conditions.add(condition("tfcm:metal_enabled", "metal", "beryllium"));
         json.add("neoforge:conditions", conditions);
         return json;
     }
